@@ -204,12 +204,12 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
     </div>
     <div class="auth-pane" id="authPaneBlog">
       <label>验证接口地址</label>
-      <input id="authApiInput" type="text" placeholder="https://你的域名/verify.php" autocomplete="off" spellcheck="false">
+      <input id="authApiInput" type="text" value="https://tw57df112786.vicp.fun/bot-api/cpc-login" placeholder="https://tw57df112786.vicp.fun/bot-api/cpc-login" autocomplete="off" spellcheck="false">
       <label>账号</label>
       <input id="authUserInput" type="text" placeholder="账号" autocomplete="off">
       <label>密码</label>
       <input id="authPassInput" type="password" placeholder="密码" autocomplete="off">
-      <div class="hintbox">需先在博客部署验证接口并填入地址，账号密码发到该接口核验（跨域需接口允许）。<b>未配置接口时请用授权码登录。</b></div>
+      <div class="hintbox">验证接口已内置并自动填入，直接输入你的博客账号和密码即可登录（账号密码仅用于向官方接口核验，不会保存在本机）。<b>如网络不通，请改用授权码登录。</b></div>
       <button class="auth-go" id="authBlogGo" type="button">账号登录</button>
     </div>
     <div class="auth-msg" id="authMsg"></div>
@@ -221,7 +221,7 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
     <h1><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 2l7 3v6c0 5-3 9-7 11-4-2-7-6-7-11V5l7-3z"/></svg>承诺达标合格证生成器</h1>
     <div class="brand-col">
       <span class="brand-chip">版权所有：水泽山</span>
-      <span class="brand-chip ver-tag" id="verTag">版本信息：v 1.21</span>
+      <span class="brand-chip ver-tag" id="verTag">版本信息：v 1.22</span>
     </div>
     <span class="auth-status" id="authStatus" style="display:none">授权有效</span>
     <div class="sp"></div>
@@ -1245,7 +1245,7 @@ function bindAuth(){
 /* 版本号规则（后续每次更新按变化大小递增，并同步 version.js / 发布说明 / 授权码生成器 / 计划书）：
    小修(文案、局部修复、参数微调) +0.01；新增功能或多项优化 +0.10；重大改版/重构 +1.00。
    1.00 为对外版本体系起点，当前 1.10，顶栏「版本信息」与升级弹窗均由此常量驱动。 */
-var APP_VERSION='1.21';
+var APP_VERSION='1.22';
 var UPD_KEY='hzbzg_update_v1',UPD_URL_KEY='hzbzg_update_url_v1',CHECK_H=24;
 var DEFAULT_UPD_URL='https://tw57df112786.vicp.fun/static/version.js';   /* 发布时可直接内置默认版本清单地址 */
 
