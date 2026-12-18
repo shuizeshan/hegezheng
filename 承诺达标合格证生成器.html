@@ -17,7 +17,7 @@ body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;backgroun
 .topbar{background:linear-gradient(135deg,#15803d,#22a05a);color:#fff;padding:11px 20px;display:flex;align-items:center;gap:14px;flex:none;box-shadow:0 2px 10px rgba(21,128,61,.25)}
 .topbar h1{font-size:18px;font-weight:800;display:flex;align-items:center;gap:9px}
 .topbar .brand-col{display:flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1.2;flex:none}
-.topbar .ver-tag{font-size:10.5px;color:rgba(255,255,255,.88);letter-spacing:.2px;padding-left:2px;white-space:nowrap}
+.topbar .brand-chip{display:inline-block;background:rgba(255,255,255,.18);color:#fff;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
 .topbar .sp{flex:1}
 .btn{background:#fff;color:var(--green-d);border:1px solid #c8e6c9;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s}
 .btn:hover{background:#f0fdf4}
@@ -180,6 +180,7 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
 .upd-set input{width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:7px;padding:8px 10px;font-size:12.5px;font-family:ui-monospace,Consolas,monospace}
 .upd-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .upd-foot{font-size:11.5px;color:var(--sub);margin-top:12px;line-height:1.7}
+#licenseAlert{background:#fee2e2;color:#b91c1c;border-bottom:2px solid #dc2626;padding:11px 18px;font-size:13.5px;font-weight:800;text-align:center;line-height:1.6}
 </style>
 </head>
 <body>
@@ -219,8 +220,8 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
   <div class="topbar">
     <h1><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 2l7 3v6c0 5-3 9-7 11-4-2-7-6-7-11V5l7-3z"/></svg>承诺达标合格证生成器</h1>
     <div class="brand-col">
-      <span class="tag" style="background:rgba(255,255,255,.18);color:#fff">版权所有：水泽山</span>
-      <span class="ver-tag" id="verTag">版本信息：v 1.00</span>
+      <span class="brand-chip">版权所有：水泽山</span>
+      <span class="brand-chip ver-tag" id="verTag">版本信息：v 1.21</span>
     </div>
     <span class="auth-status" id="authStatus" style="display:none">授权有效</span>
     <div class="sp"></div>
@@ -232,6 +233,7 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
     <button class="btn ghost sm" id="btnPng">导出 PNG</button>
     <button class="btn sm" id="btnSaveRec">保存开具记录</button>
   </div>
+  <div id="licenseAlert" style="display:none">码已失效，请及时联系管理员，申请新码；下次登录将无法进入。</div>
 
   <div class="main">
     <aside class="side">
@@ -1085,7 +1087,39 @@ var CryptoLite=(function(){
 
 var AUTH_SECRET='SHUIZESHAN-CPC-LICENSE-KEY-v1';   /* 与授权码生成器一致 */
 var AUTH_KEY='hzbzg_auth_v1';
-var AUTH_DAYS=8;                                   /* 记住登录天数 */
+var AUTH_DAYS=30;                                   /* 记住登录天数 */
+
+/* ===== v1.20 新增：联网授权码状态复查（吊销由管理端台账控制，断网静默放行） ===== */
+var LICENSE_API='https://tw57df112786.vicp.fun/bot-api/cpc-license-status';
+var REVOKED_MSG='码已失效，请及时联系管理员，申请新码';
+function checkLicenseStatus(code){
+  return new Promise(function(resolve){
+    var ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},5000):null;
+    var opt={method:'GET'};if(ctrl)opt.signal=ctrl.signal;
+    fetch(LICENSE_API+'?code='+encodeURIComponent(code),opt)
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(j){if(timer)clearTimeout(timer);resolve(j&&j.status?String(j.status):'unknown');})
+      .catch(function(){if(timer)clearTimeout(timer);resolve('unknown');});
+  });
+}
+function markRevoked(code){
+  var s=loadAuth()||{};
+  s.type='code';s.code=code;s.revoked=true;s.savedAt=s.savedAt||todayStr();
+  saveAuth(s);
+}
+function showLicenseAlert(){var e=$('licenseAlert');if(e)e.style.display='';}
+function hideLicenseAlert(){var e=$('licenseAlert');if(e)e.style.display='none';}
+/* 打开软件时复查一次：被吊销 → 界面提示 + 本地标记，下次登录失效（本次会话不强制踢出） */
+function recheckLicenseOnOpen(){
+  var s=loadAuth();
+  if(!s||s.type!=='code'||!s.code)return;
+  if(s.revoked){showLicenseAlert();return;}
+  checkLicenseStatus(s.code).then(function(st){
+    if(st==='revoked'){markRevoked(s.code);showLicenseAlert();}
+    else hideLicenseAlert();
+  });
+}
 
 /* 本文件只做授权码「校验」；出码能力仅保留在独立的授权码生成器中，不随软件分发 */
 /* 校验授权码 → {ok,reason,expireDate,days} */
@@ -1123,6 +1157,7 @@ function clearAuth(){try{localStorage.removeItem(AUTH_KEY);}catch(e){}}
 function authStatus(){
   var s=loadAuth();if(!s)return{ok:false,reason:'未授权'};
   if(s.type==='code'){
+    if(s.revoked===true)return{ok:false,reason:REVOKED_MSG};
     var r=checkAuthCode(s.code,todayStr());
     if(!r.ok)return{ok:false,reason:r.reason,expireDate:r.expireDate};
     /* 本地记住窗口：超过 AUTH_DAYS 未联网验证则要求重新输码（离线便利授权） */
@@ -1152,6 +1187,7 @@ function updateAuthUI(){
     $('authStatus').style.display='none';
     $('btnAuthInfo').style.display='none';$('btnLogout').style.display='none';
     $('authFootStatus').textContent='未验证 · '+st.reason;
+    if(st.reason===REVOKED_MSG){showLicenseAlert();authMsg(REVOKED_MSG,'err');}
   }
 }
 function authMsg(txt,cls){var m=$('authMsg');m.textContent=txt;m.className='auth-msg '+(cls||'');}
@@ -1165,9 +1201,19 @@ function bindAuth(){
     if(!code){authMsg('请输入授权码','err');return;}
     var r=checkAuthCode(code,todayStr());
     if(!r.ok){authMsg(r.reason,'err');return;}
-    saveAuth({type:'code',code:code,savedAt:todayStr()});
-    authMsg('验证通过，正在进入…','ok');
-    setTimeout(updateAuthUI,300);
+    var old=loadAuth();
+    if(old&&old.type==='code'&&old.code===code&&old.revoked===true){authMsg(REVOKED_MSG,'err');return;}
+    authMsg('正在验证授权码…','');
+    checkLicenseStatus(code).then(function(st){
+      if(st==='revoked'){
+        markRevoked(code);authMsg(REVOKED_MSG,'err');showLicenseAlert();return;
+      }
+      /* active / unregistered / unknown（断网）一律静默放行，保持离线可用 */
+      saveAuth({type:'code',code:code,savedAt:todayStr()});
+      hideLicenseAlert();
+      authMsg('验证通过，正在进入…','ok');
+      setTimeout(updateAuthUI,300);
+    });
   };
   $('authCodeInput').addEventListener('keydown',function(e){if(e.key==='Enter')$('authCodeGo').click();});
   $('authBlogGo').onclick=function(){
@@ -1198,10 +1244,10 @@ function bindAuth(){
 /* ============ 版本与升级（离线可用、24h 节流、script 回调规避 CORS） ============ */
 /* 版本号规则（后续每次更新按变化大小递增，并同步 version.js / 发布说明 / 授权码生成器 / 计划书）：
    小修(文案、局部修复、参数微调) +0.01；新增功能或多项优化 +0.10；重大改版/重构 +1.00。
-   当前 1.00 为对外版本体系起点，顶栏「版本信息」与升级弹窗均由此常量驱动。 */
-var APP_VERSION='1.00';
+   1.00 为对外版本体系起点，当前 1.10，顶栏「版本信息」与升级弹窗均由此常量驱动。 */
+var APP_VERSION='1.21';
 var UPD_KEY='hzbzg_update_v1',UPD_URL_KEY='hzbzg_update_url_v1',CHECK_H=24;
-var DEFAULT_UPD_URL='';   /* 发布时可直接内置默认版本清单地址 */
+var DEFAULT_UPD_URL='https://tw57df112786.vicp.fun/static/version.js';   /* 发布时可直接内置默认版本清单地址 */
 
 function cmpVer(a,b){
   var pa=String(a||'0').split('.').map(function(x){return parseInt(x,10)||0;});
@@ -1337,6 +1383,8 @@ function init(){
   bindUpdate();updateUpdUI();
   /* 授权通过后才做自动升级检查，避免未登录时无意义请求；断网静默降级 */
   if(authStatus().ok)checkUpdate(false);
+  /* v1.20：打开软件时联网复查一次授权码状态，被吊销即提示，下次登录失效 */
+  recheckLicenseOnOpen();
 }
 init();
 </script>
