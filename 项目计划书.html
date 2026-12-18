@@ -93,12 +93,12 @@
       承诺达标合格证 · 项目计划书
     </h1>
     <div class="badges">
-      <span class="badge live">● 当前阶段：顶栏版本信息 + 统一版本体系（v 1.00）已建立 · 450 项自检通过</span>
+      <span class="badge live">● 当前阶段：项目已上传 GitHub 公开仓库（shuizeshan/hegezheng）· 主程序 v 1.00 · 450 项自检通过</span>
       <span class="badge">仅生产者</span>
       <span class="badge">纯文本二维码</span>
       <span class="badge">单文件 HTML</span>
     </div>
-    <div class="meta">项目根目录：E:\AI做的软件\承诺达标合格证　|　最后更新：2026-12-18 13:48　|　维护人：WorkBuddy（吴八哥）</div>
+    <div class="meta">项目根目录：E:\AI做的软件\承诺达标合格证　|　最后更新：2026-12-18 13:55　|　维护人：WorkBuddy（吴八哥）</div>
   </header>
 
   <div class="grid">
@@ -165,6 +165,7 @@
             <div class="ev"><div class="t">2026-12-18 13:22</div><div class="d">修复用户实测「切换不同软件规格显示内容不全」：根因为 autoFitText 缩小系数被 0.45 下限卡死，且 --fit 只缩放字号、不缩放勾选框 4.2mm / 内边距 2mm / 间距等固定版式量（40×30mm 时内容溢出 248px）。改为①全部 mm/px 版式量统一 calc(...*var(--fit)) 缩放；②二分收敛求「恰好放得下」的最大系数（0.10~1.28，末块留 3px 余量），切换规格自动匹配字号：80×60=68%、60×50=54%、70×50=57%、50×40=45%、40×30=33%；③测量期间临时归一预览缩放，fit 与屏幕缩放彻底解耦，打印克隆与 PNG 导出同步；④状态栏新增「自动字号」比例显示；⑤「快速预设（含参考软件规格）」改为「快速预设（标签格式比例）」。版本同步 v1.3.1，version.js 清单 356B。验证：10 轮 Edge 真实渲染自检合计 319 项全通过（5预设完整不裁切/6档预览缩放隔离/打印克隆/单位与自定义尺寸/字号与内边距与码占比/配置回放/PNG导出/QR文本绑定/勾选语义/标签库），5 规格总览截图目视确认全部字段完整。风险提示：40×30mm 紧凑全字段码仅 0.20mm/模块，软件已提示偏密，建议改用核心字段或加大标签。</div></div>
             <div class="ev"><div class="t">2026-12-18 13:37</div><div class="d">按用户提供的两张手机截图对齐扫码内容格式（用户确认：默认标准格式 + 保留紧凑模式；字段名照正常样本）。①新增 standard 模式并设为默认，输出结构＝承诺达标合格证 / 引导语 / ☑逐条承诺 / 承诺依据：/ ☑逐条依据 / 32横线分隔 / 6 个字段全称逐行（产品名称、数量（重量）、产地、承诺主体、联系方式、生产日期），去掉紧凑缩写与温馨提示；勾选状态仍只控制标签对勾，码内统一 ☑。②保留 compact/full/core 三档，四档 UI 与偏密建议同步（standard/full 偏密时建议切紧凑或加大标签）。③密度实测：标准格式 528B / V16(81×81)，80×60=0.373mm 清晰可扫、70×50=0.322 略偏密、60×50 及以下偏密；软件自动给 warn/bad 提示。④版本同步 v1.3.2，version.js 474B，流量按新文件重测：单次检查 ≈2.32KB（月 71.2KB）、gzip 升级 ≈32.2KB、月检查+1次升级 ≈0.099MB＝1GB 额度 0.0099%。验证：402 项 Edge 真实渲染自检全过（主回归 242 + 补充 77 + 本轮 83）＋ jsQR 真实解码回读 8/8 逐字一致（4 模式 × L/M 纠错）；模拟支付宝扫码结果页截图确认与正常样本格式一致。备注：旧标签库/配置快照回放仍忠实还原其保存的模式（多为 compact），可在「二维码内容模式」一键切到标准格式。</div></div>
             <div class="ev"><div class="t">2026-12-18 13:48</div><div class="d">顶栏「版权所有：水泽山」下一行新增「版本信息：v 1.00」（两行堆叠 brand-col / ver-tag），并确立统一版本体系：主软件 APP_VERSION 改为 1.00，顶栏版本、升级弹窗当前版本、远端 version.js 的 version 全部同源（改版本号只需动 APP_VERSION 一处，updateUpdUI 自动同步）；版本比较 cmpVer 按点分段，支持 1.00→1.01→1.10→2.00。新增递增规则（小修 +0.01 / 新增功能或多项优化 +0.10 / 重大改版 +1.00），写入主软件注释、发布说明新增「四、版本号规则」节、工作日志，后续每次更新按变化大小递增并同步五处（APP_VERSION / version.js / 发布说明头部 / 授权码生成器标注 / 计划书时间线）。version.js 420B。验证：本轮 48 项 Edge 真实渲染自检（两行上下关系、同源联动、cmpVer 五组比较、decide 更新判定、顶栏按钮未挤压、业务回归）+ 历史三轮 402 项回归全通过，合计 450 项；顶栏真实截图目视确认两行与右侧按钮正常。注意：版本号由内部 1.3.x 重置为对外 1.00 起点，此前若已发出旧版 HTML，其「检查更新」不会自动提示本版，需手动拷贝新版文件。</div></div>
+            <div class="ev"><div class="t">2026-12-18 13:55</div><div class="d">按用户要求把项目上传到 GitHub 仓库 <b>shuizeshan/hegezheng</b>（Public、原为空仓库、默认分支 main）。采用本地 git 建仓推送：新增 .gitignore 与 README.md，提交 7 个文件（主程序、项目计划书、发布与升级说明、version.js、追溯码扫码录入系统方案.miora、README、.gitignore），push 到 origin/main 成功，commit e948815。安全边界：.gitignore 排除「授权码生成器.html」（含签名密钥与出码界面）与「.workbuddy/」（含永久授权码、历史备份、工作日志、测试产物），已核对提交清单与内容，永久授权码未进入仓库；主程序本身内含离线校验密钥属既有架构事实（发布说明「诚实边界」已写明），授权码为便利门禁非防破解。本机 schannel 证书吊销检查报错改用 openssl 后端绕过，后续同步用 git add/commit/push 即可。本次仅仓库与文档层变更、主程序零改动，按版本号规则「根据功能变化大小递增」不升版本号，仍为 v 1.00。</div></div>
             <div class="ev future"><div class="t">待进行</div><div class="d">用户把 version.js 上传到博客并在软件内填版本清单地址（或分发带 ?upd= 参数的快捷方式）；实操试用授权码登录与生成器；按需部署 verify.php 启用账号登录；按需反馈迭代（可选：批量生成/打印机识别、A4大版式预设）。</div></div>
           </div>
         </div>
@@ -225,8 +226,9 @@
           <div>· <b>version.js</b> — 版本清单（420B，v 1.00），放博客根目录，自动推送升级信息</div>
           <div>· <b>发布与升级说明.html</b> — 交付边界 / 登录流程 / 发布 4 步 / 流量测算，仅自己留存</div>
           <div>· <b>项目计划书.html</b> — 实时计划主入口</div>
+          <div>· <b>GitHub 仓库</b> — shuizeshan/hegezheng（Public，main 分支），含 README.md 与 .gitignore；签发工具与本地工作数据不入库</div>
         </div>
-        <p style="font-size:12.5px;color:var(--sub);margin-top:10px">全部项目文件统一存放于本目录，路径清晰，不散落他处；修改前版本备份在 .workbuddy/backup/。</p>
+        <p style="font-size:12.5px;color:var(--sub);margin-top:10px">全部项目文件统一存放于本目录，路径清晰，不散落他处；修改前版本备份在 .workbuddy/backup/；公开副本同步在 GitHub 仓库。</p>
       </div>
 
       <div class="card">
