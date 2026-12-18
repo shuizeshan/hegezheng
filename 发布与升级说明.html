@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>发布与升级说明 · 承诺达标合格证生成器</title>
+<style>
+:root{--green:#15803d;--green-bg:#e8f5e9;--ink:#1f2937;--sub:#64748b;--line:#e2e8f0;--red:#dc2626;--red-bg:#fee2e2;--amber:#b45309;--amber-bg:#fef3c7;--blue:#1d4ed8;--blue-bg:#dbeafe}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:var(--ink);font:14px/1.75 "Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+header{background:linear-gradient(135deg,#15803d,#16a34a);color:#fff;border-radius:14px;padding:22px 26px;margin-bottom:20px}
+header h1{margin:0 0 6px;font-size:21px}header p{margin:0;opacity:.9;font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:16px}
+.card h2{margin:0 0 14px;font-size:16px;color:var(--green);border-left:4px solid var(--green);padding-left:10px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f8fafc;font-weight:800}td code,p code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.ok{color:var(--green);font-weight:800}.no{color:var(--red);font-weight:800}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:800}
+.tag.g{background:var(--green-bg);color:var(--green)}.tag.r{background:var(--red-bg);color:var(--red)}.tag.a{background:var(--amber-bg);color:var(--amber)}.tag.b{background:var(--blue-bg);color:var(--blue)}
+ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
+.note{background:var(--amber-bg);border-left:4px solid var(--amber);padding:12px 16px;border-radius:0 8px 8px 0;font-size:13px;margin:12px 0}
+.good{background:var(--green-bg);border-left:4px solid var(--green);padding:12px 16px;border-radius:0 8px 8px 0;font-size:13px;margin:12px 0}
+.num{font-family:ui-monospace,Consolas,monospace;font-weight:700}
+.foot{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
+</style></head>
+<body><div class="wrap">
+<header><h1>发布与升级说明</h1><p>承诺达标合格证生成器 · 交付边界 / 登录流程 / 版本推送 / 流量测算　|　更新：2026-12-18　|　版本 v 1.00</p></header>
+
+<div class="note"><b>本文件仅你自己留存，不要发给使用者</b>——里面包含发布流程与授权边界说明。发给对方的只有主软件 HTML + 授权码。</div>
+
+<div class="card"><h2>一、拷贝给别人的是哪个部分</h2>
+<table><tr><th>文件 / 内容</th><th>是否给对方</th><th>说明</th></tr>
+<tr><td><code>承诺达标合格证生成器.html</code>（约 94 KB）</td><td><span class="ok">✔ 给（唯一需要给的文件）</span></td><td>单文件、零依赖、双击即用；内含授权码校验与全部业务功能。</td></tr>
+<tr><td>一个授权码（<code>CPC-…</code>）</td><td><span class="ok">✔ 用授权码生成器出码发给对方</span></td><td>选 30/90/180/360 天或永久；到期后对方需换新码。</td></tr>
+<tr><td><code>授权码生成器.html</code></td><td><span class="no">✘ 绝不给</span></td><td>含签名密钥与出码界面，给了等于对方能自己出码。</td></tr>
+<tr><td><code>version.js</code></td><td><span class="tag a">放你博客，不用发</span></td><td>版本清单，对方软件自动来读。</td></tr>
+<tr><td><code>发布与升级说明.html</code>、<code>项目计划书.html</code>、<code>.workbuddy/</code></td><td><span class="no">✘ 不给</span></td><td>内部资料、备份与工作日志。</td></tr>
+</table>
+<div class="good"><b>对方的使用流程：</b>拿到 HTML 文件 → 双击打开（无需安装、无需联网、无需部署任何东西）→ 弹出登录框 → 粘贴你发的授权码 → 进入软件，使用内容录入、生成二维码、打印、导出 PNG、标签库、开具记录等全部功能。<br>对方的数据存在<b>他自己电脑的浏览器本地</b>，与你完全隔离；换电脑或清理浏览器数据会丢，提醒对方自行用「标签库导出」备份。</div>
+<div class="note"><b>诚实边界：</b>授权码是离线本地校验，主文件内含校验密钥，懂技术的人可从源码提取密钥自造码，或改系统时间绕过到期。这是「便利授权」，能挡住没码的人、管住正常使用期限，但不是防破解的强加密（此前已确认）。</div>
+</div>
+
+<div class="card"><h2>二、版本升级如何自动推送同步信息</h2>
+<p>采用<b>「版本清单 + 客户端定时拉取」</b>：你更新一次博客上的 <code>version.js</code> 和新版 HTML，所有使用者下次打开软件就自动看到「发现新版本 + 更新内容 + 下载入口」。不需要长连接、不需要服务端推送、不需要对方做任何配置。</p>
+<table><tr><th>环节</th><th>做法</th><th>技术实现</th></tr>
+<tr><td>服务端清单</td><td>博客根目录放 <code>version.js</code>（420 字节）</td><td><code>CPC_UPDATE_INFO({…})</code> 一句 JS，内含版本号、日期、更新摘要、新版下载地址、文件大小、是否强制</td></tr>
+<tr><td>客户端地址</td><td>软件「检查更新」弹窗里填一次地址并保存</td><td>存本机 localStorage；也支持打开时带 <code>?upd=https://你的域名/version.js</code> 自动记住（可做快捷方式发给对方）</td></tr>
+<tr><td>读取方式</td><td>动态 <code>&lt;script&gt;</code> 标签加载，绕开跨域限制</td><td>本地 <code>file://</code> 打开也能读，<b>不需要博客配置 CORS</b>；断网 / 404 / 超时一律静默降级，不影响使用</td></tr>
+<tr><td>检查频率</td><td>每 24 小时最多 1 次自动检查</td><td>localStorage 记录 lastCheck；手动点「检查更新 / 立即检查」可随时强制</td></tr>
+<tr><td>提示方式</td><td>顶栏红点 + 自动弹一次窗</td><td>显示当前版本、最新版本、更新日期、更新内容列表、「下载新版文件」「复制下载地址」；同一版本只自动弹一次，不反复打扰</td></tr>
+<tr><td>升级动作</td><td>对方点下载 → 替换本地 HTML 文件</td><td>标签库 / 开具记录 / 配置 / 授权状态都在浏览器 localStorage，<b>换文件后全部保留，无需重新输授权码</b></td></tr>
+</table>
+<p><b>你发布新版的 4 步：</b></p>
+<ol>
+<li>改完主软件后，把文件里的 <code>APP_VERSION</code> 提升（如 <code>1.4.0</code>）。</li>
+<li>更新 <code>version.js</code>：<code>version</code> 改为同版本号，写 <code>date</code> 与 <code>notes</code>（更新摘要），把 <code>url</code> 改成新版 HTML 的真实下载地址，<code>size</code> 填字节数；<code>force:true</code> 表示强制提示。</li>
+<li>把新版 HTML 和 <code>version.js</code> 一起上传到博客 / 花生壳站点。</li>
+<li>对方下次打开软件自动收到提示，点下载替换即可完成升级。</li>
+</ol>
+<div class="good">「自动推送同步升级信息」的实际效果：<b>你只改一次服务端文件，所有客户端自动获知</b>。因为清单用 script 标签读取，连 <code>verify.php</code> 都不用部署就能工作。</div>
+</div>
+
+<div class="card"><h2>三、每次升级需要多少花生壳流量</h2>
+<p>花生壳免费版：<b>1 GB / 月流量、1 Mbps 带宽、2 条映射</b>。以下按实测文件与 HTTP 开销测算。</p>
+<table><tr><th>项目</th><th>单次流量</th><th>月度 / 说明</th></tr>
+<tr><td>版本清单 <code>version.js</code> 内容</td><td class="num">420 B</td><td>实际文件大小（v 1.00 清单）</td></tr>
+<tr><td>请求头 + 响应头 + TLS/连接开销</td><td class="num">≈ 1 900 B</td><td>420 B 上行 + 280 B 下行 + 约 1 200 B 握手</td></tr>
+<tr><td><b>单次版本检查合计</b></td><td class="num"><b>≈ 2.32 KB</b></td><td>默认 1 天 1 次 → <b>69.6 KB / 月</b></td></tr>
+<tr><td>若不做节流（每次打开都查，8 次/天）</td><td class="num">—</td><td>约 557 KB / 月，仍很小，但没必要</td></tr>
+<tr><td>新版 HTML 未压缩下载</td><td class="num">97.2 KB</td><td>一次约 99.0 KB</td></tr>
+<tr><td><b>新版 HTML 走 gzip 下载</b></td><td class="num"><b>≈ 32.6 KB</b></td><td>gzip 后 30.8 KB + 头开销；1 Mbps 约 0.8 秒</td></tr>
+<tr><td><b>每月 1 次升级 + 全月检查</b></td><td class="num"><b>≈ 0.100 MB</b></td><td class="ok">占 1 GB 免费额度的 0.0097%</td></tr>
+</table>
+<div class="good"><b>结论：</b>「检查升级信息」每次约 2 KB；「真正下载一次升级」约 29 KB（压缩）～86 KB（不压缩）。哪怕一个月升级 10 次、每天检查，也远不到 1 MB，对 1 GB 月额度<b>完全可忽略</b>。真正需要注意的是别把大图片/视频放在被映射的站点上，那才会吃流量。</div>
+<div class="note">软件端已做三重省流：24 小时节流、同一版本只弹一次提示、断网/超时不重试。版本清单建议保持纯文本几百字节，别往里塞长内容。</div>
+</div>
+
+<div class="card"><h2>四、版本号规则（后续每次更新按此递增）</h2>
+<p>顶栏「版权所有：水泽山」下一行显示 <b>版本信息：v 1.00</b>；该号由主软件 <code>APP_VERSION</code> 驱动，与「检查更新」弹窗、远端 <code>version.js</code> 的 <code>version</code> 同源，全项目只认这一套号。</p>
+<table><tr><th>变化程度</th><th>递增</th><th>示例</th></tr>
+<tr><td>小修：文案、局部修复、参数微调</td><td class="num">+0.01</td><td>1.00 → 1.01</td></tr>
+<tr><td>中等：新增功能、多项优化、明显改动</td><td class="num">+0.10</td><td>1.00 → 1.10</td></tr>
+<tr><td>重大：版式重构、架构变化、大版本</td><td class="num">+1.00</td><td>1.00 → 2.00</td></tr>
+</table>
+<p style="margin-top:10px"><b>每次更新必须同步五处</b>：① 主软件 <code>APP_VERSION</code>（顶栏与升级弹窗自动跟着变）；② <code>version.js</code> 的 <code>version</code> 与 <code>notes</code>；③ 本说明头部版本与清单字节数；④ <code>授权码生成器.html</code> 的「配套主软件」标注；⑤ 项目计划书时间线 / 工作日志。</p>
+<div class="note">版本比较按点分段数字比较（1.00 &lt; 1.01 &lt; 1.10 &lt; 2.00），只能往上加，不要跳回更小的号，否则已发出的客户端不会提示升级。</div>
+</div>
+
+<div class="card"><h2>五、配套提醒</h2>
+<ul>
+<li>授权码到期：对方打开会提示「已过期（日期）」，你在 <code>授权码生成器.html</code> 出新码发过去，输入后继续使用；同一个码可在多台电脑同时用。</li>
+<li>博客账号登录：需另行部署 <code>verify.php</code> 并在登录框填接口地址（允许跨域），未部署不影响授权码登录与升级检查。</li>
+<li>数据备份：建议让对方定期用「标签库 → 导出全部 / 导入标签」做 JSON 备份；你的授权码生成器建议单独备份。</li>
+<li>修改前版本备份在 <code>.workbuddy/backup/</code>，需要回退随时可用。</li>
+</ul>
+</div>
+<div class="foot">版权所有：水泽山 · 本说明随项目进展持续更新</div>
+</div></body></html>

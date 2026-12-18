@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>承诺达标合格证 · 项目计划书</title>
+<style>
+  :root{
+    --green:#15803d; --green-l:#16a34a; --green-bg:#e8f5e9;
+    --ink:#1f2937; --sub:#64748b; --line:#e5e7eb; --bg:#f1f5f9;
+    --card:#ffffff; --amber:#b45309; --amber-bg:#fef3c7;
+    --blue:#1d4ed8; --blue-bg:#dbeafe; --gray-bg:#f3f4f6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;padding:28px 18px 60px}
+  .wrap{max-width:1180px;margin:0 auto}
+  header{background:linear-gradient(135deg,#15803d,#22a05a);color:#fff;border-radius:16px;
+    padding:26px 30px;box-shadow:0 8px 24px rgba(21,128,61,.22);position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;
+    border:26px solid rgba(255,255,255,.10);border-radius:50%}
+  header h1{font-size:26px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:12px}
+  header h1 svg{flex:none}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);
+    padding:5px 13px;border-radius:20px;font-size:13px;font-weight:600}
+  .badge.live{background:#fff;color:var(--green)}
+  .meta{margin-top:14px;font-size:13px;opacity:.92}
+  .grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;margin-top:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+    box-shadow:0 2px 10px rgba(15,23,42,.04)}
+  .card h2{font-size:16px;font-weight:700;display:flex;align-items:center;gap:9px;
+    padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+  .card h2 .n{width:22px;height:22px;border-radius:6px;background:var(--green-bg);color:var(--green);
+    font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+  .stack{display:flex;flex-direction:column;gap:18px}
+  p.desc{font-size:14px;color:#374151}
+  .kv{display:grid;grid-template-columns:88px 1fr;gap:8px 12px;font-size:13.5px;margin-top:6px}
+  .kv dt{color:var(--sub);font-weight:600}
+  .kv dd{color:var(--ink)}
+  .stages{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 16px}
+  .stage{font-size:12px;font-weight:600;padding:6px 11px;border-radius:8px;background:var(--gray-bg);color:var(--sub);white-space:nowrap}
+  .badge-done{background:var(--green-bg);color:var(--green)}
+  .stage.now{background:var(--green);color:#fff;box-shadow:0 0 0 3px var(--green-bg)}
+  .stage.done{background:var(--green-bg);color:var(--green)}
+  .arrow{color:#cbd5e1;font-size:13px}
+  .progress-wrap{margin-top:6px}
+  .progress-label{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-bottom:6px}
+  .bar{height:10px;background:#eef2f7;border-radius:20px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:15%;border-radius:20px;
+    background:linear-gradient(90deg,var(--green-l),#4ade80);transition:width .5s}
+  ol.plan{list-style:none;counter-reset:s}
+  ol.plan li{position:relative;padding:9px 0 9px 40px;border-bottom:1px dashed var(--line);font-size:13.5px}
+  ol.plite:last-child{border-bottom:none}
+  ol.plan li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;
+    width:24px;height:24px;border-radius:50%;background:var(--gray-bg);color:var(--sub);
+    font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  ol.plan li.done::before{background:var(--green-bg);color:var(--green)}
+  .tag{font-size:11px;padding:2px 9px;border-radius:12px;font-weight:600;margin-left:8px}
+  .t-mid{background:var(--amber-bg);color:var(--amber)}
+  .t-low{background:var(--blue-bg);color:var(--blue)}
+  ul.clean{list-style:none}
+  .item{padding:9px 0 9px 26px;position:relative;font-size:14px;border-bottom:1px dashed var(--line)}
+  .item:last-child{border-bottom:none}
+  .item::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;border-radius:50%}
+  .item.ok::before{background:var(--green-l);box-shadow:0 0 0 3px var(--green-bg)}
+  .item.todo::before{background:#fff;border:2px solid #cbd5e1}
+  .item.q::before{background:var(--amber);box-shadow:0 0 0 3px var(--amber-bg)}
+  .item small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:6px;margin-right:8px}
+  .pill.g{background:var(--green-bg);color:var(--green)}
+  .pill.a{background:var(--amber-bg);color:var(--amber)}
+  .pill.b{background:var(--blue-bg);color:var(--blue)}
+  .file{background:#0f172a;color:#7dd3a0;font-family:ui-monospace,Consolas,monospace;
+    font-size:12.5px;padding:10px 12px;border-radius:8px;word-break:break-all;margin-top:8px}
+  .timeline{position:relative;padding-left:22px;margin-top:6px}
+  .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .ev{position:relative;padding:0 0 18px 8px}
+  .ev::before{content:"";position:absolute;left:-20px;top:5px;width:11px;height:11px;border-radius:50%;
+    background:var(--green-l);border:2px solid #fff;box-shadow:0 0 0 2px var(--green-l)}
+  .ev.future::before{background:#fff;box-shadow:0 0 0 2px #94a3b8}
+  .ev .t{font-size:12px;color:var(--sub);font-weight:600}
+  .ev .d{font-size:14px;margin-top:2px}
+  .foot{text-align:center;color:var(--sub);font-size:12px;margin-top:26px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}.card{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 2l7 3v6c0 5-3 9-7 11-4-2-7-6-7-11V5l7-3z"/></svg>
+      承诺达标合格证 · 项目计划书
+    </h1>
+    <div class="badges">
+      <span class="badge live">● 当前阶段：顶栏版本信息 + 统一版本体系（v 1.00）已建立 · 450 项自检通过</span>
+      <span class="badge">仅生产者</span>
+      <span class="badge">纯文本二维码</span>
+      <span class="badge">单文件 HTML</span>
+    </div>
+    <div class="meta">项目根目录：E:\AI做的软件\承诺达标合格证　|　最后更新：2026-12-18 13:48　|　维护人：WorkBuddy（吴八哥）</div>
+  </header>
+
+  <div class="grid">
+    <!-- 主栏 -->
+    <div>
+      <div class="stack">
+        <div class="card">
+          <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>项目背景</h2>
+          <p style="font-size:14px;color:#374151">做一个能生成<strong>"承诺达标合格证"</strong>的软件：表单自定义录入农产品信息，自动生成含二维码的合格证，可打印、可导出；扫码后能显示这些数据。二维码要求微信、支付宝都能识别。</p>
+          <dl style="margin-top:12px;font-size:13.5px">
+            <dt style="font-weight:700;color:var(--green);margin-top:8px">合规依据</dt>
+            <dd style="color:#475569;padding-left:12px">《农产品质量安全承诺达标合格证管理办法》（农业农村部令 2025 年第 4 号）2026-02-01 施行；农业农村部公告第 989 号新样式 2026-05-01 起强制使用。</dd>
+            <dt style="font-weight:700;color:var(--green);margin-top:10px">证载 8 要素（必含）</dt>
+            <dd style="color:#475569;padding-left:12px">承诺事项、承诺依据、产品名称、产品数量、产地（具体到村）、承诺主体、联系方式、开具时间。</dd>
+            <dt style="font-weight:700;color:var(--green);margin-top:10px">二维码规范</dt>
+            <dd style="color:#475569;padding-left:12px">二维码周边或中间显著标明"承诺达标合格证"字样；扫码后首先显示合格证内容；可与追溯标签整合。</dd>
+          </dl>
+        </div>
+
+        <div class="card">
+          <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>当前阶段与进度</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+            <span style="background:var(--green-bg);color:var(--green);padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700">✓ 需求调研</span>
+            <span style="background:var(--green-bg);color:var(--green);padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700">✓ 方案设计</span>
+            <span style="background:var(--green-bg);color:var(--green);padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700">✓ 编码实现</span>
+            <span style="background:var(--green-bg);color:var(--green);padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700">✓ 测试验证</span>
+            <span style="background:var(--blue-bg);color:var(--blue);padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700">● 交付（可用）</span>
+          </div>
+          <div style="font-size:13px;color:var(--sub);display:flex;justify-content:space-between"><span>项目整体进度</span><strong style="color:var(--green)">约 95%</strong></div>
+          <div style="background:#e9edf2;border-radius:20px;height:10px;margin-top:7px;overflow:hidden">
+            <div style="width:95%;height:100%;background:linear-gradient(90deg,#15803d,#22a05a);border-radius:20px"></div>
+          </div>
+          <p style="font-size:13px;color:var(--sub);margin-top:10px">生成器已完成四大模块（内容录入/标签尺寸/字体设计/打印设置）+ 全联动，已通过 QR 解码回读与 DOM 端到端验证，可直接使用。</p>
+        </div>
+
+        <div class="card">
+          <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>执行计划（6 步）</h2>
+          <div class="stack" style="gap:9px">
+            <div style="display:flex;gap:11px;align-items:flex-start"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:var(--gray-bg);color:var(--sub);font-size:12px;font-weight:700;display:grid;place-items:center">1</span><div style="font-size:14px">单文件 HTML 骨架 + 989 号国标样式排版（左文字 / 右二维码）<span style="color:var(--amber);font-size:12px"> · 中</span></div></div>
+            <div style="display:flex;gap:11px;align-items:flex-start"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:var(--gray-bg);color:var(--sub);font-size:12px;font-weight:700;display:grid;place-items:center">2</span><div style="font-size:14px">内联 QR 二维码生成器（零依赖、无 CDN），纯文本编码全部字段<span style="color:var(--amber);font-size:12px"> · 中</span></div></div>
+            <div style="display:flex;gap:11px;align-items:flex-start"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:var(--gray-bg);color:var(--sub);font-size:12px;font-weight:700;display:grid;place-items:center">3</span><div style="font-size:14px">表单录入 + 实时预览：8 要素 + 自定义提示<span style="color:var(--blue);font-size:12px"> · 低</span></div></div>
+            <div style="display:flex;gap:11px;align-items:flex-start"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:var(--gray-bg);color:var(--sub);font-size:12px;font-weight:700;display:grid;place-items:center">4</span><div style="font-size:14px">A4 打印样式（一页一证）+ PNG 图片导出<span style="color:var(--amber);font-size:12px"> · 中</span></div></div>
+            <div style="display:flex;gap:11px;align-items:flex-start"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:var(--gray-bg);color:var(--sub);font-size:12px;font-weight:700;display:grid;place-items:center">5</span><div style="font-size:14px">localStorage 开具记录（满足 6 个月留存）+ 查询导出<span style="color:var(--blue);font-size:12px"> · 低</span></div></div>
+            <div style="display:flex;gap:11px;align-items:flex-start"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:var(--gray-bg);color:var(--sub);font-size:12px;font-weight:700;display:grid;place-items:center">6</span><div style="font-size:14px">验证：语法检查 + 二维码解码回读 + 打印预览<span style="color:var(--blue);font-size:12px"> · 低</span></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>变更记录 · 时间线</h2>
+          <div class="timeline">
+            <div class="ev"><div class="t">2026-12-17 17:58</div><div class="d">确定项目唯一根目录，创建本实时项目计划书作为主入口。</div></div>
+            <div class="ev"><div class="t">2026-12-17 17:56</div><div class="d">完成 3 项关键需求咨询：纯文本二维码 / 仅生产者 / 单张录入+打印+本地存储。输出 6 步执行计划。</div></div>
+            <div class="ev"><div class="t">2026-12-17 17:55</div><div class="d">项目启动。全网调研法规（989 号公告、2025 年第 4 号令）与案例（草料二维码、合规宝合格证小程序）。</div></div>
+            <div class="ev"><div class="t">2026-12-17 18:35</div><div class="d">贴标签方案验证：实测两种文本密度，解码回读100%一致；发现全文编码在小标签上过密，需加大标签或精简字段。已同步待确认问题。</div></div>
+            <div class="ev"><div class="t">2026-12-17 21:25</div><div class="d">生成器完成：新增标签尺寸设计（宽高/单位/预设/自定义）、字体大小设计（6项+实时预览）、打印设置（纸张/方向/边距/预览/配置存取）三大模块，并与内容录入/二维码/打印全流程联动。通过 QR 解码回读 + DOM 端到端验证，零 JS 错误。</div></div>
+            <div class="ev"><div class="t">2026-12-18 10:45</div><div class="d">按草料云标签参考界面重构：修复"预览只见二维码"致命问题（canvas 尺寸写死 w/3mm 暴涨盖住文字）；二维码改用内联 SVG（打印/预览完整保留、不再空白）；标签补齐引导语+三条承诺勾选+承诺依据+分隔线+6字段+温馨提示的参考版式；内容项支持勾选/编辑/增删；默认 80×60mm。26 项端到端验证全通过（含 SVG 解码回读 100% 一致、打印克隆二维码完整）。</div></div>
+            <div class="ev"><div class="t">2026-12-18 10:58</div><div class="d">修复实测反馈"显示不全 + 全字段扫不上码"：①文字区 autoFitText 自动缩放（--fit）保证所有字段完整显示不裁切；②新增三档码模式，默认"紧凑全字段"（去换行/重复标题/冗余词）：全文从 539B/V18(89×89)/0.18mm 降到 392B/V13(69×69)/0.43mm，全字段清晰可扫；③纠错默认 L、二维码占比提至 45%、修正尺寸虚扣；④新增扫码内容预览面板与智能可扫性建议。三模式 jsQR 解码 100% 一致，Edge 真实渲染截图确认完整显示与清晰码。</div></div>
+            <div class="ev"><div class="t">2026-12-18 11:10</div><div class="d">界面逻辑优化：①勾选语义修正——左侧承诺/依据未勾选时文字仍完整显示并写入二维码，勾选只控制标签上的对勾（√），PNG 导出同步；②新增屏幕预览缩放（50%~300%，按钮/滑块/复位，默认150%），缩放只作用于独立包裹层 zoomWrap，不进入 labelCard、打印、PNG 导出，打印页强制 zoom:1；缩放值本地记忆。37 项端到端验证全通过（含 jsQR 回读一致、打印尺寸未变、Edge 真实渲染 150%/250% 截图确认）。</div></div>
+            <div class="ev"><div class="t">2026-12-18 11:22</div><div class="d">新增「标签库」Tab，支持多标签方案保存与跨天复用：完整配置快照（内容/尺寸/字体/打印/二维码模式）存 localStorage（键 cpc_label_lib_v1）；卡片网格含示意缩略图、名称、尺寸、更新时间，支持搜索、打开设计、覆盖保存、复制、重命名、删除、整库导出/导入 JSON。用户场景「A品设计保存→次日打开只改日期复用；B品独立保存」跑通，打开未保存修改实时提示。42 项端到端验证全通过（含二维码改日期后解码回读一致、打印/缩放隔离），Edge 真实渲染确认卡片布局。</div></div>
+            <div class="ev"><div class="t">2026-12-18 11:34</div><div class="d">修复用户实测「导出的 PNG 显示和排版错乱」。根因：exportPNG 是独立手写 canvas 排版，与预览 DOM/CSS 不同步——①未应用预览的 autoFit 缩放系数 --fit（字号撑爆）②承诺/依据长文本不换行压到二维码③温馨提示强制跳到底部覆盖字段④依据单列与预览两列不一致。重写导出为「测量→按需整体缩放→统一宽度换行顺序绘制」，复用 --fit、依据改两列按行填充、加竖分隔线对齐二维码列。验证：canvas 绘制调用级 15 项全通过（文字不越界/不侵入二维码列/提示在字段后/长文本换行/fit 传递/两列布局），Edge 真实导出 PNG 截图确认排版完整无重叠，对勾与勾选状态一致。</div></div>
+            <div class="ev"><div class="t">2026-12-18 11:45</div><div class="d">按用户提供的「目标效果参考图」优化标签版式（用户拍板：保持 80×60mm 小标签 + 贴近参考图）。改动：①去掉文字区与二维码之间的竖虚线、去掉二维码下方"承诺达标合格证"字样（主标题已含该字样，满足989号公告）；②勾选框 3.2mm→4.2mm 并加粗、横分隔线 1.3px→2px 实线；③行高 1.45→1.32、各间距压缩，温馨提示由贴底改为紧跟字段（消除中下部留白）；④字号体系整体上调（标题16→18、正文12→13、提示11→12）；⑤autoFitText 升级为双向（留白时最多放大1.28倍撑满、超出时缩小防裁）；⑥PNG 导出同步去竖线/加粗分隔线/加大勾选框/字号对齐。验证：27 项端到端全通过（含 QR 解码回读一致、0.43mm/模块可扫、PNG 无竖线且字段完整、旧标签库配置兼容），Edge 真实渲染 + 真实导出 PNG 截图确认贴近参考图版式。</div></div>
+            <div class="ev"><div class="t">2026-12-18 12:50</div><div class="d">新增授权码门禁（用户确认：双入口并存任一通过 / 从生成当天算 / 带签名CPC码）。启动弹登录框：授权码登录 + 博客账号登录（后者需部署verify.php接口并填地址，未配置不影响授权码）。授权码自包含时长(30/90/180/360/永久)+签发日+HMAC-SHA256签名，纯JS内联（file://可用，与标准算法6项比对一致），本地离线校验、不耗流量、不绑设备可多机同用；到期弹框要新码，记住登录8天，支持退出登录/授权信息。新增独立「授权码生成器.html」：选时长+签发日批量出码、生成永久码、自检、导出TXT，与主软件同一密钥。为已交付的永久码 CPC-...Dzb4wqz4spKm 已交叉校验通过。修正UTC差一天bug（到期日改本地日期）。32项端到端全通过（出码→主软件校验、篡改/过期拒绝、5机共用、续期、门禁交互、业务数据隔离），Edge 真实渲染确认双界面。安全边界已明示：离线改系统时间/清本地数据可绕过，属便利授权非强加密。</div></div>
+            <div class="ev"><div class="t">2026-12-18 13:05</div><div class="d">新增「分发边界 + 版本升级自动推送 + 花生壳流量测算」能力。①明确交付物：拷贝给使用者只有「承诺达标合格证生成器.html」+ 一个授权码；授权码生成器(含密钥)、version.js、发布说明、.workbuddy 均不外发。②升级机制：博客放 312B 的 version.js 版本清单，软件用动态 &lt;script&gt; 标签读取（绕开 CORS，file:// 直接可用），24 小时节流、断网/超时静默降级；发现新版顶栏红点 + 弹窗展示版本号/日期/更新摘要/下载入口，同版本只自动弹一次；换新版 HTML 后本地标签库/记录/配置/授权状态全保留。③发布流程 4 步（升 APP_VERSION → 改 version.js → 上传 → 客户端自动获知）。④加固：删除主软件内未被引用的冗余出码函数 genAuthCode（测试发现的真实缺陷）。⑤流量实测：单次版本检查 2.16KB（月 64.8KB），一次升级下载 gzip 32.0KB / 未压缩 95.6KB，月检查+1次升级约 0.095MB = 免费 1GB 额度的 0.0092%。新增 version.js 与「发布与升级说明.html」，授权码生成器标注配套版本。验证：6+1 轮内核虚拟测试（58+17 项）、端到端 74 项全通过、Edge 真实渲染升级弹窗/说明页、真实 HTTP 服务实测 file:// 成功读取未配置 CORS 的 version.js 且仅 1 次请求。</div></div>
+            <div class="ev"><div class="t">2026-12-18 13:22</div><div class="d">修复用户实测「切换不同软件规格显示内容不全」：根因为 autoFitText 缩小系数被 0.45 下限卡死，且 --fit 只缩放字号、不缩放勾选框 4.2mm / 内边距 2mm / 间距等固定版式量（40×30mm 时内容溢出 248px）。改为①全部 mm/px 版式量统一 calc(...*var(--fit)) 缩放；②二分收敛求「恰好放得下」的最大系数（0.10~1.28，末块留 3px 余量），切换规格自动匹配字号：80×60=68%、60×50=54%、70×50=57%、50×40=45%、40×30=33%；③测量期间临时归一预览缩放，fit 与屏幕缩放彻底解耦，打印克隆与 PNG 导出同步；④状态栏新增「自动字号」比例显示；⑤「快速预设（含参考软件规格）」改为「快速预设（标签格式比例）」。版本同步 v1.3.1，version.js 清单 356B。验证：10 轮 Edge 真实渲染自检合计 319 项全通过（5预设完整不裁切/6档预览缩放隔离/打印克隆/单位与自定义尺寸/字号与内边距与码占比/配置回放/PNG导出/QR文本绑定/勾选语义/标签库），5 规格总览截图目视确认全部字段完整。风险提示：40×30mm 紧凑全字段码仅 0.20mm/模块，软件已提示偏密，建议改用核心字段或加大标签。</div></div>
+            <div class="ev"><div class="t">2026-12-18 13:37</div><div class="d">按用户提供的两张手机截图对齐扫码内容格式（用户确认：默认标准格式 + 保留紧凑模式；字段名照正常样本）。①新增 standard 模式并设为默认，输出结构＝承诺达标合格证 / 引导语 / ☑逐条承诺 / 承诺依据：/ ☑逐条依据 / 32横线分隔 / 6 个字段全称逐行（产品名称、数量（重量）、产地、承诺主体、联系方式、生产日期），去掉紧凑缩写与温馨提示；勾选状态仍只控制标签对勾，码内统一 ☑。②保留 compact/full/core 三档，四档 UI 与偏密建议同步（standard/full 偏密时建议切紧凑或加大标签）。③密度实测：标准格式 528B / V16(81×81)，80×60=0.373mm 清晰可扫、70×50=0.322 略偏密、60×50 及以下偏密；软件自动给 warn/bad 提示。④版本同步 v1.3.2，version.js 474B，流量按新文件重测：单次检查 ≈2.32KB（月 71.2KB）、gzip 升级 ≈32.2KB、月检查+1次升级 ≈0.099MB＝1GB 额度 0.0099%。验证：402 项 Edge 真实渲染自检全过（主回归 242 + 补充 77 + 本轮 83）＋ jsQR 真实解码回读 8/8 逐字一致（4 模式 × L/M 纠错）；模拟支付宝扫码结果页截图确认与正常样本格式一致。备注：旧标签库/配置快照回放仍忠实还原其保存的模式（多为 compact），可在「二维码内容模式」一键切到标准格式。</div></div>
+            <div class="ev"><div class="t">2026-12-18 13:48</div><div class="d">顶栏「版权所有：水泽山」下一行新增「版本信息：v 1.00」（两行堆叠 brand-col / ver-tag），并确立统一版本体系：主软件 APP_VERSION 改为 1.00，顶栏版本、升级弹窗当前版本、远端 version.js 的 version 全部同源（改版本号只需动 APP_VERSION 一处，updateUpdUI 自动同步）；版本比较 cmpVer 按点分段，支持 1.00→1.01→1.10→2.00。新增递增规则（小修 +0.01 / 新增功能或多项优化 +0.10 / 重大改版 +1.00），写入主软件注释、发布说明新增「四、版本号规则」节、工作日志，后续每次更新按变化大小递增并同步五处（APP_VERSION / version.js / 发布说明头部 / 授权码生成器标注 / 计划书时间线）。version.js 420B。验证：本轮 48 项 Edge 真实渲染自检（两行上下关系、同源联动、cmpVer 五组比较、decide 更新判定、顶栏按钮未挤压、业务回归）+ 历史三轮 402 项回归全通过，合计 450 项；顶栏真实截图目视确认两行与右侧按钮正常。注意：版本号由内部 1.3.x 重置为对外 1.00 起点，此前若已发出旧版 HTML，其「检查更新」不会自动提示本版，需手动拷贝新版文件。</div></div>
+            <div class="ev future"><div class="t">待进行</div><div class="d">用户把 version.js 上传到博客并在软件内填版本清单地址（或分发带 ?upd= 参数的快捷方式）；实操试用授权码登录与生成器；按需部署 verify.php 启用账号登录；按需反馈迭代（可选：批量生成/打印机识别、A4大版式预设）。</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 侧栏 -->
+    <div class="stack">
+      <div class="card">
+        <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>已完成事项</h2>
+        <div class="stack" style="gap:9px;font-size:13.5px">
+          <div class="ev" style="padding-bottom:0"><div class="d">✓ 全网法规与同类软件调研</div></div>
+          <div class="ev" style="padding-bottom:0"><div class="d">✓ 明确合规红线（8 要素 + 二维码规范）</div></div>
+          <div class="ev" style="padding-bottom:0"><div class="d">✓ 完成 3 项关键需求咨询</div></div>
+          <div class="ev" style="padding-bottom:0"><div class="d">✓ 确定技术方案与执行计划</div></div>
+          <div class="ev" style="padding-bottom:0"><div class="d">✓ 建立项目根目录与计划书</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/></svg>关键决策（已定）</h2>
+        <table style="width:100%;font-size:13px;border-collapse:collapse">
+          <tr><td style="padding:7px 0;border-bottom:1px solid var(--line);color:var(--sub)">扫码形式</td><td style="padding:7px 0;border-bottom:1px solid var(--line);font-weight:600">纯文本（离线 · 无需服务器）</td></tr>
+          <tr><td style="padding:7px 0;border-bottom:1px solid var(--line);color:var(--sub)">主体类型</td><td style="padding:7px 0;border-bottom:1px solid var(--line);font-weight:600">仅生产者</td></tr>
+          <tr><td style="padding:7px 0;border-bottom:1px solid var(--line);color:var(--sub)">开票方式</td><td style="padding:7px 0;border-bottom:1px solid var(--line);font-weight:600">单张录入 + 打印 + 本地存储</td></tr>
+          <tr><td style="padding:7px 0;color:var(--sub)">版本号规则</td><td style="padding:7px 0;font-weight:600">v 1.00 起 · 小修+0.01 / 中改+0.10 / 重大+1.00</td></tr>
+        </table>
+      </div>
+
+        <div class="card">
+          <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5M12 16h.01"/></svg>待确认问题</h2>
+        <div style="font-size:13.5px">
+          <p style="margin-bottom:12px"><span class="badge" style="background:var(--amber-bg);color:var(--amber);padding:2px 9px">待你操作</span> <strong>版本清单地址</strong>：把你的花生壳/博客域名给我，或自己把 <code>version.js</code> 上传后在软件「检查更新」弹窗填入地址。<br><span style="color:var(--sub);font-size:12px">未填地址时升级检查自动跳过，不影响任何功能；也可分发带 ?upd=地址 的快捷方式免手工填。</span></p>
+          <p style="margin-bottom:10px"><span class="badge" style="background:var(--amber-bg);color:var(--amber);padding:2px 9px">待你操作</span> <strong>新版文件下载地址</strong>：发新版时需把 <code>version.js</code> 的 <code>url</code> 改成真实可下载地址（当前为空占位）。</p>
+          <p><span class="badge" style="background:var(--amber-bg);color:var(--amber);padding:2px 9px">可选</span> <strong>是否强制升级</strong>：<code>force:true</code> 可让客户端必定提示；默认 false（普通提示）。<br><span style="color:var(--sub);font-size:12px">历史已解决：标签尺寸/码内文本（紧凑全字段模式）、承诺事项措辞、勾选语义、预览缩放、PNG排版、版式对齐参考图、切换规格自动字号与内容完整显示、扫码内容格式对齐常规合格证。</span></p>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:#fcd34d">
+        <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M12 2l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg>标签打印可行性验证（2026-12-17 实测）</h2>
+        <p style="font-size:13px;color:#475569;margin-bottom:8px">程序生成二维码 + jsQR 解码回读，结果 100% 一致。物理可扫性按单模块≥0.33mm阈值推算：</p>
+        <table style="width:100%;font-size:12px;border-collapse:collapse">
+          <tr style="background:var(--gray-bg)"><th style="text-align:left;padding:5px;border:1px solid var(--line)">场景</th><th style="padding:5px;border:1px solid var(--line)">模块</th><th style="padding:5px;border:1px solid var(--line)">25mm标签</th><th style="padding:5px;border:1px solid var(--line)">回读</th></tr>
+          <tr><td style="padding:5px;border:1px solid var(--line)">全文520字节</td><td style="text-align:center;padding:5px;border:1px solid var(--line)">89×89</td><td style="text-align:center;padding:5px;border:1px solid var(--line);color:#b45309">0.28mm 难扫</td><td style="text-align:center;padding:5px;border:1px solid var(--line);color:var(--green)">一致✓</td></tr>
+          <tr><td style="padding:5px;border:1px solid var(--line)">核心字段139字节</td><td style="text-align:center;padding:5px;border:1px solid var(--line)">49×49</td><td style="text-align:center;padding:5px;border:1px solid var(--line);color:var(--green)">0.51mm 清晰</td><td style="text-align:center;padding:5px;border:1px solid var(--line);color:var(--green)">一致✓</td></tr>
+        </table>
+        <p style="font-size:12px;color:var(--sub);margin-top:8px">结论：全文需 50×40mm 标签（码印35mm达0.39mm）；精简字段则小标签即可。推荐按标签规格定取舍。</p>
+      </div>
+
+      <div class="card">
+        <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>最终成果</h2>
+        <div class="file" style="background:var(--green-bg);border:1px solid #c8e6c9;border-radius:9px;padding:10px 12px;font-size:13px;word-break:break-all">
+          <strong style="color:var(--green)">承诺达标合格证生成器.html</strong> <span style="color:var(--sub);font-size:12px">（唯一发给使用者的文件）</span><br>
+          <span style="color:var(--sub)">单文件 · 全内联 · 零依赖 · 双击即用 · 已验证 ✓</span>
+        </div>
+        <div style="font-size:12.5px;color:#475569;margin-top:10px;line-height:2">
+          <div>· <b>授权码生成器.html</b> — 自己出码用，含密钥，<b style="color:var(--red)">不分发</b></div>
+          <div>· <b>version.js</b> — 版本清单（420B，v 1.00），放博客根目录，自动推送升级信息</div>
+          <div>· <b>发布与升级说明.html</b> — 交付边界 / 登录流程 / 发布 4 步 / 流量测算，仅自己留存</div>
+          <div>· <b>项目计划书.html</b> — 实时计划主入口</div>
+        </div>
+        <p style="font-size:12.5px;color:var(--sub);margin-top:10px">全部项目文件统一存放于本目录，路径清晰，不散落他处；修改前版本备份在 .workbuddy/backup/。</p>
+      </div>
+
+      <div class="card">
+        <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3"/></svg>技术选型</h2>
+        <p style="font-size:13.5px;color:#475569">单文件 HTML，CSS / JS / QR 算法全部内联，零 CDN；数据用 localStorage 本地存储；A4 打印 + PNG 导出；授权码 HMAC-SHA256 本地校验；版本升级用动态 script 标签读取远端 version.js（免 CORS、24h 节流、断网静默）。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">本计划书随项目进展持续更新 · 每次重要调整后刷新"最后更新"与时间线</div>
+</div>
+</body>
+</html>
