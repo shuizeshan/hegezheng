@@ -23,7 +23,7 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 .foot{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
 </style></head>
 <body><div class="wrap">
-<header><h1>发布与升级说明</h1><p>承诺达标合格证生成器 · 交付边界 / 登录流程 / 版本推送 / 流量测算　|　更新：2026-12-18　|　版本 v 1.21</p></header>
+<header><h1>发布与升级说明</h1><p>承诺达标合格证生成器 · 交付边界 / 登录流程 / 版本推送 / 流量测算　|　更新：2026-12-18　|　版本 v 1.22</p></header>
 
 <div class="note"><b>本文件仅你自己留存，不要发给使用者</b>——里面包含发布流程与授权边界说明。发给对方的只有主软件 HTML + 授权码。</div>
 
@@ -62,7 +62,7 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 <div class="card"><h2>三、每次升级需要多少花生壳流量</h2>
 <p>花生壳免费版：<b>1 GB / 月流量、1 Mbps 带宽、2 条映射</b>。以下按实测文件与 HTTP 开销测算。</p>
 <table><tr><th>项目</th><th>单次流量</th><th>月度 / 说明</th></tr>
-<tr><td>版本清单 <code>version.js</code> 内容</td><td class="num">386 B</td><td>实际文件大小（v 1.21 清单）</td></tr>
+<tr><td>版本清单 <code>version.js</code> 内容</td><td class="num">407 B</td><td>实际文件大小（v 1.22 清单）</td></tr>
 <tr><td>请求头 + 响应头 + TLS/连接开销</td><td class="num">≈ 1865 B</td><td>386 B 上行 + 280 B 下行 + 约 1 200 B 握手</td></tr>
 <tr><td><b>单次版本检查合计</b></td><td class="num"><b>≈ 2.20 KB</b></td><td>默认 1 天 1 次 → <b>66.1 KB / 月</b></td></tr>
 <tr><td>若不做节流（每次打开都查，8 次/天）</td><td class="num">—</td><td>约 494 KB / 月，仍很小，但没必要</td></tr>
@@ -75,7 +75,7 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 </div>
 
 <div class="card"><h2>四、版本号规则（后续每次更新按此递增）</h2>
-<p>顶栏「版权所有：水泽山」下一行显示 <b>版本信息：v 1.21</b>；该号由主软件 <code>APP_VERSION</code> 驱动，与「检查更新」弹窗、远端 <code>version.js</code> 的 <code>version</code> 同源，全项目只认这一套号。</p>
+<p>顶栏「版权所有：水泽山」下一行显示 <b>版本信息：v 1.22</b>；该号由主软件 <code>APP_VERSION</code> 驱动，与「检查更新」弹窗、远端 <code>version.js</code> 的 <code>version</code> 同源，全项目只认这一套号。</p>
 <table><tr><th>变化程度</th><th>递增</th><th>示例</th></tr>
 <tr><td>小修：文案、局部修复、参数微调</td><td class="num">+0.01</td><td>1.00 → 1.01</td></tr>
 <tr><td>中等：新增功能、多项优化、明显改动</td><td class="num">+0.10</td><td>1.00 → 1.10</td></tr>
@@ -98,7 +98,7 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 <div class="card"><h2>六、配套提醒</h2>
 <ul>
 <li>授权码到期：对方打开会提示「已过期（日期）」，你在 <code>授权码生成器.html</code> 出新码发过去，输入后继续使用；同一个码可在多台电脑同时用。</li>
-<li>博客账号登录：<b>已上线</b>（2026-12-18）。服务端 <code>/bot-api/cpc-login</code> 复用 Halo 账号做 CSRF 表单校验并带 CORS 头，只转发不落盘；使用者在「博客账号登录」Tab 填一次 <code>https://tw57df112786.vicp.fun/bot-api/cpc-login</code> 即可，登录有效期 30 天。未填 / 断网不影响授权码登录与升级检查。</li>
+<li>博客账号登录：<b>已上线</b>（2026-12-18）。服务端 <code>/bot-api/cpc-login</code> 复用 Halo 账号做 CSRF 表单校验并带 CORS 头，只转发不落盘；v1.22 起「博客账号登录」Tab 的接口地址 <code>https://tw57df112786.vicp.fun/bot-api/cpc-login</code> <b>已内置并自动填入</b>，使用者只需输入账号密码即可，登录有效期 30 天。账号密码仅向官方接口核验，不保存在本机；断网不影响授权码登录与升级检查。</li>
 <li>数据备份：建议让对方定期用「标签库 → 导出全部 / 导入标签」做 JSON 备份；你的授权码生成器建议单独备份。</li>
 <li>修改前版本备份在 <code>.workbuddy/backup/</code>，需要回退随时可用。</li>
 </ul>
@@ -107,6 +107,15 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 <p>顶栏「版权所有：水泽山」与「版本信息」原为两种样式（一个胶囊、一个裸文字），现统一为同一个 <code>.brand-chip</code> 类，真实 Edge computedStyle 比对 10 项属性完全一致。本次按版本号规则属<b>小改 +0.01</b>：1.20 → 1.21，<code>APP_VERSION</code>、<code>version.js</code>、顶栏显示、各文档标注同源。</p>
 <div class="good"><b>升级提示实链路（本次演示）</b>：发布者只改服务端 <code>/static/version.js</code> 与 <code>/static/hegezheng/cert.html</code> → 使用者手里的 v1.20 打开软件（或点「检查更新」）→ 动态 script 读取清单 → 顶栏出现红点与「发现新版本」→ 自动弹一次窗，显示当前版本 / 最新版本 / 更新日期 / 更新内容 / 「下载新版文件」→ 下载后直接替换本 HTML 即可，本地标签库、开具记录、设置与授权状态都保留。</div>
 <div class="note">同一版本只自动弹一次（<code>notified</code> 标记），24 小时节流；断网 / 清单不可达静默跳过，不影响任何功能。老客户端不会被强制升级，靠这条提示自行更换文件。</div>
+</div>
+<div class="card"><h2>八、v1.22 接口地址自动填入 + 服务端登录兼容修复</h2>
+<p>本次为<b>小改 +0.01</b>：1.21 → 1.22。<code>APP_VERSION</code>、<code>version.js</code>、顶栏显示、各文档标注同源。改动两处：</p>
+<ul>
+<li>「博客账号登录」Tab 的验证接口地址由空占位改为<b>内置并自动填入</b> <code>https://tw57df112786.vicp.fun/bot-api/cpc-login</code>，使用者打开即用，无需手填；提示文案同步改为「已内置并自动填入」。</li>
+<li>服务端 <code>/bot-api/cpc-login</code> 升级到 v1.22 协议：适配 Halo 2.27 前端 RSA 加密密码 + CSRF 表单登录，账号核验更稳定（纯服务端改动，已于当日先期上线）。</li>
+</ul>
+<div class="good"><b>客户体验</b>：手里的 v1.21 打开软件会读清单 → 顶栏红点 + 自动弹一次「发现新版本 v1.22」→ 显示本次更新内容 → 点「下载新版文件」替换 HTML 即可，标签库 / 开具记录 / 授权状态全部保留。换到 v1.22 后再打开即「已是最新」。</div>
+<div class="note">接口地址内置不等于写死账号：账号密码仍需每次输入，只向官方接口核验，不落本机；如网络不通可改用授权码登录。</div>
 </div>
 <div class="foot">版权所有：水泽山 · 本说明随项目进展持续更新</div>
 </div></body></html>
