@@ -23,7 +23,7 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 .foot{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
 </style></head>
 <body><div class="wrap">
-<header><h1>发布与升级说明</h1><p>承诺达标合格证生成器 · 交付边界 / 登录流程 / 版本推送 / 流量测算　|　更新：2026-12-19　|　版本 v 1.23</p></header>
+<header><h1>发布与升级说明</h1><p>承诺达标合格证生成器 · 交付边界 / 登录流程 / 版本推送 / 流量测算　|　更新：2026-12-19　|　版本 v 1.24</p></header>
 
 <div class="note"><b>本文件仅你自己留存，不要发给使用者</b>——里面包含发布流程与授权边界说明。发给对方的只有主软件 HTML + 授权码。</div>
 
@@ -62,7 +62,7 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 <div class="card"><h2>三、每次升级需要多少花生壳流量</h2>
 <p>花生壳免费版：<b>1 GB / 月流量、1 Mbps 带宽、2 条映射</b>。以下按实测文件与 HTTP 开销测算。</p>
 <table><tr><th>项目</th><th>单次流量</th><th>月度 / 说明</th></tr>
-<tr><td>版本清单 <code>version.js</code> 内容</td><td class="num">368 B</td><td>实际文件大小（v 1.23 清单）</td></tr>
+<tr><td>版本清单 <code>version.js</code> 内容</td><td class="num">458 B</td><td>实际文件大小（v 1.24 清单）</td></tr>
 <tr><td>请求头 + 响应头 + TLS/连接开销</td><td class="num">≈ 1865 B</td><td>386 B 上行 + 280 B 下行 + 约 1 200 B 握手</td></tr>
 <tr><td><b>单次版本检查合计</b></td><td class="num"><b>≈ 2.20 KB</b></td><td>默认 1 天 1 次 → <b>66.1 KB / 月</b></td></tr>
 <tr><td>若不做节流（每次打开都查，8 次/天）</td><td class="num">—</td><td>约 494 KB / 月，仍很小，但没必要</td></tr>
@@ -75,7 +75,7 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 </div>
 
 <div class="card"><h2>四、版本号规则（后续每次更新按此递增）</h2>
-<p>顶栏「版权所有：水泽山」下一行显示 <b>版本信息：v 1.23</b>；该号由主软件 <code>APP_VERSION</code> 驱动，与「检查更新」弹窗、远端 <code>version.js</code> 的 <code>version</code> 同源，全项目只认这一套号。</p>
+<p>顶栏「版权所有：水泽山」下一行显示 <b>版本信息：v 1.24</b>；该号由主软件 <code>APP_VERSION</code> 驱动，与「检查更新」弹窗、远端 <code>version.js</code> 的 <code>version</code> 同源，全项目只认这一套号。</p>
 <table><tr><th>变化程度</th><th>递增</th><th>示例</th></tr>
 <tr><td>小修：文案、局部修复、参数微调</td><td class="num">+0.01</td><td>1.00 → 1.01</td></tr>
 <tr><td>中等：新增功能、多项优化、明显改动</td><td class="num">+0.10</td><td>1.00 → 1.10</td></tr>
@@ -126,6 +126,16 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 </ul>
 <div class="good"><b>客户体验</b>：登录与升级流程更聚焦，不再暴露发布者配置项；打开软件仍自动检查升级（24h 节流、红点提示），客户可点「立即检查更新」手动刷新，发现新版本照常弹窗并下载。手里的 v1.22 打开会提示升级到 v1.23，下载替换 HTML 即可，标签库 / 开具记录 / 授权状态全部保留。</div>
 <div class="note">这些界面文字仅为显示层精简，不影响任何功能：接口地址仍自动填入、账号密码仍只向官方接口核验不落本机、授权码台账 / 吊销 / 升级推送逻辑均不变。</div>
+</div>
+<div class="card"><h2>十、v1.24 标签库数据迁移提示</h2>
+<p>本次为<b>小改 +0.01</b>：1.23 → 1.24。经真实 Edge 实测确认：<b>升级本身不会动标签库数据</b>——标签库存在固定键 <code>cpc_label_lib_v1</code>（键名不带版本号），升级检查只读取 <code>version.js</code> 并弹窗、下载，没有任何清空或覆盖标签库的代码；同一台电脑用同一种打开方式，替换文件、换文件夹、改文件名、触发检查更新，标签库全部保留。</p>
+<ul>
+<li>升级弹窗底部提示改写为：下载后请<b>替换原来的本地文件、并仍用原来的方式打开</b>；标签库 / 开具记录 / 设置 / 授权状态都存在本机浏览器里，替换文件不会丢失。</li>
+<li>明确警告：<b>不要改用在线网址打开新版</b>——浏览器按来源（origin）隔离 <code>localStorage</code>，换了打开方式会看不到原来存的标签库（数据并未丢失，仍在原来源下）。</li>
+<li>标签库空态新增迁移指引：若此前存过标签、现在却看不到，多半是换了打开方式（本地文件 ↔ 在线网址，或内网 ↔ 外网），请用原方式打开旧文件点「导出全部」备份，再到新方式点「导入」恢复，并固定用同一种方式打开。</li>
+</ul>
+<div class="good"><b>数据边界（诚实说明）</b>：本地 <code>file://</code> 页面之间共享存储，本地文件无论怎么替换 / 换路径 / 改名都不丢数据；但 <code>file://</code> ↔ <code>https://</code> 在线网址、外网域名 ↔ 内网 IP 属不同来源，互不共享——这是浏览器安全机制，不是升级 bug，靠「导出全部 / 导入」迁移即可。</div>
+<div class="note">功能本身不变：登录、授权码台账 / 吊销、开具记录、二维码、打印、升级推送逻辑均不受影响。手里的 v1.23 打开会提示升级到 v1.24，下载替换 HTML 即可，标签库与开具记录全部保留。</div>
 </div>
 <div class="foot">版权所有：水泽山 · 本说明随项目进展持续更新</div>
 </div></body></html>
