@@ -93,7 +93,7 @@
       承诺达标合格证 · 项目计划书
     </h1>
     <div class="badges">
-      <span class="badge live">● 当前阶段：v 1.24 标签库数据迁移提示 · 已上线 · 升级零丢数据实测 6/6 + 内外网一致 + 真实 Edge 通过</span>
+      <span class="badge live">● 当前阶段：v 1.25 开具记录标准台账版 · 已上线 · 自动留痕 35/35 + 升级留痕 + 只增不删</span>
       <span class="badge">仅生产者</span>
       <span class="badge">纯文本二维码</span>
       <span class="badge">单文件 HTML</span>
@@ -176,6 +176,7 @@
             <div class="ev"><div class="t">2026-12-18 20:36（上线完成）</div><div class="d"><b>用户要求「接口地址自动填入、外网可登录」。经核实线上 <code>/bot-api/cpc-login</code> 外网真实账号返回 <code>{"ok":true,"msg":"验证通过"}</code>，正式地址为 <code>https://tw57df112786.vicp.fun/bot-api/cpc-login</code>（此前仅记录里提到需使用者手填一次）。按规则属小改 +0.01：1.21 → 1.22。<b>改动</b>：主软件「博客账号登录」Tab 接口输入框加 <code>value</code> 内置该地址（含 placeholder），提示文案改为「已内置并自动填入」；<code>APP_VERSION=1.22</code> 与顶栏文本、<code>version.js</code>（407B，notes 含接口自动填入 + 服务端登录兼容修复，size 102347）、发布说明（新增第八节）、README、计划书清单描述同源。<b>服务端</b>：v1.22 登录兼容修复（Halo 2.27 RSA + CSRF）已于 20:10 先期上线，本次只上传两个静态文件（version.js / cert.html），无需重建容器。<b>验证</b>：本地 11/11 + 真实 Edge 端到端 11/11（线上 v1.22、切 Tab 后地址自动填入、只输账号密码登录成功、零 JS 异常）+ 内外网静态文件哈希一致 + 真实账号内外网登录均 ok + 原有接口零回归。<b>回滚</b>：恢复 2 个 <code>.bak_20261218_v122static</code> 静态文件即可。</div></div>
             <div class="ev"><div class="t">2026-12-19 10:31（上线完成）</div><div class="d"><b>用户要求面向客户精简界面，隐藏四张截图里绿框圈的发布者专用内容。按规则小改 +0.01：1.22 → 1.23。<b>四处隐藏</b>：①「授权码登录」Tab 删除「输入我提供给你的授权码…」提示文字；②「博客账号登录」Tab 提示框只保留「如网络不通，请改用授权码登录。」，删除接口内置等技术说明；③「版本与升级」弹窗隐藏「版本清单地址（version.js…）」整块（地址输入框 + 保存按钮）+ 底部节流/流量说明，<b>经用户确认保留一个「立即检查更新」按钮</b>；④接口地址仍自动填入、登录/升级功能本身不变。<b>六处同源</b>：<code>APP_VERSION=1.23</code> + 顶栏文本、<code>version.js</code>（368B，notes 含客户界面精简，size 101898）、发布说明（新增第九节）、README、授权码生成器标注、计划书清单描述。<b>验证</b>：本地 11/11 + 真实 Edge 隐藏项 7/7（截图人工确认）+ 线上内外网哈希一致 + 接口零回归 + 线上真实 Edge 9/9（隐藏项生效、登录成功、零 JS 异常）。<b>回滚</b>：恢复 2 个 <code>.bak_20261219_v123static</code> 静态文件即可。</div></div>
             <div class="ev"><div class="t">2026-12-19 10:44（已上线）</div><div class="d"><b>用户要求复查「每次升级是否影响标签库数据」。代码层确认标签库存固定键 <code>cpc_label_lib_v1</code>（键名不带版本），升级检查只读 <code>version.js</code> 弹窗下载、无任何清空/覆盖逻辑。<b>真实 Edge 实测 6/6</b>：同路径重开、换文件夹、改文件名、触发检查更新前后，标签库均保留（1→1）；唯一边界是本地 <code>file://</code> ↔ 在线 <code>https</code>、外网 ↔ 内网 IP 属不同来源，浏览器按 origin 隔离 <code>localStorage</code> 互不共享（数据未丢，仍在原来源）。用户确认后按「加固提示并升 v1.24」执行。<b>v1.24 改动</b>：①升级弹窗底部提示改为「替换原本地文件、保持原打开方式，标签库存本机不会丢」，并警告「不要改用在线网址打开」；②标签库空态加迁移指引（原方式打开旧文件导出全部→新方式导入恢复）。六处同源 <code>APP_VERSION=1.24</code>+顶栏、<code>version.js</code>（458B，size 102496）、发布说明新增第十节、README、授权码生成器标注、计划书清单描述。功能本身不变。</div></div>
+            <div class="ev"><div class="t">2026-12-19 11:15（已上线）</div><div class="d"><b>用户反馈「开具记录」不完善，调研同类软件与法规后确认「标准台账版 + 打印/导出PNG 自动记录」，并追加：升级不影响记录、升级记录、取消清空保证留痕。</b><b>法规</b>：《农产品质量安全承诺达标合格证管理办法》（农业农村部令2025年第4号，2026-02-01施行）要求如实做好开具记录、至少保存6个月（收购者2年）。<b>v1.25 改动</b>：①打印标签/导出PNG 自动写入记录（打印预览不记）；②唯一编号 <code>CPC-YYYYMMDD-NNN</code>；③新增生产批次号（仅记录不入标签/二维码）、记录承诺事项/依据/开具方式/状态；④关键词搜索 + 时间筛选、查看详情、导出CSV台账（16列）、JSON备份；⑤<b>取消清空记录与单条删除</b>，记录只增不删；⑥<b>升级留痕</b>：记住上次版本（<code>hzbzg_last_ver_v1</code>），启动发现版本变化自动写系统记录「软件升级：v旧 → v新」，升级不改 <code>hzbzg_rec_v2</code> 数据；⑦旧记录兼容显示「旧记录」。<b>六处同源</b>：<code>APP_VERSION=1.25</code>+顶栏、<code>version.js</code>（511B，size 112313）、发布说明新增第十一节、README、授权码生成器标注、计划书清单描述。真实 Edge 本地 35/35 + 线上 11/11 全过。</div></div>
             <div class="ev future"><div class="t">待进行</div><div class="d">用户实操试用：用真实授权码签发并试一次「关闭有效」闭环；升级提示链路已用 v1.20→v1.21 真实演示（弹窗/红点/下载入口/升级后已是最新），后续发版照此流程执行。按需反馈迭代（可选：IP 限流、批量生成/打印机识别、A4大版式预设）。</div></div>
           </div>
         </div>
@@ -234,7 +235,7 @@
         </div>
         <div style="font-size:12.5px;color:#475569;margin-top:10px;line-height:2">
           <div>· <b>授权码生成器.html</b> — 自己出码用，含密钥，<b style="color:var(--red)">不分发</b></div>
-          <div>· <b>version.js</b> — 版本清单（458B，v 1.24），放站点 <code>/static/</code>，地址已内置，自动推送升级信息</div>
+          <div>· <b>version.js</b> — 版本清单（511B，v 1.25），放站点 <code>/static/</code>，地址已内置，自动推送升级信息</div>
           <div>· <b>发布与升级说明.html</b> — 交付边界 / 登录流程 / 发布 4 步 / 流量测算，仅自己留存</div>
           <div>· <b>项目计划书.html</b> — 实时计划主入口</div>
           <div>· <b>GitHub 仓库</b> — shuizeshan/hegezheng（Public，main 分支），含 README.md 与 .gitignore；签发工具与本地工作数据不入库</div>
