@@ -97,8 +97,17 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
 .ruler{font-size:11px;color:var(--sub);background:#fff;padding:6px 18px;border-top:1px solid var(--line);flex:none;display:flex;gap:18px;flex-wrap:wrap}
 .tag{display:inline-block;background:var(--green-bg);color:var(--green-d);border-radius:4px;padding:1px 7px;font-size:11px;font-weight:700}
 .rec-item{border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:12px}
-.rec-item .t{font-weight:700;color:var(--green-d)}
-.rec-item .d{color:var(--sub);margin-top:3px;font-size:11px}
+.rec-item .t{font-weight:700;color:var(--green-d);word-break:break-all}
+.rec-item .d{color:var(--sub);margin-top:3px;font-size:11px;word-break:break-all}
+.rec-item .rec-badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10.5px;font-weight:700;margin-left:5px;background:var(--green-bg);color:var(--green-d);vertical-align:1px}
+.rec-item .rec-badge.gray{background:var(--bg);color:var(--sub)}
+.rec-item .rec-badge.old{background:var(--amber-bg);color:var(--amber)}
+.rec-item .rec-acts{margin-top:7px;display:flex;gap:6px}
+.rec-item .rec-detail{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.8;color:#334155;word-break:break-all}
+.rec-item .rec-detail b{color:var(--ink)}
+.rec-item .rec-detail .qr{display:block;white-space:pre-wrap;word-break:break-all;font-family:monospace;font-size:11px;background:var(--bg);border-radius:6px;padding:6px 8px;margin-top:3px;color:#334155}
+.rec-tip{font-size:11px;color:var(--sub);line-height:1.65;margin:0 0 8px}
+.rec-stat{font-size:11.5px;color:var(--sub);margin-bottom:7px}
 .empty{color:var(--sub);text-align:center;padding:36px 10px;font-size:13px}
 .modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:99;padding:24px}
 .modal.show{display:flex}
@@ -220,7 +229,7 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
     <h1><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 2l7 3v6c0 5-3 9-7 11-4-2-7-6-7-11V5l7-3z"/></svg>承诺达标合格证生成器</h1>
     <div class="brand-col">
       <span class="brand-chip">版权所有：水泽山</span>
-      <span class="brand-chip ver-tag" id="verTag">版本信息：v 1.24</span>
+      <span class="brand-chip ver-tag" id="verTag">版本信息：v 1.25</span>
     </div>
     <span class="auth-status" id="authStatus" style="display:none">授权有效</span>
     <div class="sp"></div>
@@ -283,6 +292,7 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
           <div class="fgroup"><label>原料产地<span class="hint">（具体到村）</span></label><input type="text" id="fOrigin" value="浙江省杭州市淳安县"></div>
           <div class="fgroup"><label>承诺主体<span class="hint">（单位全称或个人真实姓名）</span></label><input type="text" id="fSubject" value="上海风向标实业有限公司"></div>
           <div class="fgroup"><label>联系方式</label><input type="text" id="fPhone" value="021-36551112"></div>
+          <div class="fgroup"><label>生产批次号<span class="hint">（仅记录用，不印在标签与二维码上）</span></label><input type="text" id="fBatch" value="" placeholder="如：20261219-01"></div>
           <div class="fgroup"><label>温馨提示</label><input type="text" id="fTip" value="二维码需用微信或支付宝扫描"></div>
           <div class="divider"></div>
           <div class="subhead">二维码内容模式</div>
@@ -409,10 +419,21 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
 
         <!-- 记录 -->
         <div class="sec" id="sec-records">
-          <div class="row" style="margin-bottom:10px">
-            <button class="btn sm" id="btnExportRec">导出记录JSON</button>
-            <button class="btn sm danger" id="btnClearRec">清空记录</button>
+          <div class="lib-toolbar" style="margin-bottom:8px">
+            <input type="text" id="recSearch" placeholder="搜索编号 / 品名 / 批次 / 主体 / 产地…" autocomplete="off" spellcheck="false">
+            <select id="recRange" style="flex:none;width:auto">
+              <option value="0">全部时间</option>
+              <option value="7">近 7 天</option>
+              <option value="30">近 30 天</option>
+              <option value="90">近 90 天</option>
+            </select>
           </div>
+          <div class="row" style="margin-bottom:8px">
+            <button class="btn sm" id="btnExportRecCsv">导出 CSV 台账</button>
+            <button class="btn sm" id="btnExportRec">导出 JSON 备份</button>
+          </div>
+          <div class="rec-tip">点「打印标签」或「导出 PNG」会自动留存一条记录（含唯一编号）；「保存开具记录」可手动补记；软件升级也会自动留痕。记录只增不删，法规要求至少保存 6 个月（收购者 2 年），超期建议先导出 CSV 归档。</div>
+          <div class="rec-stat" id="recStat"></div>
           <div id="recList"><div class="empty">暂无开具记录</div></div>
         </div>
 
@@ -579,7 +600,7 @@ function formValues(){
     basis:bList.map(function(x){return x.txt;}),basisOn:bList.map(function(x){return !!x.on;}),
     name:$('fName').value.trim(),qty:$('fQty').value.trim(),
     date:$('fDate').value.trim(),origin:$('fOrigin').value.trim(),subject:$('fSubject').value.trim(),
-    phone:$('fPhone').value.trim(),tip:$('fTip').value.trim()};
+    phone:$('fPhone').value.trim(),tip:$('fTip').value.trim(),batch:$('fBatch').value.trim()};
 }
 function buildQRText(v){
   var head='承诺达标合格证';
@@ -761,7 +782,7 @@ function buildPrintSheet(){
   root.style.setProperty('--gap-x',(L.gx*MM)+'px');root.style.setProperty('--gap-y',(L.gy*MM)+'px');
   return L;
 }
-function doPrint(){var L=buildPrintSheet();setTimeout(function(){window.print();},80);}
+function doPrint(){buildPrintSheet();var recId=addRec('打印');setTimeout(function(){window.print();},80);if(recId)toast('已留存开具记录 '+recId);}
 function openPrintPreview(){
   var L=buildPrintSheet(),wrap=$('prevPaperWrap');
   wrap.innerHTML='<div class="paper" style="width:'+(L.pw*MM)+'px;height:'+(L.ph*MM)+'px;padding:'+(val('mTop')*MM)+'px '+(val('mRight')*MM)+'px '+(val('mBot')*MM)+'px '+(val('mLeft')*MM)+'px;grid-template-columns:repeat('+L.cols+','+(L.Wmm*MM)+'px);grid-template-rows:repeat('+L.rows+','+(L.Hmm*MM)+'px);gap:'+(L.gy*MM)+'px '+(L.gx*MM)+'px;align-content:start">'+buildPreviewLabels(L)+'</div>';
@@ -846,7 +867,8 @@ function exportPNG(){
     for(var r=0;r<qn;r++)for(var col=0;col<qn;col++)if(qrMatrix.modules[r][col])ctx.fillRect(qx+col*mod,qy+r*mod,mod+0.6,mod+0.6);
   }
   var a=document.createElement('a');a.download='承诺达标合格证_'+(v.name||'未命名')+'_'+Date.now()+'.png';a.href=cv.toDataURL('image/png');a.click();
-  toast('已导出 300dpi PNG 图片（与预览排版一致）');
+  var recId=addRec('导出PNG');
+  toast('已导出 300dpi PNG 图片'+(recId?'，并留存记录 '+recId:''));
 }
 function qmod(q,m){return q*m;}
 function wrap(ctx,text,maxW){var out=[],cur='';for(var ch of String(text)){var t=cur+ch;if(ctx.measureText(t).width>maxW&&cur){out.push(cur);cur=ch;}else cur=t;}if(cur)out.push(cur);return out;}
@@ -854,11 +876,11 @@ function wrap(ctx,text,maxW){var out=[],cur='';for(var ch of String(text)){var t
 /* ============ 配置 / 记录 ============ */
 function collectCfg(){var c={};['labW','labH','qrRatio','labPad','unit','fFamily','sTitle','sLead','sPromise','sBasis','sField','sTip','sQrcap','sLh','paper','paperW','paperH','mTop','mBot','mLeft','mRight','gapX','gapY','printCount'].forEach(function(k){c[k]=$(k).value;});
   c.promise=listItems('promise');c.basis=listItems('basis');
-  ['fLead','fName','fQty','fDate','fOrigin','fSubject','fPhone','fTip'].forEach(function(k){c[k]=$(k).value;});
+  ['fLead','fName','fQty','fDate','fOrigin','fSubject','fPhone','fTip','fBatch'].forEach(function(k){c[k]=$(k).value;});
   c.qrMode=document.querySelector('input[name=qrmode]:checked').value;c.qrEcl=$('qrEcl').value;
   c.orient=document.querySelector('input[name=orient]:checked').value;return c;}
 function applyCfg(c){if(!c)return;
-  ['labW','labH','qrRatio','labPad','unit','fFamily','sTitle','sLead','sPromise','sBasis','sField','sTip','sQrcap','sLh','paper','paperW','paperH','mTop','mBot','mLeft','mRight','gapX','gapY','printCount','fLead','fName','fQty','fDate','fOrigin','fSubject','fPhone','fTip','qrEcl'].forEach(function(k){if(c[k]!==undefined)$(k).value=c[k];});
+  ['labW','labH','qrRatio','labPad','unit','fFamily','sTitle','sLead','sPromise','sBasis','sField','sTip','sQrcap','sLh','paper','paperW','paperH','mTop','mBot','mLeft','mRight','gapX','gapY','printCount','fLead','fName','fQty','fDate','fOrigin','fSubject','fPhone','fTip','fBatch','qrEcl'].forEach(function(k){if(c[k]!==undefined)$(k).value=c[k];});
   if(c.promise){setList('promise',c.promise);}if(c.basis){setList('basis',c.basis);}
   if(c.qrMode)document.querySelector('input[name=qrmode][value='+c.qrMode+']').checked=true;
   if(c.orient)document.querySelector('input[name=orient][value='+c.orient+']').checked=true;
@@ -1031,10 +1053,134 @@ function switchTab(sec){
   if(sec==='records')renderRecs();if(sec==='library')renderLib();
 }
 function getRecs(){try{return JSON.parse(localStorage.getItem(REC_KEY)||'[]');}catch(e){return[];}}
-function saveRec(){var v=formValues();var rec={time:new Date().toLocaleString('zh-CN'),qr:qrText,lead:v.lead,name:v.name,qty:v.qty,origin:v.origin,subject:v.subject,phone:v.phone,date:v.date};
-  var arr=getRecs();arr.unshift(rec);localStorage.setItem(REC_KEY,JSON.stringify(arr.slice(0,1000)));renderRecs();toast('开具记录已保存');}
-function renderRecs(){var arr=getRecs(),box=$('recList');if(!arr.length){box.innerHTML='<div class="empty">暂无开具记录</div>';return;}
-  box.innerHTML=arr.map(function(r){return'<div class="rec-item"><div class="t">'+esc(r.name)+' · '+esc(r.qty)+'</div><div class="d">'+esc(r.subject)+' | '+esc(r.origin)+' | '+esc(r.date)+'</div><div class="d">'+esc(r.time)+'</div></div>';}).join('');}
+function saveRecs(arr){try{localStorage.setItem(REC_KEY,JSON.stringify(arr));return true;}catch(e){toast('保存失败：本地空间不足，请先导出台账备份');return false;}}
+function nextRecId(){
+  var d=new Date(),ymd=String(d.getFullYear())+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  var pre='CPC-'+ymd+'-',mx=0;
+  getRecs().forEach(function(r){if(r&&typeof r.id==='string'&&r.id.indexOf(pre)===0){var n=parseInt(r.id.slice(pre.length),10)||0;if(n>mx)mx=n;}});
+  return pre+String(mx+1).padStart(3,'0');
+}
+/* 新增一条开具记录：mode = 打印 / 导出PNG / 手动补记；返回唯一编号 */
+function addRec(mode){
+  var v=formValues(),promise=(v.promise||[]).filter(function(x){return !!x;}),basis=(v.basis||[]).filter(function(x){return !!x;});
+  var rec={id:nextRecId(),ts:Date.now(),time:new Date().toLocaleString('zh-CN'),mode:mode||'手动补记',status:'有效',
+    qr:qrText,lead:v.lead,promise:promise,basis:basis,
+    name:v.name,qty:v.qty,origin:v.origin,subject:v.subject,phone:v.phone,date:v.date,batch:v.batch||''};
+  var arr=getRecs();arr.unshift(rec);
+  if(!saveRecs(arr))return '';
+  renderRecs();return rec.id;
+}
+function saveRec(){var id=addRec('手动补记');if(id)toast('已保存开具记录 '+id);}
+function recTs(r){if(r&&typeof r.ts==='number')return r.ts;var t=r&&r.time?Date.parse(String(r.time).replace(/-/g,'/')):NaN;return isNaN(t)?0:t;}
+function recOld(r){var t=recTs(r);return !!t&&(Date.now()-t)>180*86400000;}
+function recMatch(r,kw){
+  if(!kw)return true;
+  var s=[r.id,r.name,r.qty,r.origin,r.subject,r.phone,r.batch,r.date,r.lead].join(' ').toLowerCase();
+  return s.indexOf(kw)>=0;
+}
+function filteredRecs(){
+  var kw=($('recSearch')?$('recSearch').value:'').trim().toLowerCase();
+  var days=parseInt(($('recRange')?$('recRange').value:'0'),10)||0;
+  var cut=Date.now()-days*86400000,out=[];
+  getRecs().forEach(function(r,idx){
+    if(!recMatch(r,kw))return;
+    if(days>0){var t=recTs(r);if(t&&t<cut)return;}
+    out.push(idx);
+  });
+  return out;
+}
+function recDetailHTML(r){
+  var e=function(x){return esc(x==null?'':String(x));};
+  if(r&&r.kind==='system'){
+    return '<div><b>编号：</b>'+e(r.id||'')+'　<b>类型：</b>软件升级</div>'+
+      '<div><b>时间：</b>'+e(r.time||'')+'</div>'+
+      '<div><b>内容：</b>'+e(r.name||'')+'</div>';
+  }
+  var p=Array.isArray(r.promise)?r.promise:[],b=Array.isArray(r.basis)?r.basis:[];
+  return '<div><b>编号：</b>'+e(r.id||'（旧记录无编号）')+'　<b>状态：</b>'+e(r.status||'有效')+'　<b>方式：</b>'+e(r.mode||'手动保存')+'</div>'+
+    '<div><b>开具时间：</b>'+e(r.time||'')+'</div>'+
+    '<div><b>产品名称：</b>'+e(r.name)+(r.qty?'　<b>数量：</b>'+e(r.qty):'')+'</div>'+
+    '<div><b>产地：</b>'+e(r.origin)+'　<b>开具日期：</b>'+e(r.date)+'</div>'+
+    '<div><b>承诺主体：</b>'+e(r.subject)+'　<b>联系方式：</b>'+e(r.phone)+'</div>'+
+    '<div><b>生产批次：</b>'+e(r.batch||'—')+'</div>'+
+    '<div><b>承诺事项：</b>'+(p.length?p.map(e).join('；'):e(r.lead||'—'))+'</div>'+
+    '<div><b>承诺依据：</b>'+(b.length?b.map(e).join('；'):'—')+'</div>'+
+    '<div><b>二维码内容：</b><span class="qr">'+e(r.qr||'')+'</span></div>';
+}
+function sysRecId(){
+  var d=new Date(),ymd=String(d.getFullYear())+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  var pre='SYS-'+ymd+'-',mx=0;
+  getRecs().forEach(function(r){if(r&&typeof r.id==='string'&&r.id.indexOf(pre)===0){var n=parseInt(r.id.slice(pre.length),10)||0;if(n>mx)mx=n;}});
+  return pre+String(mx+1).padStart(3,'0');
+}
+/* 软件升级留痕：启动时版本与上次不同（或旧版数据升级到本版）时自动写入一条系统记录 */
+var LASTVER_KEY='hzbzg_last_ver_v1';
+function noteUpgrade(){
+  var prev='';try{prev=localStorage.getItem(LASTVER_KEY)||'';}catch(e){}
+  if(prev===APP_VERSION)return;
+  var hadData=false;
+  try{hadData=!!(localStorage.getItem(AUTH_KEY)||localStorage.getItem(LIB_KEY)||localStorage.getItem(REC_KEY)||localStorage.getItem(CFG_KEY));}catch(e){}
+  var txt='';
+  if(prev)txt='软件升级：v'+prev+' → v'+APP_VERSION;
+  else if(hadData)txt='软件已更新至 v'+APP_VERSION+'（升级前版本未记录）';
+  if(txt){
+    var arr=getRecs();
+    arr.unshift({id:sysRecId(),ts:Date.now(),time:new Date().toLocaleString('zh-CN'),mode:'软件升级',status:'有效',kind:'system',name:txt,
+      date:today(),qr:'',lead:'',promise:[],basis:[],qty:'',origin:'',subject:'',phone:'',batch:''});
+    if(saveRecs(arr))renderRecs();
+  }
+  try{localStorage.setItem(LASTVER_KEY,APP_VERSION);}catch(e){}
+}
+function renderRecs(){
+  var box=$('recList');if(!box)return;
+  var all=getRecs(),ids=filteredRecs();
+  var stat=$('recStat');if(stat)stat.textContent='共 '+all.length+' 条记录（只增不删）'+(ids.length!==all.length?'，当前显示 '+ids.length+' 条':'');
+  if(!all.length){box.innerHTML='<div class="empty">暂无开具记录<br><span style="font-size:11.5px;color:var(--sub)">打印标签或导出 PNG 后会自动留存记录</span></div>';return;}
+  if(!ids.length){box.innerHTML='<div class="empty">没有符合条件的记录</div>';return;}
+  box.innerHTML=ids.map(function(idx){
+    var r=all[idx]||{};
+    if(r.kind==='system'){
+      return '<div class="rec-item" data-idx="'+idx+'">'+
+        '<div class="t">'+esc(r.id||'系统记录')+' <span class="rec-badge gray">软件升级</span></div>'+
+        '<div class="d">'+esc(r.name||'')+'</div>'+
+        '<div class="d">'+esc(r.time||'')+'</div>'+
+        '<div class="rec-acts"><button class="btn sm" data-act="view">查看详情</button></div>'+
+        '<div class="rec-detail" style="display:none">'+recDetailHTML(r)+'</div>'+
+      '</div>';
+    }
+    var badge='<span class="rec-badge'+(r.mode?'':' gray')+'">'+esc(r.mode||'旧记录')+'</span>';
+    if(recOld(r))badge+='<span class="rec-badge old">超6个月</span>';
+    return '<div class="rec-item" data-idx="'+idx+'">'+
+      '<div class="t">'+esc(r.id||'（旧记录）')+' '+badge+'</div>'+
+      '<div class="d">'+esc(r.name||'')+(r.qty?' · '+esc(r.qty):'')+'</div>'+
+      '<div class="d">'+esc(r.subject||'')+' | '+esc(r.origin||'')+' | '+esc(r.date||'')+'</div>'+
+      '<div class="d">'+esc(r.time||'')+(r.batch?' · 批次 '+esc(r.batch):'')+'</div>'+
+      '<div class="rec-acts"><button class="btn sm" data-act="view">查看详情</button></div>'+
+      '<div class="rec-detail" style="display:none">'+recDetailHTML(r)+'</div>'+
+    '</div>';
+  }).join('');
+  Array.from(box.querySelectorAll('.rec-item')).forEach(function(card){
+    card.querySelector('[data-act=view]').onclick=function(){var d=card.querySelector('.rec-detail');var show=d.style.display==='none';d.style.display=show?'block':'none';this.textContent=show?'收起详情':'查看详情';};
+  });
+}
+function csvCell(x){var s=String(x==null?'':x).replace(/"/g,'""');return '"'+s+'"';}
+function exportRecCsv(){
+  var arr=getRecs();if(!arr.length){toast('暂无开具记录');return;}
+  var cols=['记录类型','合格证编号','开具时间','开具方式','状态','产品名称','数量','产地','承诺主体','联系方式','开具日期','生产批次号','承诺事项','承诺依据','二维码内容','备注'];
+  var rows=[cols.map(csvCell).join(',')];
+  arr.forEach(function(r){
+    if(r.kind==='system'){
+      rows.push(['系统记录',r.id||'',r.time||'',r.mode||'软件升级','','软件升级','','','','',r.date||'','',r.name||'','','',r.name||''].map(csvCell).join(','));
+      return;
+    }
+    var p=Array.isArray(r.promise)?r.promise.join('；'):'',b=Array.isArray(r.basis)?r.basis.join('；'):'';
+    rows.push(['开具记录',r.id||'（旧记录无编号）',r.time||'',r.mode||'手动保存',r.status||'有效',r.name||'',r.qty||'',r.origin||'',r.subject||'',r.phone||'',r.date||'',r.batch||'',(p||r.lead||''),b||'',r.qr||'',''].map(csvCell).join(','));
+  });
+  var d=new Date(),pad=function(n){return String(n).padStart(2,'0');};
+  var fn='合格证开具台账_'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'_'+pad(d.getHours())+pad(d.getMinutes())+'.csv';
+  dl(new Blob(['\uFEFF'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}),fn);
+  toast('已导出 CSV 台账（'+arr.length+' 条，可用 Excel 打开）');
+}
 
 /* ============ 授权码内核（纯JS HMAC-SHA256，零依赖 file://可用） ============ */
 var CryptoLite=(function(){
@@ -1245,7 +1391,7 @@ function bindAuth(){
 /* 版本号规则（后续每次更新按变化大小递增，并同步 version.js / 发布说明 / 授权码生成器 / 计划书）：
    小修(文案、局部修复、参数微调) +0.01；新增功能或多项优化 +0.10；重大改版/重构 +1.00。
    1.00 为对外版本体系起点，当前 1.10，顶栏「版本信息」与升级弹窗均由此常量驱动。 */
-var APP_VERSION='1.24';
+var APP_VERSION='1.25';
 var UPD_KEY='hzbzg_update_v1',UPD_URL_KEY='hzbzg_update_url_v1',CHECK_H=24;
 var DEFAULT_UPD_URL='https://tw57df112786.vicp.fun/static/version.js';   /* 发布时可直接内置默认版本清单地址 */
 
@@ -1342,7 +1488,7 @@ var prevUnit='mm';
 function init(){
   $('fDate').value=today();
   document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){switchTab(t.dataset.sec);};});
-  ['fLead','fName','fQty','fDate','fOrigin','fSubject','fPhone','fTip'].forEach(function(k){$(k).addEventListener('input',render);});
+  ['fLead','fName','fQty','fDate','fOrigin','fSubject','fPhone','fTip','fBatch'].forEach(function(k){$(k).addEventListener('input',render);});
   bindRows('promise');bindRows('basis');
   $('btnAddPromise').onclick=function(){$('promiseList').appendChild(makeRow('promise',true,''));bindRows('promise');render();};
   $('btnAddBasis').onclick=function(){$('basisList').appendChild(makeRow('basis',true,''));bindRows('basis');render();};
@@ -1367,8 +1513,8 @@ function init(){
   $('libNew').onclick=function(){if(currentDirty()&&!confirm('当前有未保存的修改，新建会丢失。继续？'))return;applyCfg(DEF);curLibId=null;updateCurLibInfo();switchTab('content');toast('已新建空白设计，完成后点「保存到标签库」');};
   $('libSearch').addEventListener('input',renderLib);
   $('libExport').onclick=exportLib;$('libImport').onclick=importLib;
-  $('btnSaveRec').onclick=saveRec;$('btnExportRec').onclick=function(){var b=new Blob([JSON.stringify(getRecs(),null,2)],{type:'application/json'});dl(b,'合格证开具记录_'+Date.now()+'.json');toast('记录已导出');};
-  $('btnClearRec').onclick=function(){if(!confirm('确定清空全部开具记录？建议先导出备份。'))return;localStorage.removeItem(REC_KEY);renderRecs();toast('记录已清空');};
+  $('btnSaveRec').onclick=saveRec;$('btnExportRecCsv').onclick=exportRecCsv;$('btnExportRec').onclick=function(){var b=new Blob([JSON.stringify(getRecs(),null,2)],{type:'application/json'});dl(b,'合格证开具记录_'+Date.now()+'.json');toast('记录已导出');};
+  $('recSearch').addEventListener('input',renderRecs);$('recRange').addEventListener('change',renderRecs);
   $('btnPrintPrev').onclick=openPrintPreview;$('btnPrint').onclick=doPrint;$('btnPng').onclick=exportPNG;
   $('btnZoomOut').onclick=function(){setZoom(parseInt($('zoomRange').value)-10);};
   $('btnZoomIn').onclick=function(){setZoom(parseInt($('zoomRange').value)+10);};
@@ -1377,7 +1523,7 @@ function init(){
   $('btnModalPrint').onclick=function(){$('modal').classList.remove('show');doPrint();};$('btnModalClose').onclick=function(){$('modal').classList.remove('show');};
   $('modal').onclick=function(e){if(e.target===$('modal'))$('modal').classList.remove('show');};
   var sz=150;try{sz=parseInt(localStorage.getItem(ZOOM_KEY))||150;}catch(e){}
-  prevUnit=$('unit').value;syncLabels();render();renderRecs();updateCurLibInfo();renderLib();
+  prevUnit=$('unit').value;syncLabels();render();renderRecs();updateCurLibInfo();renderLib();noteUpgrade();
   setZoom(sz,false);
   bindAuth();updateAuthUI();
   bindUpdate();updateUpdUI();
