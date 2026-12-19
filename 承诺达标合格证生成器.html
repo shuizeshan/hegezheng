@@ -199,7 +199,6 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
     <div class="auth-pane on" id="authPaneCode">
       <label>授权码</label>
       <input id="authCodeInput" type="text" placeholder="粘贴授权码 CPC-..." autocomplete="off" spellcheck="false">
-      <div class="hintbox">输入我提供给你的授权码。授权码有时效，到期后需换新码。同一授权码可在多台电脑使用。</div>
       <button class="auth-go" id="authCodeGo" type="button">使用授权码进入</button>
     </div>
     <div class="auth-pane" id="authPaneBlog">
@@ -209,7 +208,7 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
       <input id="authUserInput" type="text" placeholder="账号" autocomplete="off">
       <label>密码</label>
       <input id="authPassInput" type="password" placeholder="密码" autocomplete="off">
-      <div class="hintbox">验证接口已内置并自动填入，直接输入你的博客账号和密码即可登录（账号密码仅用于向官方接口核验，不会保存在本机）。<b>如网络不通，请改用授权码登录。</b></div>
+      <div class="hintbox">如网络不通，请改用授权码登录。</div>
       <button class="auth-go" id="authBlogGo" type="button">账号登录</button>
     </div>
     <div class="auth-msg" id="authMsg"></div>
@@ -221,7 +220,7 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
     <h1><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 2l7 3v6c0 5-3 9-7 11-4-2-7-6-7-11V5l7-3z"/></svg>承诺达标合格证生成器</h1>
     <div class="brand-col">
       <span class="brand-chip">版权所有：水泽山</span>
-      <span class="brand-chip ver-tag" id="verTag">版本信息：v 1.22</span>
+      <span class="brand-chip ver-tag" id="verTag">版本信息：v 1.23</span>
     </div>
     <span class="auth-status" id="authStatus" style="display:none">授权有效</span>
     <div class="sp"></div>
@@ -479,15 +478,16 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
           </div>
           <div class="upd-foot">下载后直接替换本 HTML 文件即可；<b>你的标签库、开具记录、设置和授权状态都会保留</b>（存在本机浏览器里，不随文件走）。</div>
         </div>
-        <div class="upd-set">
+        <div class="upd-set" style="display:none">
           <label>版本清单地址（version.js，放在你的博客/花生壳站点根目录）</label>
           <input id="updUrl" type="text" placeholder="https://你的域名/version.js" autocomplete="off" spellcheck="false">
           <div class="upd-btns">
             <button class="btn sm" id="btnUpdSave">保存地址并立即检查</button>
-            <button class="btn sm" id="btnUpdCheckNow">立即检查更新</button>
           </div>
         </div>
-        <div class="upd-foot">检查只在有地址时进行，<b>每 24 小时最多 1 次自动检查</b>；断网或站点离线时静默跳过，不影响任何功能。单次检查约 2KB 流量。</div>
+        <div class="upd-btns" style="margin-top:12px">
+          <button class="btn sm" id="btnUpdCheckNow">立即检查更新</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1245,7 +1245,7 @@ function bindAuth(){
 /* 版本号规则（后续每次更新按变化大小递增，并同步 version.js / 发布说明 / 授权码生成器 / 计划书）：
    小修(文案、局部修复、参数微调) +0.01；新增功能或多项优化 +0.10；重大改版/重构 +1.00。
    1.00 为对外版本体系起点，当前 1.10，顶栏「版本信息」与升级弹窗均由此常量驱动。 */
-var APP_VERSION='1.22';
+var APP_VERSION='1.23';
 var UPD_KEY='hzbzg_update_v1',UPD_URL_KEY='hzbzg_update_url_v1',CHECK_H=24;
 var DEFAULT_UPD_URL='https://tw57df112786.vicp.fun/static/version.js';   /* 发布时可直接内置默认版本清单地址 */
 
