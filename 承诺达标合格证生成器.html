@@ -234,7 +234,7 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
     <h1><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 2l7 3v6c0 5-3 9-7 11-4-2-7-6-7-11V5l7-3z"/></svg>承诺达标合格证生成器</h1>
     <div class="brand-col">
       <span class="brand-chip">版权所有：水泽山</span>
-      <span class="brand-chip ver-tag" id="verTag">版本信息：v 1.25</span>
+      <span class="brand-chip ver-tag" id="verTag">版本信息：v 1.60</span>
     </div>
     <span class="auth-status" id="authStatus" style="display:none">授权有效</span>
     <div class="sp"></div>
@@ -367,6 +367,13 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
         <!-- 打印设置 -->
         <div class="sec" id="sec-print">
           <div class="subhead">打印模式</div>
+          <div class="preview-tip" style="margin:6px 0 10px;background:#eef6ff;border:1px solid #cfe0f5">
+            <b>标签打印机按设计尺寸打印：</b>先用「导出 PNG」保存标签（图片已含尺寸信息），再打开「合格证 PNG 打印工具」选这张图，工具会自动读出尺寸并按它出纸。<br>
+            <button type="button" class="btn sm" id="btnGetPrintTool" style="margin-top:6px">下载打印工具（exe）</button>
+            <span class="hint" id="printToolHint" style="margin-left:6px"></span><br>
+            <span class="hint">首次使用：下载后双击运行（Windows 电脑），无需安装、不联网；每台电脑各下载一次。</span><br>
+            <span class="hint">位置微调（左右/上下 mm）：每个标签尺寸分别记住在该电脑上（如 60×40 与 80×60 各自保存、互不影响），下次选同尺寸自动套用，不用重新输入。</span>
+          </div>
           <div class="fgroup"><label>输出方式</label>
             <label class="radio-pill"><input type="radio" name="printMode" value="sheet" checked>A4 拼版（普通纸）</label>
             <label class="radio-pill"><input type="radio" name="printMode" value="direct">标签纸直打（标签打印机）</label>
@@ -916,9 +923,37 @@ function exportPNG(){
     ctx.fillStyle='#fff';ctx.fillRect(qrColX+(qrColPx-qrW)/2,(ch-qrW)/2,qrW,qrW);ctx.fillStyle='#000';
     for(var r=0;r<qn;r++)for(var col=0;col<qn;col++)if(qrMatrix.modules[r][col])ctx.fillRect(qx+col*mod,qy+r*mod,mod+0.6,mod+0.6);
   }
-  var a=document.createElement('a');a.download='承诺达标合格证_'+(v.name||'未命名')+'_'+Date.now()+'.png';a.href=cv.toDataURL('image/png');a.click();
+  var dimTag=Math.round(Wmm)+'x'+Math.round(Hmm)+'mm';
+  var a=document.createElement('a');a.download='承诺达标合格证_'+(v.name||'未命名')+'_'+dimTag+'_'+Date.now()+'.png';a.href=pngWithDPI(cv,dpi);a.click();
   var recId=addRec('导出PNG');
-  toast('已导出 300dpi PNG 图片'+(recId?'，并留存记录 '+recId:''));
+  toast('已导出 300dpi PNG（含 '+dimTag+' 尺寸，可直接用打印工具打印）'+(recId?'，并留存记录 '+recId:''));
+}
+/* 给 PNG 注入 pHYs 块写入 DPI，让看图/打印工具能读出物理尺寸（80×60mm 等） */
+function pngWithDPI(canvas,dpi){
+  var url=canvas.toDataURL('image/png'),bin=atob(url.slice(url.indexOf(',')+1));
+  var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  var ppm=Math.round(dpi/0.0254);              /* 300dpi ≈ 11811 像素/米 */
+  var phys=new Uint8Array(21);
+  var dv=new DataView(phys.buffer);
+  dv.setUint32(0,9);                            /* 块长度 */
+  phys[4]=112;phys[5]=72;phys[6]=89;phys[7]=115;/* 'pHYs' */
+  dv.setUint32(8,ppm);dv.setUint32(12,ppm);phys[16]=1; /* x/y 像素每米、单位=米 */
+  dv.setUint32(17,crc32(phys.subarray(4,17)));  /* CRC 覆盖类型+数据 */
+  var out=new Uint8Array(bytes.length+21);
+  out.set(bytes.subarray(0,33));                /* PNG 签名+IHDR 块 */
+  out.set(phys,33);
+  out.set(bytes.subarray(33),33+21);
+  var s='';for(var j=0;j<out.length;j++)s+=String.fromCharCode(out[j]);
+  return 'data:image/png;base64,'+btoa(s);
+}
+function crc32(buf){
+  var c,crc=0xffffffff;
+  for(var n=0;n<buf.length;n++){
+    c=(crc^buf[n])&0xff;
+    for(var k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);
+    crc=(crc>>>8)^c;
+  }
+  return (crc^0xffffffff)>>>0;
 }
 function qmod(q,m){return q*m;}
 function wrap(ctx,text,maxW){var out=[],cur='';for(var ch of String(text)){var t=cur+ch;if(ctx.measureText(t).width>maxW&&cur){out.push(cur);cur=ch;}else cur=t;}if(cur)out.push(cur);return out;}
@@ -1443,7 +1478,8 @@ function bindAuth(){
 /* 版本号规则（后续每次更新按变化大小递增，并同步 version.js / 发布说明 / 授权码生成器 / 计划书）：
    小修(文案、局部修复、参数微调) +0.01；新增功能或多项优化 +0.10；重大改版/重构 +1.00。
    1.00 为对外版本体系起点，当前 1.10，顶栏「版本信息」与升级弹窗均由此常量驱动。 */
-var APP_VERSION='1.45';
+var APP_VERSION='1.60';
+var PRINT_TOOL_URL='https://tw57df112786.vicp.fun/static/hegezheng/合格证打印工具.exe';
 var UPD_KEY='hzbzg_update_v1',UPD_URL_KEY='hzbzg_update_url_v1',CHECK_H=24;
 var DEFAULT_UPD_URL='https://tw57df112786.vicp.fun/static/version.js';   /* 发布时可直接内置默认版本清单地址 */
 
@@ -1647,6 +1683,8 @@ function init(){
   $('btnSaveRec').onclick=saveRec;$('btnExportRecCsv').onclick=exportRecCsv;$('btnExportRec').onclick=function(){var b=new Blob([JSON.stringify(getRecs(),null,2)],{type:'application/json'});dl(b,'合格证开具记录_'+Date.now()+'.json');toast('记录已导出');};
   $('recSearch').addEventListener('input',renderRecs);$('recRange').addEventListener('change',renderRecs);
   $('btnPrintPrev').onclick=openPrintPreview;$('btnPrint').onclick=doPrint;$('btnPng').onclick=exportPNG;
+  $('btnGetPrintTool').onclick=function(){window.open(PRINT_TOOL_URL,'_blank');};
+  if($('printToolHint'))$('printToolHint').textContent='v1.30 · 16MB';
   $('btnZoomOut').onclick=function(){setZoom(parseInt($('zoomRange').value)-10);};
   $('btnZoomIn').onclick=function(){setZoom(parseInt($('zoomRange').value)+10);};
   $('zoomRange').addEventListener('input',function(){setZoom(this.value);});

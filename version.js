@@ -1,3 +1,3 @@
-CPC_UPDATE_INFO({"version":"1.45","date":"2026-12-21",
- "notes":["新增「就地升级」：点升级后在系统对话框选中原 HTML 文件，自动覆盖并重新打开，直接就是新版，不用再找新文件","Edge/Chrome 首次需选一次文件，之后权限有效时免选；其余浏览器自动降级为「下载新版文件」","标签库/开具记录/设置/授权状态均存本机，覆盖升级不丢失"],
- "url":"https://tw57df112786.vicp.fun/static/hegezheng/cert.html","packUrl":"https://tw57df112786.vicp.fun/static/hegezheng/payload.js","size":122093,"force":false});
+CPC_UPDATE_INFO({"version":"1.60","date":"2026-12-21",
+ "notes":["升级「PNG 打印工具 v1.30」：每个标签尺寸的左右/上下偏移分别记住在本机（如 60×40 与 80×60 各自保存、互不影响），选回同尺寸自动套用，不用每次重新输入", "微调或手改偏移离开输入框即按当前尺寸保存；手改宽高、选图会自动切到该尺寸已存的参数，界面底部显示已记住的偏移；旧版全局偏移首次选图会自动沿用到该尺寸", "请重新下载 v1.30 工具覆盖旧 exe；也可直接拷贝本地 exe 分发，省流量"],
+ "url":"https://tw57df112786.vicp.fun/static/hegezheng/cert.html","packUrl":"https://tw57df112786.vicp.fun/static/hegezheng/payload.js","size":124686,"force":false});

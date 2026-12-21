@@ -17,3 +17,10 @@ NAS手动部署包-v120/
 *.log
 .DS_Store
 Thumbs.db
+__pycache__/
+*.pyc
+
+# 打印工具打包产物（exe 约 16MB，由线上 /static/hegezheng/ 提供下载，不进代码仓库）
+PNG打印工具/dist/
+*.spec.bak_*
+合格证打印工具_旧版*.zip

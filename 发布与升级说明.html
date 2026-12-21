@@ -53,7 +53,7 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 <ol>
 <li>改完主软件后，把文件里的 <code>APP_VERSION</code> 按规则提升（如 <code>1.10 → 1.11</code>）。</li>
 <li>更新 <code>version.js</code>：<code>version</code> 改为同版本号，写 <code>date</code> 与 <code>notes</code>（更新摘要），把 <code>url</code> 改成 <code>/static/hegezheng/cert.html</code> 这类真实下载地址，<code>size</code> 填字节数；<code>force:true</code> 表示强制提示。</li>
-<li>把新版 HTML 和 <code>version.js</code> 一起上传到 NAS <code>/vol1/bot/static/</code>（对应 <code>/static/</code> 路由）。</li>
+<li>把新版 HTML 和 <code>version.js</code> 一起上传到 NAS <code>/srv/bot/static/</code>（对应 <code>/static/</code> 路由）。</li>
 <li>对方下次打开软件自动收到提示，点下载替换即可完成升级。</li>
 </ol>
 <div class="good">「自动推送同步升级信息」的实际效果：<b>你只改一次服务端文件，所有客户端自动获知</b>。升级清单走 script 标签读取，与登录接口相互独立；<b>博客账号登录已于 2026-12-18 落地</b>在 <code>/bot-api/cpc-login</code>（复用 Halo 账号、CSRF 表单转发、只转发不存密码）。</div>
@@ -88,7 +88,7 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 
 <div class="card"><h2>五、授权码台账与「关闭有效」（v 1.20 新增）</h2>
 <table><tr><th>能力</th><th>落点</th><th>说明</th></tr>
-<tr><td>查看全部生成过的码</td><td>授权码生成器「授权码台账」卡片</td><td>生成即自动登记到 NAS <code>/vol1/bot/data/cpc-licenses.json</code>；旧码可用「补录旧码」批量登记</td></tr>
+<tr><td>查看全部生成过的码</td><td>授权码生成器「授权码台账」卡片</td><td>生成即自动登记到 NAS <code>/srv/bot/data/cpc-licenses.json</code>；旧码可用「补录旧码」批量登记</td></tr>
 <tr><td>状态与有效期</td><td>台账表格</td><td>徽章显示有效 / 已过期 / 已失效，并列出时长、签发日、到期日、剩余、备注</td></tr>
 <tr><td>关闭有效 / 恢复有效</td><td>台账操作按钮 → <code>/bot-api/cpc-license-revoke</code></td><td>管理端带口令（<code>X-CPC-ADMIN</code>，口令存于 <code>.workbuddy/admin-token.txt</code> 与 compose 环境变量，生成器已内置默认值）</td></tr>
 <tr><td>使用者端生效</td><td>主软件 v1.20 登录时 + 打开软件时查 <code>/bot-api/cpc-license-status</code></td><td>被关闭的码：再登录显示「码已失效，请及时联系管理员，申请新码」并拒绝进入；已登录者界面横幅提示，本地打失效标记，下次登录失效</td></tr>
@@ -172,6 +172,20 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 </ul>
 <div class="good"><b>验证</b>：就地升级端到端自检 8 项全过（清单解析 packUrl、判定有更新、按钮绑定、升级包回调、句柄获取、写入正文、成功重载），降级路径 3 项全过；历史回归 242+77+83+48＝450 项零回归。真实浏览器截图确认弹窗三按钮布局正常。</div>
 <div class="note"><b>诚实边界</b>：这是「覆盖文件 + 自动重开」，不是无感更新——首次那一次系统对话框是浏览器强制的，无法去掉。若某台电脑始终重选文件，多为浏览器策略禁用了文件访问，退回下载替换即可。</div>
+</div>
+<div class="card"><h2>十四、v1.55–v1.60 PNG 打印工具：按设计尺寸出纸 + 位置微调按尺寸记忆</h2>
+<p>起因：浏览器打印对话框里，标签打印机（ZDesigner 等）的纸张只有 Custom/A4，实际打印尺寸无法按标签设计尺寸出纸。v1.55 起改为<b>「导出带尺寸 PNG → 独立打印工具按设计尺寸打印」</b>：网页导出 300dpi PNG 时写入 pHYs 物理尺寸（如 80×60mm、60×40mm），打印工具读出尺寸后用 ZPL 原生指令直发标签机，绕开驱动纸张设置。工具为独立 exe（约 16MB），从网页「打印设置」页按钮下载，免安装、不联网、不常驻，每台电脑下载一次。</p>
+<ul>
+<li><b>版本号规则：</b>主程序小修 +0.01（v1.55→1.56→1.57→1.58→1.59→1.60）；打印工具改功能 +0.10（v1.00→v1.01→v1.02→v1.10→v1.20→v1.30），工具版本与主程序版本相互独立。</li>
+<li><b>v1.55（工具 v1.00）：</b>网页新增「导出 PNG」（含 DPI 与尺寸文件名 <code>承诺达标合格证_品名_60x40mm_时间.png</code>）和下载按钮；工具自动读尺寸、可改宽高/份数/旋转/选打印机。</li>
+<li><b>v1.56（工具 v1.01）：</b>修复「选择...」按钮点不开——改用 ctypes 直调 Windows 原生打开对话框。</li>
+<li><b>v1.57（工具 v1.02）：</b>修复「提示成功但不出纸」——改用 ZPL 直发（<code>^GFA</code> 位图 + <code>^PW/^LL</code> 尺寸 + <code>^PQ</code> 份数），不再依赖 GDI。</li>
+<li><b>v1.58（工具 v1.10）：</b>新增左右/上下位置微调（±1mm 按钮或直接输入 mm），调好的偏移自动记住。</li>
+<li><b>v1.59（工具 v1.20）：</b>修复微调后内容残缺——按打印头全宽 104mm 居中排版，左右偏移在余量内平移不再裁切内容（60mm 标签可调 ±22mm），超范围弹窗提示。</li>
+<li><b>v1.60（工具 v1.30）：</b>偏移改为<b>按标签尺寸分别保存在本机</b>（<code>%APPDATA%\HegezhengPrintTool\settings.json</code> 的 <code>sizes</code> 分组，如 60×40 与 80×60 各存各的、互不影响）；选图或手改宽高自动切到该尺寸的参数，微调/输入框失焦/打印成功即保存；旧版全局偏移首次选图自动沿用到该尺寸；窗口底部显示当前尺寸已记住的偏移。</li>
+</ul>
+<div class="good"><b>验证与发版：</b>工具端到端测试含真机出纸反馈、位图逐点比对、打包 exe 跨进程重启测试（60×40 与 80×60 各带出各自偏移）；主程序 v1.60 与工具 v1.30 已同步 NAS 线上（<code>version.js</code> / <code>cert.html</code> / <code>payload.js</code> / <code>合格证打印工具.exe</code>）与 GitHub 脱敏仓库（只含工具源码与打包配置，exe 不进仓库，从线上按钮下载）。</div>
+<div class="note"><b>交付边界：</b>偏移参数保存在使用软件的那台电脑的当前 Windows 用户下，换电脑/换用户需重新调一次；浏览器端与在线体验版不包含打印工具，仅正式版用户按需下载。</div>
 </div>
 <div class="foot">版权所有：水泽山 · 本说明随项目进展持续更新</div>
 </div></body></html>
