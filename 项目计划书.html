@@ -58,15 +58,15 @@ td a:hover{text-decoration:underline}
     <h1>承诺达标合格证 · 项目计划书</h1>
     <div class="badges">
       <span class="badge live">● 当前阶段：已上线（可用）</span>
-      <span class="badge">主软件 v 1.35</span>
+      <span class="badge">主软件 v 1.45</span>
       <span class="badge">在线体验版 /hegezheng</span>
       <span class="badge">授权码生成器 /shouquanma（博客账号登录门）</span>
     </div>
-    <div class="meta">项目根目录：E:\AI做的软件\承诺达标合格证　|　最后更新：2026-12-21 10:25　|　维护人：WorkBuddy（吴八哥）</div>
+    <div class="meta">项目根目录：E:\AI做的软件\承诺达标合格证　|　最后更新：2026-12-21 11:40　|　维护人：WorkBuddy（吴八哥）</div>
   </header>
 
   <div class="lead">
-    <b>一句话总览：</b>已交付「单文件合格证生成器 v1.35（离线授权码 + 升级推送 + 开具记录台账 + 标签纸直打）」、博客在线体验版 <code>/hegezheng</code>、授权码生成器 <code>/shouquanma</code>（博客账号自动登录：普通用户可体验生成、管理员进完整台账）与博客发布文章；全部已上线并实测通过。<b>剩余：</b>用户在 Halo 后台把体验版/授权码签发页加入页面与导航，并做一次真实签发/关闭有效试用。
+    <b>一句话总览：</b>已交付「单文件合格证生成器 v1.45（离线授权码 + 升级推送 + 开具记录台账 + 标签纸直打 + 就地升级）」、博客在线体验版 <code>/hegezheng</code>、授权码生成器 <code>/shouquanma</code>（博客账号自动登录：普通用户可体验生成、管理员进完整台账）与博客发布文章；全部已上线并实测通过。<b>剩余：</b>用户在 Halo 后台把体验版/授权码签发页加入页面与导航，并做一次真实签发/关闭有效试用。
   </div>
 
   <div class="grid">
@@ -90,7 +90,7 @@ td a:hover{text-decoration:underline}
         <div style="font-size:13px;color:var(--sub);display:flex;justify-content:space-between"><span>项目整体进度</span><strong style="color:var(--green)">约 95%</strong></div>
         <div class="bar"><i></i></div>
         <div class="rows" style="margin-top:12px">
-          <div class="row"><div class="date">本地完成</div><div class="body"><b>主软件 v1.35（标签纸直打）：</b>本机完成并验证通过，<b>线上静态文件与 GitHub 仓库待同步替换</b>（线上仍为 v1.25）；客户可离线使用，升级清单 <code>/static/version.js</code> 已更新为 v1.35。</div></div>
+          <div class="row"><div class="date">本地完成</div><div class="body"><b>主软件 v1.45（就地升级）：</b>本机完成并验证通过，<b>线上静态文件与 GitHub 仓库待同步替换</b>（线上 cert.html 仍为 v1.25、version.js 仍为 v1.25）；客户可离线使用。升级三件套 <code>/static/version.js</code>（v1.45，含 packUrl）、<code>/static/hegezheng/payload.js</code>（升级包，须随每次发版更新）、<code>/static/hegezheng/cert.html</code>（新版主程序）需一并上传。</div></div>
           <div class="row"><div class="date">已上线</div><div class="body"><b>在线体验版：</b><code>/hegezheng</code> 免登录试用 v1.25 快照（打印/导出带「在线体验版 · 非正式凭证」水印，数据只存访客浏览器）。</div></div>
           <div class="row"><div class="date">已上线</div><div class="body"><b>授权码生成器：</b><code>/shouquanma</code> 博客账号自动登录——未登录显示提示页；点登录/注册在弹窗完成，<b>完成后弹窗自动关闭并直接回到生成器</b>（不再停在 Halo 个人中心 /uc）；普通账号进体验版（生成+校验，无台账/无管理口令），管理员自动进 <code>/shouquanma-admin</code> 完整版（含台账）。回跳实测 17/17、此前门禁 31/31 通过。</div></div>
           <div class="row"><div class="date">已生成</div><div class="body"><b>博客文章（Markdown 导入版）：</b>可直接通过 Halo「文章导入 → Markdown 导入」，含 Front Matter 与配图，内容按步骤可复刻。</div></div>
@@ -116,6 +116,7 @@ td a:hover{text-decoration:underline}
           <div class="row"><div class="date">12-18</div><div class="body"><b>授权与升级体系（v1.00→v1.24）：</b>离线 HMAC 授权码、双入口登录（授权码/博客账号）、<code>version.js</code> 升级推送（24h 节流/红点弹窗/同版本一次）、授权码台账与「关闭有效」（v1.20）、顶栏统一、客户界面精简、升级保留标签库提示（v1.24）。</div></div>
           <div class="row"><div class="date">12-19</div><div class="body"><b>v1.25 开具记录标准台账：</b>打印/导出 PNG 自动留痕、唯一编号 <code>CPC-YYYYMMDD-NNN</code>、批次号、搜索/筛选/详情、CSV（BOM）/JSON 导出、<b>只增不删</b>（取消清空/删除）、升级自动留痕。</div></div>
           <div class="row"><div class="date">12-21</div><div class="body"><b>v1.35 标签纸直打（+0.10）：</b>新增「A4 拼版 / 标签纸直打」模式与标签纸规格下拉 8 档；直打页面=标签尺寸、四边 0 边距、每张一页；打印预览按标签尺寸显示；打印对话框口径提示（Custom/100%/无边距）。26 项新增自检 + 4 组真实 Edge 打印 PDF（80×60×3 / 50×40×2 / 100×150×1 / 40×30×5）页数与尺寸全过，历史回归 450 项零回归。</div></div>
+          <div class="row"><div class="date">12-21</div><div class="body"><b>v1.45 就地升级（+0.10）：</b>起因是客户升级后下载的是新文件、源文件仍是旧版。改为点「就地升级」→ 系统对话框选原 HTML → 覆盖写入并自动重开，打开即新版。基于 File System Access API（file:// 下 Edge/Chrome 可用），句柄存 IndexedDB 后续免选；跨源 CORS 拦 fetch，故新增 <code>payload.js</code>（<code>window.CPC_PAYLOAD</code> 回调）+ version.js 的 <code>packUrl</code> 字段；不支持的浏览器降级为下载替换。就地升级 8 项 + 降级 3 项自检全过，历史回归 450 项零回归。</div></div>
           <div class="row"><div class="date">12-19</div><div class="body"><b>博客内容与在线试用：</b>生成博客发布文章（含配图）；上线免登录在线体验版 <code>/hegezheng</code>（水印/受限按钮/数据隔离）；核对往期「Halo 页面 + iframe」入口方式并交付步骤。</div></div>
           <div class="row"><div class="date">12-19</div><div class="body"><b>授权码生成器上线：</b>12:53 以 Basic Auth 保护部署 <code>/shouquanma</code> → 13:20 按用户要求改为博客账号自动登录（提示页 / 体验版 / 管理员完整版），取消 Basic 弹框，直链继续封 404。</div></div>
         </div>
@@ -129,7 +130,7 @@ td a:hover{text-decoration:underline}
         <h2><span class="n">5</span>最终成果 / 交付物</h2>
         <table>
           <tr><th>面向</th><th>交付物</th></tr>
-          <tr><td>客户</td><td><code>承诺达标合格证生成器.html</code>（v1.35）+ 授权码；<code>发布与升级说明.html</code>；升级清单 <code>/static/version.js</code>；GitHub 脱敏仓库 <code>shuizeshan/hegezheng</code></td></tr>
+          <tr><td>客户</td><td><code>承诺达标合格证生成器.html</code>（v1.45）+ 授权码；<code>发布与升级说明.html</code>；升级清单 <code>/static/version.js</code>（含 packUrl）+ 升级包 <code>/static/hegezheng/payload.js</code>；GitHub 脱敏仓库 <code>shuizeshan/hegezheng</code></td></tr>
           <tr><td>博客访客</td><td><a href="https://tw57df112786.vicp.fun/hegezheng" target="_blank" rel="noopener">/hegezheng</a> 在线体验版；<a href="https://tw57df112786.vicp.fun/shouquanma" target="_blank" rel="noopener">/shouquanma</a> 授权码生成器（博客账号登录门）</td></tr>
           <tr><td>博客内容</td><td><code>承诺达标合格证-博客导入/</code>（Markdown + images，可直接导入 Halo）</td></tr>
           <tr><td>运维/过程</td><td><code>PROJECT.md</code>、本计划书、各方案目录（实施方案/自检报告/nginx 备份/测试脚本/截图）、<code>授权码生成器-部署方案/</code></td></tr>
@@ -155,8 +156,9 @@ td a:hover{text-decoration:underline}
           <tr><td>博客首页</td><td><a href="https://tw57df112786.vicp.fun/" target="_blank" rel="noopener">https://tw57df112786.vicp.fun/</a></td></tr>
           <tr><td>在线体验版</td><td><code>/hegezheng</code></td></tr>
           <tr><td>授权码生成器</td><td><code>/shouquanma</code>（管理员完整版 <code>/shouquanma-admin</code>）</td></tr>
-          <tr><td>主软件下载</td><td><code>/static/hegezheng/cert.html</code>（线上 v1.25，待替换为 v1.35）</td></tr>
-          <tr><td>升级清单</td><td><code>/static/version.js</code></td></tr>
+          <tr><td>主软件下载</td><td><code>/static/hegezheng/cert.html</code>（线上 v1.25，待替换为 v1.45）</td></tr>
+          <tr><td>升级清单</td><td><code>/static/version.js</code>（v1.45，含 packUrl）</td></tr>
+          <tr><td>就地升级包</td><td><code>/static/hegezheng/payload.js</code>（<code>window.CPC_PAYLOAD</code> 回调，每次发版须与主程序同步更新）</td></tr>
           <tr><td>项目记录</td><td><code>E:\飞牛+网站\PROJECT.md</code></td></tr>
           <tr><td>部署配置</td><td>NAS <code>/vol1/bot/nginx.conf</code>、<code>/vol1/bot/static/hegezheng/</code></td></tr>
         </table>

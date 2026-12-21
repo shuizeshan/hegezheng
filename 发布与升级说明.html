@@ -23,7 +23,7 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 .foot{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
 </style></head>
 <body><div class="wrap">
-<header><h1>发布与升级说明</h1><p>承诺达标合格证生成器 · 交付边界 / 登录流程 / 版本推送 / 流量测算　|　更新：2026-12-21　|　版本 v 1.35</p></header>
+<header><h1>发布与升级说明</h1><p>承诺达标合格证生成器 · 交付边界 / 登录流程 / 版本推送 / 流量测算　|　更新：2026-12-21　|　版本 v 1.45</p></header>
 
 <div class="note"><b>本文件仅你自己留存，不要发给使用者</b>——里面包含发布流程与授权边界说明。发给对方的只有主软件 HTML + 授权码。</div>
 
@@ -62,20 +62,21 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 <div class="card"><h2>三、每次升级需要多少花生壳流量</h2>
 <p>花生壳免费版：<b>1 GB / 月流量、1 Mbps 带宽、2 条映射</b>。以下按实测文件与 HTTP 开销测算。</p>
 <table><tr><th>项目</th><th>单次流量</th><th>月度 / 说明</th></tr>
-<tr><td>版本清单 <code>version.js</code> 内容</td><td class="num">534 B</td><td>实际文件大小（v 1.35 清单）</td></tr>
+<tr><td>版本清单 <code>version.js</code> 内容</td><td class="num">597 B</td><td>实际文件大小（v 1.45 清单，含 packUrl 字段）</td></tr>
 <tr><td>请求头 + 响应头 + TLS/连接开销</td><td class="num">≈ 1865 B</td><td>386 B 上行 + 280 B 下行 + 约 1 200 B 握手</td></tr>
-<tr><td><b>单次版本检查合计</b></td><td class="num"><b>≈ 2.34 KB</b></td><td>默认 1 天 1 次 → <b>70.3 KB / 月</b></td></tr>
-<tr><td>若不做节流（每次打开都查，8 次/天）</td><td class="num">—</td><td>约 562 KB / 月，仍很小，但没必要</td></tr>
-<tr><td>新版 HTML 未压缩下载</td><td class="num">113.9 KB</td><td>一次约 116.6 KB</td></tr>
-<tr><td><b>新版 HTML 走 gzip 下载</b></td><td class="num"><b>≈ 36.0 KB</b></td><td>gzip 后 35.8 KB + 头开销；1 Mbps 约 0.9 秒</td></tr>
-<tr><td><b>每月 1 次升级 + 全月检查</b></td><td class="num"><b>≈ 0.183 MB</b></td><td class="ok">占 1 GB 免费额度的 0.018%</td></tr>
+<tr><td><b>单次版本检查合计</b></td><td class="num"><b>≈ 2.40 KB</b></td><td>默认 1 天 1 次 → <b>72.1 KB / 月</b></td></tr>
+<tr><td>若不做节流（每次打开都查，8 次/天）</td><td class="num">—</td><td>约 577 KB / 月，仍很小，但没必要</td></tr>
+<tr><td>就地升级包 <code>payload.js</code> 未压缩</td><td class="num">122.5 KB</td><td>仅点「就地升级」时才下载，日常检查不产生</td></tr>
+<tr><td><b>就地升级包走 gzip</b></td><td class="num"><b>≈ 38.6 KB</b></td><td>gzip 后 38.4 KB + 头开销；1 Mbps 约 0.9 秒</td></tr>
+<tr><td>新版 HTML 走 gzip 下载（备用方式）</td><td class="num">≈ 38.5 KB</td><td>仅当用户选「下载新版文件」时产生</td></tr>
+<tr><td><b>每月 1 次升级 + 全月检查</b></td><td class="num"><b>≈ 0.187 MB</b></td><td class="ok">占 1 GB 免费额度的 0.018%</td></tr>
 </table>
 <div class="good"><b>结论：</b>「检查升级信息」每次约 2 KB；「真正下载一次升级」约 29 KB（压缩）～86 KB（不压缩）。哪怕一个月升级 10 次、每天检查，也远不到 1 MB，对 1 GB 月额度<b>完全可忽略</b>。真正需要注意的是别把大图片/视频放在被映射的站点上，那才会吃流量。</div>
 <div class="note">软件端已做三重省流：24 小时节流、同一版本只弹一次提示、断网/超时不重试。版本清单建议保持纯文本几百字节，别往里塞长内容。</div>
 </div>
 
 <div class="card"><h2>四、版本号规则（后续每次更新按此递增）</h2>
-<p>顶栏「版权所有：水泽山」下一行显示 <b>版本信息：v 1.35</b>；该号由主软件 <code>APP_VERSION</code> 驱动，与「检查更新」弹窗、远端 <code>version.js</code> 的 <code>version</code> 同源，全项目只认这一套号。</p>
+<p>顶栏「版权所有：水泽山」下一行显示 <b>版本信息：v 1.45</b>；该号由主软件 <code>APP_VERSION</code> 驱动，与「检查更新」弹窗、远端 <code>version.js</code> 的 <code>version</code> 同源，全项目只认这一套号。</p>
 <table><tr><th>变化程度</th><th>递增</th><th>示例</th></tr>
 <tr><td>小修：文案、局部修复、参数微调</td><td class="num">+0.01</td><td>1.00 → 1.01</td></tr>
 <tr><td>中等：新增功能、多项优化、明显改动</td><td class="num">+0.10</td><td>1.00 → 1.10</td></tr>
@@ -159,6 +160,18 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 <li><b>边界</b>：纯网页无法读取/切换系统打印机（浏览器安全限制），做不到「选了打印机软件自动知道尺寸」；真正自动识别需本地服务/插件。本版是软件内选规格模板 + 打印对话框手动确认打印机。</li>
 </ul>
 <div class="good"><b>验证</b>：新增直打模式自检 26 项全过；Edge 真实打印 PDF 四组（80×60×3张 / 50×40×2张 / 100×150×1张 / 40×30×5张）页数与每页尺寸全部准确（误差 &lt;0.2mm）；历史回归 242+77+83+48＝450 项零回归。模拟阶段还发现并规避了两个坑：其他 UI 元素必须 <code>display:none</code> 排除布局占位（否则多出空白页）、分页只能加在中间张。</div>
+</div>
+<div class="card"><h2>十三、v1.45 就地升级（本次新增功能 +0.10）</h2>
+<p>起因：客户点「检查更新」后下载的是一个<b>新文件</b>，原来的源文件仍是旧版，客户打开源文件还是旧版、要另找新文件，容易混乱。本版改为<b>就地升级</b>：升级直接覆盖正在用的原文件，打开后就是新版。</p>
+<ul>
+<li><b>主按钮「就地升级（推荐）」</b>：点它 → 在系统对话框里选中你正在用的原 HTML 文件 → 软件自动把新版写入该文件 → 自动重新打开，直接就是新版。原「下载新版文件 / 复制下载地址」保留为备用。</li>
+<li><b>为什么还要选一次文件</b>：浏览器安全红线规定网页<b>不能静默覆盖本地文件</b>，必须经一次用户手势授权；无手势时选文件接口直接 <code>SecurityError</code>。首次选一次后，文件句柄存入 IndexedDB，后续升级权限仍有效时免选直接覆盖；换电脑/清数据后需重选一次。</li>
+<li><b>升级包机制</b>：跨源 <code>fetch</code> 取新版正文会被 CORS 拦死，故新增 <code>payload.js</code>（内容 <code>window.CPC_PAYLOAD("新版HTML全文")</code>），由 <code>version.js</code> 的 <code>packUrl</code> 字段指向，用动态 script 回调取回正文绕过 CORS。<b>每次发版需同时上传三个文件</b>：<code>cert.html</code>（新版主程序）、<code>payload.js</code>（升级包）、<code>version.js</code>（清单）。</li>
+<li><b>数据不丢</b>：标签库 / 开具记录 / 设置 / 授权状态都存在本机浏览器 localStorage，覆盖文件不会动它们；重新打开后一切照旧。<b>不要改用在线网址打开新版</b>——换来源会看不到原来存的数据。</li>
+<li><b>兼容降级</b>：File System Access API 仅 Edge/Chrome 支持；Firefox / Safari 点「就地升级」会弹提示，确认后走原「下载新版文件」方式。</li>
+</ul>
+<div class="good"><b>验证</b>：就地升级端到端自检 8 项全过（清单解析 packUrl、判定有更新、按钮绑定、升级包回调、句柄获取、写入正文、成功重载），降级路径 3 项全过；历史回归 242+77+83+48＝450 项零回归。真实浏览器截图确认弹窗三按钮布局正常。</div>
+<div class="note"><b>诚实边界</b>：这是「覆盖文件 + 自动重开」，不是无感更新——首次那一次系统对话框是浏览器强制的，无法去掉。若某台电脑始终重选文件，多为浏览器策略禁用了文件访问，退回下载替换即可。</div>
 </div>
 <div class="foot">版权所有：水泽山 · 本说明随项目进展持续更新</div>
 </div></body></html>
