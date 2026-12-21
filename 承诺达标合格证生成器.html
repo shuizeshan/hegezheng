@@ -145,6 +145,11 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
   #printSheet,#printSheet *{visibility:visible!important}
   #printSheet{display:grid!important;position:absolute!important;left:0;top:0;width:var(--inner-w)!important;height:var(--inner-h)!important;grid-template-columns:var(--cols)!important;grid-template-rows:var(--rows)!important;gap:var(--gap-y) var(--gap-x)!important;align-content:start!important}
   #printSheet .label{box-shadow:none!important;outline:none!important}
+  /* 标签纸直打：页面=标签尺寸、边距0、每张一页；必须移除其他 UI 的布局占位，否则多出空白页 */
+  body.direct-print>*:not(#printSheet){display:none!important}
+  body.direct-print #printSheet{display:block!important;position:static!important;width:var(--inner-w)!important;height:auto!important;grid-template-columns:none!important;grid-template-rows:none!important;gap:0!important}
+  body.direct-print #printSheet .label{margin:0!important;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}
+  body.direct-print #printSheet .label:last-child{break-after:auto;page-break-after:auto!important}
   /* 屏幕缩放绝不进入打印：强制复原 */
   #zoomWrap{zoom:1!important;transform:none!important}
 }
@@ -361,6 +366,18 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
 
         <!-- 打印设置 -->
         <div class="sec" id="sec-print">
+          <div class="subhead">打印模式</div>
+          <div class="fgroup"><label>输出方式</label>
+            <label class="radio-pill"><input type="radio" name="printMode" value="sheet" checked>A4 拼版（普通纸）</label>
+            <label class="radio-pill"><input type="radio" name="printMode" value="direct">标签纸直打（标签打印机）</label>
+          </div>
+          <div id="directBox" style="display:none">
+            <div class="preview-tip" style="margin:6px 0 8px">直打模式：每页恰好一张标签、四边 0 边距，页面尺寸自动等于标签尺寸。打印对话框请把「纸张尺寸」选为对应的 Custom、「缩放」设为 100%、「边距」选无；请先在标签打印机驱动中建好该尺寸的自定义纸张。</div>
+            <div class="fgroup"><label>标签纸规格（自动同步标签尺寸）</label>
+              <select id="labelPaper"><option value="80x60">80×60mm</option><option value="70x50">70×50mm</option><option value="60x50">60×50mm</option><option value="50x40">50×40mm</option><option value="40x30">40×30mm</option><option value="100x80">100×80mm</option><option value="100x150">100×150mm</option><option value="follow">跟随标签设计尺寸</option></select>
+            </div>
+          </div>
+          <div id="sheetBox">
           <div class="subhead">纸张</div>
           <div class="fgroup"><label>纸张尺寸</label>
             <select id="paper"><option value="a4">A4（210×297mm）</option><option value="a5">A5（148×210mm）</option><option value="custom">自定义</option></select>
@@ -386,6 +403,7 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
             <div class="fgroup"><label>标签间距-横mm</label><input type="number" id="gapX" value="3" min="0"><div class="err-msg" id="eGapX"></div></div>
             <div class="fgroup"><label>标签间距-纵mm</label><input type="number" id="gapY" value="3" min="0"><div class="err-msg" id="eGapY"></div></div>
           </div>
+          </div><!-- /sheetBox -->
           <div class="fgroup"><label>本次打印张数 <span class="hint" id="printCountVal">1</span></label>
             <input type="range" id="printCount" min="1" max="60" value="1" style="width:100%;accent-color:var(--green)">
           </div>
@@ -575,7 +593,8 @@ var MM=96/25.4;
 var UNIT={mm:1,cm:10,in:25.4,px:25.4/96};
 var DEF={labW:80,labH:60,qrRatio:45,labPad:2,unit:'mm',fFamily:'Microsoft YaHei',
   sTitle:18,sLead:13,sPromise:13,sBasis:13,sField:13,sTip:12,sQrcap:11,sLh:1.32,
-  paper:'a4',paperW:210,paperH:297,orient:'portrait',mTop:10,mBot:10,mLeft:10,mRight:10,gapX:3,gapY:3,printCount:1};
+  paper:'a4',paperW:210,paperH:297,orient:'portrait',mTop:10,mBot:10,mLeft:10,mRight:10,gapX:3,gapY:3,printCount:1,
+  printMode:'sheet',labelPaper:'80x60'};
 var CFG_KEY='hzbzg_cfg_v2',REC_KEY='hzbzg_rec_v2',LIB_KEY='cpc_label_lib_v1';
 var curLibId=null;
 var $=function(id){return document.getElementById(id);};
@@ -754,8 +773,30 @@ function drawQR(qr){
 function paperSize(){var p=$('paper').value;
   if(p==='custom')return{w:val('paperW')||210,h:val('paperH')||297};
   if(p==='a5')return{w:148,h:210};return{w:210,h:297};}
+function isDirect(){return document.querySelector('input[name=printMode]:checked').value==='direct';}
+function syncPrintModeUI(){
+  var d=isDirect();
+  if($('directBox'))$('directBox').style.display=d?'':'none';
+  if($('sheetBox'))$('sheetBox').style.display=d?'none':'';
+  document.body.classList.toggle('direct-print',d);
+}
+function applyLabelPaper(){
+  var v=$('labelPaper').value;
+  if(v==='follow')return;
+  var m=v.match(/^(\d+)x(\d+)$/);if(!m)return;
+  var u=$('unit').value;
+  $('labW').value=fromMM(parseFloat(m[1]),u).toFixed(u==='px'?1:2);
+  $('labH').value=fromMM(parseFloat(m[2]),u).toFixed(u==='px'?1:2);
+  syncLabels();
+}
 function calcPrint(){
   var unit=$('unit').value,Wmm=toMM(val('labW')||80,unit),Hmm=toMM(val('labH')||60,unit);
+  if(isDirect()){
+    var dc=Math.min(val('printCount')||1,60);
+    $('printCount').max=60;$('printCountVal').textContent=dc;
+    $('printInfo').innerHTML='<b>标签纸直打</b>：页面 <b>'+Wmm.toFixed(0)+'×'+Hmm.toFixed(0)+'mm</b>（四边 0 边距）· 每张一页 · 本次 <b>'+dc+' 张</b><br>打印对话框：纸张=对应 Custom、缩放=100%、边距=无；驱动里需先建该尺寸纸张。';
+    return{direct:true,Wmm:Wmm,Hmm:Hmm,pw:Wmm,ph:Hmm,innerW:Wmm,innerH:Hmm,gx:0,gy:0,cols:1,rows:1,count:dc};
+  }
   var ps=paperSize(),land=document.querySelector('input[name=orient]:checked').value==='landscape';
   var pw=land?ps.h:ps.w,ph=land?ps.w:ps.h;
   var innerW=pw-val('mLeft')-val('mRight'),innerH=ph-val('mTop')-val('mBot');
@@ -774,8 +815,9 @@ function buildPrintSheet(){
   for(var i=0;i<L.count;i++){var d=document.createElement('div');d.innerHTML=labelHTML();var c=d.firstElementChild;
     c.style.width=(L.Wmm*MM)+'px';c.style.height=(L.Hmm*MM)+'px';sheet.appendChild(c);}
   var root=document.documentElement;
+  document.body.classList.toggle('direct-print',!!L.direct);
   root.style.setProperty('--paper-w',L.pw+'mm');root.style.setProperty('--paper-h',L.ph+'mm');
-  root.style.setProperty('--paper-margin',val('mTop')+'mm '+val('mRight')+'mm '+val('mBot')+'mm '+val('mLeft')+'mm');
+  root.style.setProperty('--paper-margin',L.direct?'0mm':(val('mTop')+'mm '+val('mRight')+'mm '+val('mBot')+'mm '+val('mLeft')+'mm'));
   root.style.setProperty('--inner-w',L.innerW*MM+'px');root.style.setProperty('--inner-h',L.innerH*MM+'px');
   root.style.setProperty('--cols','repeat('+L.cols+','+(L.Wmm*MM)+'px)');
   root.style.setProperty('--rows','repeat('+L.rows+','+(L.Hmm*MM)+'px)');
@@ -785,8 +827,15 @@ function buildPrintSheet(){
 function doPrint(){buildPrintSheet();var recId=addRec('打印');setTimeout(function(){window.print();},80);if(recId)toast('已留存开具记录 '+recId);}
 function openPrintPreview(){
   var L=buildPrintSheet(),wrap=$('prevPaperWrap');
-  wrap.innerHTML='<div class="paper" style="width:'+(L.pw*MM)+'px;height:'+(L.ph*MM)+'px;padding:'+(val('mTop')*MM)+'px '+(val('mRight')*MM)+'px '+(val('mBot')*MM)+'px '+(val('mLeft')*MM)+'px;grid-template-columns:repeat('+L.cols+','+(L.Wmm*MM)+'px);grid-template-rows:repeat('+L.rows+','+(L.Hmm*MM)+'px);gap:'+(L.gy*MM)+'px '+(L.gx*MM)+'px;align-content:start">'+buildPreviewLabels(L)+'</div>';
-  $('prevMeta').textContent=L.pw+'×'+L.ph+'mm · '+L.cols+'列×'+L.rows+'行 · 共'+L.count+'张';
+  if(L.direct){
+    var one=labelHTML();
+    wrap.innerHTML='<div class="paper" style="width:'+(L.pw*MM)+'px;height:'+(L.ph*MM)+'px;padding:0;display:block;overflow:hidden">'+one+'</div>'+
+      '<div class="preview-tip" style="margin-top:10px">每页一张 · 共 '+L.count+' 张（打印时自动逐张分页）</div>';
+    $('prevMeta').textContent='标签纸直打 '+L.pw.toFixed(0)+'×'+L.ph.toFixed(0)+'mm · 每张一页 · 共'+L.count+'张';
+  }else{
+    wrap.innerHTML='<div class="paper" style="width:'+(L.pw*MM)+'px;height:'+(L.ph*MM)+'px;padding:'+(val('mTop')*MM)+'px '+(val('mRight')*MM)+'px '+(val('mBot')*MM)+'px '+(val('mLeft')*MM)+'px;grid-template-columns:repeat('+L.cols+','+(L.Wmm*MM)+'px);grid-template-rows:repeat('+L.rows+','+(L.Hmm*MM)+'px);gap:'+(L.gy*MM)+'px '+(L.gx*MM)+'px;align-content:start">'+buildPreviewLabels(L)+'</div>';
+    $('prevMeta').textContent=L.pw+'×'+L.ph+'mm · '+L.cols+'列×'+L.rows+'行 · 共'+L.count+'张';
+  }
   $('modal').classList.add('show');
 }
 function buildPreviewLabels(L){var html=labelHTML(),out='';for(var i=0;i<L.count;i++)out+=html;return out;}
@@ -874,17 +923,19 @@ function qmod(q,m){return q*m;}
 function wrap(ctx,text,maxW){var out=[],cur='';for(var ch of String(text)){var t=cur+ch;if(ctx.measureText(t).width>maxW&&cur){out.push(cur);cur=ch;}else cur=t;}if(cur)out.push(cur);return out;}
 
 /* ============ 配置 / 记录 ============ */
-function collectCfg(){var c={};['labW','labH','qrRatio','labPad','unit','fFamily','sTitle','sLead','sPromise','sBasis','sField','sTip','sQrcap','sLh','paper','paperW','paperH','mTop','mBot','mLeft','mRight','gapX','gapY','printCount'].forEach(function(k){c[k]=$(k).value;});
+function collectCfg(){var c={};['labW','labH','qrRatio','labPad','unit','fFamily','sTitle','sLead','sPromise','sBasis','sField','sTip','sQrcap','sLh','paper','paperW','paperH','mTop','mBot','mLeft','mRight','gapX','gapY','printCount','labelPaper'].forEach(function(k){c[k]=$(k).value;});
   c.promise=listItems('promise');c.basis=listItems('basis');
   ['fLead','fName','fQty','fDate','fOrigin','fSubject','fPhone','fTip','fBatch'].forEach(function(k){c[k]=$(k).value;});
   c.qrMode=document.querySelector('input[name=qrmode]:checked').value;c.qrEcl=$('qrEcl').value;
-  c.orient=document.querySelector('input[name=orient]:checked').value;return c;}
+  c.orient=document.querySelector('input[name=orient]:checked').value;
+  c.printMode=document.querySelector('input[name=printMode]:checked').value;return c;}
 function applyCfg(c){if(!c)return;
-  ['labW','labH','qrRatio','labPad','unit','fFamily','sTitle','sLead','sPromise','sBasis','sField','sTip','sQrcap','sLh','paper','paperW','paperH','mTop','mBot','mLeft','mRight','gapX','gapY','printCount','fLead','fName','fQty','fDate','fOrigin','fSubject','fPhone','fTip','fBatch','qrEcl'].forEach(function(k){if(c[k]!==undefined)$(k).value=c[k];});
+  ['labW','labH','qrRatio','labPad','unit','fFamily','sTitle','sLead','sPromise','sBasis','sField','sTip','sQrcap','sLh','paper','paperW','paperH','mTop','mBot','mLeft','mRight','gapX','gapY','printCount','labelPaper','fLead','fName','fQty','fDate','fOrigin','fSubject','fPhone','fTip','fBatch','qrEcl'].forEach(function(k){if(c[k]!==undefined)$(k).value=c[k];});
   if(c.promise){setList('promise',c.promise);}if(c.basis){setList('basis',c.basis);}
   if(c.qrMode)document.querySelector('input[name=qrmode][value='+c.qrMode+']').checked=true;
   if(c.orient)document.querySelector('input[name=orient][value='+c.orient+']').checked=true;
-  prevUnit=$('unit').value;syncLabels();render();}
+  if(c.printMode)document.querySelector('input[name=printMode][value='+c.printMode+']').checked=true;
+  prevUnit=$('unit').value;syncPrintModeUI();syncLabels();render();}
 function setList(prefix,items){
   var box=$(prefix+'List');box.innerHTML='';
   items.forEach(function(it){box.appendChild(makeRow(prefix,it.on,it.txt));});
@@ -1391,7 +1442,7 @@ function bindAuth(){
 /* 版本号规则（后续每次更新按变化大小递增，并同步 version.js / 发布说明 / 授权码生成器 / 计划书）：
    小修(文案、局部修复、参数微调) +0.01；新增功能或多项优化 +0.10；重大改版/重构 +1.00。
    1.00 为对外版本体系起点，当前 1.10，顶栏「版本信息」与升级弹窗均由此常量驱动。 */
-var APP_VERSION='1.25';
+var APP_VERSION='1.35';
 var UPD_KEY='hzbzg_update_v1',UPD_URL_KEY='hzbzg_update_url_v1',CHECK_H=24;
 var DEFAULT_UPD_URL='https://tw57df112786.vicp.fun/static/version.js';   /* 发布时可直接内置默认版本清单地址 */
 
@@ -1493,6 +1544,8 @@ function init(){
   $('btnAddPromise').onclick=function(){$('promiseList').appendChild(makeRow('promise',true,''));bindRows('promise');render();};
   $('btnAddBasis').onclick=function(){$('basisList').appendChild(makeRow('basis',true,''));bindRows('basis');render();};
   document.querySelectorAll('input[name=qrmode]').forEach(function(x){x.addEventListener('change',render);});
+  document.querySelectorAll('input[name=printMode]').forEach(function(x){x.addEventListener('change',function(){syncPrintModeUI();if(isDirect())applyLabelPaper();render();});});
+  $('labelPaper').addEventListener('change',function(){applyLabelPaper();render();});
   ['qrEcl','fFamily','paper'].forEach(function(k){$(k).addEventListener('change',function(){syncLabels();render();});});
   $('unit').addEventListener('change',function(){
     var newUnit=$('unit').value;
@@ -1523,7 +1576,7 @@ function init(){
   $('btnModalPrint').onclick=function(){$('modal').classList.remove('show');doPrint();};$('btnModalClose').onclick=function(){$('modal').classList.remove('show');};
   $('modal').onclick=function(e){if(e.target===$('modal'))$('modal').classList.remove('show');};
   var sz=150;try{sz=parseInt(localStorage.getItem(ZOOM_KEY))||150;}catch(e){}
-  prevUnit=$('unit').value;syncLabels();render();renderRecs();updateCurLibInfo();renderLib();noteUpgrade();
+  prevUnit=$('unit').value;syncPrintModeUI();syncLabels();render();renderRecs();updateCurLibInfo();renderLib();noteUpgrade();
   setZoom(sz,false);
   bindAuth();updateAuthUI();
   bindUpdate();updateUpdUI();

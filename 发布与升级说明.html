@@ -23,7 +23,7 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 .foot{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
 </style></head>
 <body><div class="wrap">
-<header><h1>发布与升级说明</h1><p>承诺达标合格证生成器 · 交付边界 / 登录流程 / 版本推送 / 流量测算　|　更新：2026-12-19　|　版本 v 1.25</p></header>
+<header><h1>发布与升级说明</h1><p>承诺达标合格证生成器 · 交付边界 / 登录流程 / 版本推送 / 流量测算　|　更新：2026-12-21　|　版本 v 1.35</p></header>
 
 <div class="note"><b>本文件仅你自己留存，不要发给使用者</b>——里面包含发布流程与授权边界说明。发给对方的只有主软件 HTML + 授权码。</div>
 
@@ -53,7 +53,7 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 <ol>
 <li>改完主软件后，把文件里的 <code>APP_VERSION</code> 按规则提升（如 <code>1.10 → 1.11</code>）。</li>
 <li>更新 <code>version.js</code>：<code>version</code> 改为同版本号，写 <code>date</code> 与 <code>notes</code>（更新摘要），把 <code>url</code> 改成 <code>/static/hegezheng/cert.html</code> 这类真实下载地址，<code>size</code> 填字节数；<code>force:true</code> 表示强制提示。</li>
-<li>把新版 HTML 和 <code>version.js</code> 一起上传到 NAS <code><NAS 服务目录>/static/</code>（对应 <code>/static/</code> 路由）。</li>
+<li>把新版 HTML 和 <code>version.js</code> 一起上传到 NAS <code>/vol1/bot/static/</code>（对应 <code>/static/</code> 路由）。</li>
 <li>对方下次打开软件自动收到提示，点下载替换即可完成升级。</li>
 </ol>
 <div class="good">「自动推送同步升级信息」的实际效果：<b>你只改一次服务端文件，所有客户端自动获知</b>。升级清单走 script 标签读取，与登录接口相互独立；<b>博客账号登录已于 2026-12-18 落地</b>在 <code>/bot-api/cpc-login</code>（复用 Halo 账号、CSRF 表单转发、只转发不存密码）。</div>
@@ -62,20 +62,20 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 <div class="card"><h2>三、每次升级需要多少花生壳流量</h2>
 <p>花生壳免费版：<b>1 GB / 月流量、1 Mbps 带宽、2 条映射</b>。以下按实测文件与 HTTP 开销测算。</p>
 <table><tr><th>项目</th><th>单次流量</th><th>月度 / 说明</th></tr>
-<tr><td>版本清单 <code>version.js</code> 内容</td><td class="num">511 B</td><td>实际文件大小（v 1.25 清单）</td></tr>
+<tr><td>版本清单 <code>version.js</code> 内容</td><td class="num">534 B</td><td>实际文件大小（v 1.35 清单）</td></tr>
 <tr><td>请求头 + 响应头 + TLS/连接开销</td><td class="num">≈ 1865 B</td><td>386 B 上行 + 280 B 下行 + 约 1 200 B 握手</td></tr>
-<tr><td><b>单次版本检查合计</b></td><td class="num"><b>≈ 2.20 KB</b></td><td>默认 1 天 1 次 → <b>66.1 KB / 月</b></td></tr>
-<tr><td>若不做节流（每次打开都查，8 次/天）</td><td class="num">—</td><td>约 494 KB / 月，仍很小，但没必要</td></tr>
-<tr><td>新版 HTML 未压缩下载</td><td class="num">97.2 KB</td><td>一次约 99.0 KB</td></tr>
-<tr><td><b>新版 HTML 走 gzip 下载</b></td><td class="num"><b>≈ 32.6 KB</b></td><td>gzip 后 30.8 KB + 头开销；1 Mbps 约 0.8 秒</td></tr>
-<tr><td><b>每月 1 次升级 + 全月检查</b></td><td class="num"><b>≈ 0.100 MB</b></td><td class="ok">占 1 GB 免费额度的 0.0097%</td></tr>
+<tr><td><b>单次版本检查合计</b></td><td class="num"><b>≈ 2.34 KB</b></td><td>默认 1 天 1 次 → <b>70.3 KB / 月</b></td></tr>
+<tr><td>若不做节流（每次打开都查，8 次/天）</td><td class="num">—</td><td>约 562 KB / 月，仍很小，但没必要</td></tr>
+<tr><td>新版 HTML 未压缩下载</td><td class="num">113.9 KB</td><td>一次约 116.6 KB</td></tr>
+<tr><td><b>新版 HTML 走 gzip 下载</b></td><td class="num"><b>≈ 36.0 KB</b></td><td>gzip 后 35.8 KB + 头开销；1 Mbps 约 0.9 秒</td></tr>
+<tr><td><b>每月 1 次升级 + 全月检查</b></td><td class="num"><b>≈ 0.183 MB</b></td><td class="ok">占 1 GB 免费额度的 0.018%</td></tr>
 </table>
 <div class="good"><b>结论：</b>「检查升级信息」每次约 2 KB；「真正下载一次升级」约 29 KB（压缩）～86 KB（不压缩）。哪怕一个月升级 10 次、每天检查，也远不到 1 MB，对 1 GB 月额度<b>完全可忽略</b>。真正需要注意的是别把大图片/视频放在被映射的站点上，那才会吃流量。</div>
 <div class="note">软件端已做三重省流：24 小时节流、同一版本只弹一次提示、断网/超时不重试。版本清单建议保持纯文本几百字节，别往里塞长内容。</div>
 </div>
 
 <div class="card"><h2>四、版本号规则（后续每次更新按此递增）</h2>
-<p>顶栏「版权所有：水泽山」下一行显示 <b>版本信息：v 1.25</b>；该号由主软件 <code>APP_VERSION</code> 驱动，与「检查更新」弹窗、远端 <code>version.js</code> 的 <code>version</code> 同源，全项目只认这一套号。</p>
+<p>顶栏「版权所有：水泽山」下一行显示 <b>版本信息：v 1.35</b>；该号由主软件 <code>APP_VERSION</code> 驱动，与「检查更新」弹窗、远端 <code>version.js</code> 的 <code>version</code> 同源，全项目只认这一套号。</p>
 <table><tr><th>变化程度</th><th>递增</th><th>示例</th></tr>
 <tr><td>小修：文案、局部修复、参数微调</td><td class="num">+0.01</td><td>1.00 → 1.01</td></tr>
 <tr><td>中等：新增功能、多项优化、明显改动</td><td class="num">+0.10</td><td>1.00 → 1.10</td></tr>
@@ -87,9 +87,9 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 
 <div class="card"><h2>五、授权码台账与「关闭有效」（v 1.20 新增）</h2>
 <table><tr><th>能力</th><th>落点</th><th>说明</th></tr>
-<tr><td>查看全部生成过的码</td><td>授权码生成器「授权码台账」卡片</td><td>生成即自动登记到 NAS <code><服务端台账文件></code>；旧码可用「补录旧码」批量登记</td></tr>
+<tr><td>查看全部生成过的码</td><td>授权码生成器「授权码台账」卡片</td><td>生成即自动登记到 NAS <code>/vol1/bot/data/cpc-licenses.json</code>；旧码可用「补录旧码」批量登记</td></tr>
 <tr><td>状态与有效期</td><td>台账表格</td><td>徽章显示有效 / 已过期 / 已失效，并列出时长、签发日、到期日、剩余、备注</td></tr>
-<tr><td>关闭有效 / 恢复有效</td><td>台账操作按钮 → <code>/bot-api/cpc-license-revoke</code></td><td>管理端带口令（<code><管理端鉴权头></code>，口令存于 <code><发布者本地口令文件></code> 与 compose 环境变量，生成器已内置默认值）</td></tr>
+<tr><td>关闭有效 / 恢复有效</td><td>台账操作按钮 → <code>/bot-api/cpc-license-revoke</code></td><td>管理端带口令（<code>X-CPC-ADMIN</code>，口令存于 <code>.workbuddy/admin-token.txt</code> 与 compose 环境变量，生成器已内置默认值）</td></tr>
 <tr><td>使用者端生效</td><td>主软件 v1.20 登录时 + 打开软件时查 <code>/bot-api/cpc-license-status</code></td><td>被关闭的码：再登录显示「码已失效，请及时联系管理员，申请新码」并拒绝进入；已登录者界面横幅提示，本地打失效标记，下次登录失效</td></tr>
 </table>
 <div class="note"><b>诚实边界：</b>断网 / 域名不可达时静默放行（保持离线可用），重新联网打开即被拦；只有升级到 v1.20 的客户端受吊销约束，老版靠升级推送提醒换新版；历史未留底的码无法追溯；仍属便利授权而非防破解强加密。管理口令只内置于不外发的签发工具，切勿把生成器发给使用者。</div>
@@ -149,6 +149,16 @@ ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
 </ul>
 <div class="good"><b>合规与边界（诚实说明）</b>：记录保存在本机浏览器 localStorage，不联网、不上传；如清浏览器数据 / 换浏览器 / 由本地文件改用在线网址打开（跨来源）会看不到原记录（同前，需导出 / 导入备份）。导出 CSV 可作为迎检台账；建议定期导出备份。另：浏览器无法区分打印对话框的「取消」，点打印即记一条。</div>
 <div class="note">功能本身不变：内容录入、标签尺寸、字体、打印设置、标签库、授权码台账 / 吊销、登录、升级推送均不受影响。手里的 v1.24 打开会提示升级到 v1.25，下载替换 HTML 即可，已有标签库、开具记录、设置和授权状态全部保留。</div>
+</div>
+<div class="card"><h2>十二、v1.35 标签纸直打（本次新增功能 +0.10）</h2>
+<p>1.24 → 1.25 是小改 +0.01；本次为<b>新增功能 +0.10</b>：1.25 → 1.35。起因：客户用 ZDesigner ZT210-200dpi 标签打印机打印时，软件仍按 A4 拼版送出 210×297mm 页面，标签被缩在纸的一角。</p>
+<ul>
+<li><b>打印模式二选一</b>：打印设置顶部新增「A4 拼版（普通纸）」与「标签纸直打（标签打印机）」。直打模式页面尺寸＝标签尺寸、四边 0 边距、每页恰好 1 张，打 N 张走 N 页连续纸。</li>
+<li><b>标签纸规格下拉 8 档</b>：80×60 / 70×50 / 60×50 / 50×40 / 40×30 / 100×80 / 100×150 / 跟随标签设计尺寸。选中即同步标签宽高，打印预览也按标签尺寸显示。</li>
+<li><b>打印对话框口径</b>：纸张尺寸选对应 Custom、缩放 100%、边距无。<b>请先在 Zebra 驱动里建好对应尺寸的自定义纸张</b>，否则浏览器送去的尺寸驱动可能不认。</li>
+<li><b>边界</b>：纯网页无法读取/切换系统打印机（浏览器安全限制），做不到「选了打印机软件自动知道尺寸」；真正自动识别需本地服务/插件。本版是软件内选规格模板 + 打印对话框手动确认打印机。</li>
+</ul>
+<div class="good"><b>验证</b>：新增直打模式自检 26 项全过；Edge 真实打印 PDF 四组（80×60×3张 / 50×40×2张 / 100×150×1张 / 40×30×5张）页数与每页尺寸全部准确（误差 &lt;0.2mm）；历史回归 242+77+83+48＝450 项零回归。模拟阶段还发现并规避了两个坑：其他 UI 元素必须 <code>display:none</code> 排除布局占位（否则多出空白页）、分页只能加在中间张。</div>
 </div>
 <div class="foot">版权所有：水泽山 · 本说明随项目进展持续更新</div>
 </div></body></html>

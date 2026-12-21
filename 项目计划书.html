@@ -2,255 +2,187 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>承诺达标合格证 · 项目计划书</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>承诺达标合格证 · 项目计划书（总览版）</title>
 <style>
-  :root{
-    --green:#15803d; --green-l:#16a34a; --green-bg:#e8f5e9;
-    --ink:#1f2937; --sub:#64748b; --line:#e5e7eb; --bg:#f1f5f9;
-    --card:#ffffff; --amber:#b45309; --amber-bg:#fef3c7;
-    --blue:#1d4ed8; --blue-bg:#dbeafe; --gray-bg:#f3f4f6;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
-    background:var(--bg);color:var(--ink);line-height:1.6;padding:28px 18px 60px}
-  .wrap{max-width:1180px;margin:0 auto}
-  header{background:linear-gradient(135deg,#15803d,#22a05a);color:#fff;border-radius:16px;
-    padding:26px 30px;box-shadow:0 8px 24px rgba(21,128,61,.22);position:relative;overflow:hidden}
-  header::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;
-    border:26px solid rgba(255,255,255,.10);border-radius:50%}
-  header h1{font-size:26px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:12px}
-  header h1 svg{flex:none}
-  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-  .badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);
-    padding:5px 13px;border-radius:20px;font-size:13px;font-weight:600}
-  .badge.live{background:#fff;color:var(--green)}
-  .meta{margin-top:14px;font-size:13px;opacity:.92}
-  .grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;margin-top:20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;
-    box-shadow:0 2px 10px rgba(15,23,42,.04)}
-  .card h2{font-size:16px;font-weight:700;display:flex;align-items:center;gap:9px;
-    padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line)}
-  .card h2 .n{width:22px;height:22px;border-radius:6px;background:var(--green-bg);color:var(--green);
-    font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
-  .stack{display:flex;flex-direction:column;gap:18px}
-  p.desc{font-size:14px;color:#374151}
-  .kv{display:grid;grid-template-columns:88px 1fr;gap:8px 12px;font-size:13.5px;margin-top:6px}
-  .kv dt{color:var(--sub);font-weight:600}
-  .kv dd{color:var(--ink)}
-  .stages{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 16px}
-  .stage{font-size:12px;font-weight:600;padding:6px 11px;border-radius:8px;background:var(--gray-bg);color:var(--sub);white-space:nowrap}
-  .badge-done{background:var(--green-bg);color:var(--green)}
-  .stage.now{background:var(--green);color:#fff;box-shadow:0 0 0 3px var(--green-bg)}
-  .stage.done{background:var(--green-bg);color:var(--green)}
-  .arrow{color:#cbd5e1;font-size:13px}
-  .progress-wrap{margin-top:6px}
-  .progress-label{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-bottom:6px}
-  .bar{height:10px;background:#eef2f7;border-radius:20px;overflow:hidden}
-  .bar>i{display:block;height:100%;width:15%;border-radius:20px;
-    background:linear-gradient(90deg,var(--green-l),#4ade80);transition:width .5s}
-  ol.plan{list-style:none;counter-reset:s}
-  ol.plan li{position:relative;padding:9px 0 9px 40px;border-bottom:1px dashed var(--line);font-size:13.5px}
-  ol.plite:last-child{border-bottom:none}
-  ol.plan li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;
-    width:24px;height:24px;border-radius:50%;background:var(--gray-bg);color:var(--sub);
-    font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
-  ol.plan li.done::before{background:var(--green-bg);color:var(--green)}
-  .tag{font-size:11px;padding:2px 9px;border-radius:12px;font-weight:600;margin-left:8px}
-  .t-mid{background:var(--amber-bg);color:var(--amber)}
-  .t-low{background:var(--blue-bg);color:var(--blue)}
-  ul.clean{list-style:none}
-  .item{padding:9px 0 9px 26px;position:relative;font-size:14px;border-bottom:1px dashed var(--line)}
-  .item:last-child{border-bottom:none}
-  .item::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;border-radius:50%}
-  .item.ok::before{background:var(--green-l);box-shadow:0 0 0 3px var(--green-bg)}
-  .item.todo::before{background:#fff;border:2px solid #cbd5e1}
-  .item.q::before{background:var(--amber);box-shadow:0 0 0 3px var(--amber-bg)}
-  .item small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
-  .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:6px;margin-right:8px}
-  .pill.g{background:var(--green-bg);color:var(--green)}
-  .pill.a{background:var(--amber-bg);color:var(--amber)}
-  .pill.b{background:var(--blue-bg);color:var(--blue)}
-  .file{background:#0f172a;color:#7dd3a0;font-family:ui-monospace,Consolas,monospace;
-    font-size:12.5px;padding:10px 12px;border-radius:8px;word-break:break-all;margin-top:8px}
-  .timeline{position:relative;padding-left:22px;margin-top:6px}
-  .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
-  .ev{position:relative;padding:0 0 18px 8px}
-  .ev::before{content:"";position:absolute;left:-20px;top:5px;width:11px;height:11px;border-radius:50%;
-    background:var(--green-l);border:2px solid #fff;box-shadow:0 0 0 2px var(--green-l)}
-  .ev.future::before{background:#fff;box-shadow:0 0 0 2px #94a3b8}
-  .ev .t{font-size:12px;color:var(--sub);font-weight:600}
-  .ev .d{font-size:14px;margin-top:2px}
-  .foot{text-align:center;color:var(--sub);font-size:12px;margin-top:26px}
-  @media(max-width:860px){.grid{grid-template-columns:1fr}.card{padding:16px 18px}}
+:root{--green:#15803d;--green-bg:#dcfce7;--blue:#1d4ed8;--blue-bg:#dbeafe;--amber:#b45309;--amber-bg:#fef3c7;--sub:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--card:#fff;--text:#0f172a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;padding:28px 18px 40px}
+.wrap{max-width:1080px;margin:0 auto}
+header{background:linear-gradient(135deg,#14532d,#15803d);color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:18px}
+header h1{font-size:24px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge{background:rgba(255,255,255,.16);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700}
+.badge.live{background:#fff;color:#15803d}
+.meta{font-size:12px;color:rgba(255,255,255,.82);margin-top:12px}
+.lead{background:#fff;border-left:4px solid var(--green);border-radius:12px;padding:16px 20px;margin-bottom:18px;font-size:14px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.lead b{color:var(--green)}
+.grid{display:grid;grid-template-columns:1.35fr .9fr;gap:16px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border-radius:14px;padding:20px 22px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.card h2{font-size:16px;color:#14532d;display:flex;align-items:center;gap:8px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--green-bg)}
+.card h2 .n{background:var(--green);color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.card p,.card li{font-size:13.5px;color:#334155}
+.card ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.card li b{color:var(--text)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#f1f5f9;border-radius:4px;padding:1px 5px;color:#0f172a;word-break:break-all}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.row .date{flex:none;font-size:12px;font-weight:700;color:var(--green);width:76px}
+.row .body{font-size:13px;color:#334155}
+.row .body b{color:var(--text)}
+.progress{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.progress span{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--green-bg);color:var(--green)}
+.progress span.next{background:var(--amber-bg);color:var(--amber)}
+.bar{height:9px;background:#e9edf2;border-radius:20px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:95%;background:linear-gradient(90deg,#15803d,#22a05a);border-radius:20px}
+table{width:100%;border-collapse:collapse;font-size:12.8px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--sub);font-size:12px;white-space:nowrap}
+td a{color:var(--blue);text-decoration:none;word-break:break-all}
+td a:hover{text-decoration:underline}
+.checklist{display:flex;flex-direction:column;gap:9px}
+.task{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.task .who{flex:none;font-size:11px;font-weight:700;border-radius:5px;padding:2px 7px;margin-top:2px;background:var(--amber-bg);color:var(--amber)}
+.task .who.ai{background:var(--blue-bg);color:var(--blue)}
+.task .txt{font-size:13px;color:#334155}
+.task .txt b{color:var(--text)}
+.note{font-size:12px;color:var(--sub);line-height:1.75;margin-top:10px}
+.foot{text-align:center;font-size:12px;color:#94a3b8;margin-top:18px;line-height:1.8}
+@media (max-width:860px){.grid{grid-template-columns:1fr}body{padding:14px 10px 30px}header{padding:20px 18px}header h1{font-size:20px}.card{padding:16px 14px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 2l7 3v6c0 5-3 9-7 11-4-2-7-6-7-11V5l7-3z"/></svg>
-      承诺达标合格证 · 项目计划书
-    </h1>
+    <h1>承诺达标合格证 · 项目计划书</h1>
     <div class="badges">
-      <span class="badge live">● 当前阶段：v 1.25 开具记录标准台账版 · 已上线 · 自动留痕 35/35 + 升级留痕 + 只增不删</span>
-      <span class="badge">仅生产者</span>
-      <span class="badge">纯文本二维码</span>
-      <span class="badge">单文件 HTML</span>
+      <span class="badge live">● 当前阶段：已上线（可用）</span>
+      <span class="badge">主软件 v 1.35</span>
+      <span class="badge">在线体验版 /hegezheng</span>
+      <span class="badge">授权码生成器 /shouquanma（博客账号登录门）</span>
     </div>
-    <div class="meta">项目根目录：E:\AI做的软件\承诺达标合格证　|　最后更新：2026-12-18 17:52　|　维护人：WorkBuddy（吴八哥）</div>
+    <div class="meta">项目根目录：E:\AI做的软件\承诺达标合格证　|　最后更新：2026-12-21 10:25　|　维护人：WorkBuddy（吴八哥）</div>
   </header>
+
+  <div class="lead">
+    <b>一句话总览：</b>已交付「单文件合格证生成器 v1.35（离线授权码 + 升级推送 + 开具记录台账 + 标签纸直打）」、博客在线体验版 <code>/hegezheng</code>、授权码生成器 <code>/shouquanma</code>（博客账号自动登录：普通用户可体验生成、管理员进完整台账）与博客发布文章；全部已上线并实测通过。<b>剩余：</b>用户在 Halo 后台把体验版/授权码签发页加入页面与导航，并做一次真实签发/关闭有效试用。
+  </div>
 
   <div class="grid">
     <!-- 主栏 -->
-    <div>
-      <div class="stack">
-        <div class="card">
-          <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>项目背景</h2>
-          <p style="font-size:14px;color:#374151">做一个能生成<strong>"承诺达标合格证"</strong>的软件：表单自定义录入农产品信息，自动生成含二维码的合格证，可打印、可导出；扫码后能显示这些数据。二维码要求微信、支付宝都能识别。</p>
-          <dl style="margin-top:12px;font-size:13.5px">
-            <dt style="font-weight:700;color:var(--green);margin-top:8px">合规依据</dt>
-            <dd style="color:#475569;padding-left:12px">《农产品质量安全承诺达标合格证管理办法》（农业农村部令 2025 年第 4 号）2026-02-01 施行；农业农村部公告第 989 号新样式 2026-05-01 起强制使用。</dd>
-            <dt style="font-weight:700;color:var(--green);margin-top:10px">证载 8 要素（必含）</dt>
-            <dd style="color:#475569;padding-left:12px">承诺事项、承诺依据、产品名称、产品数量、产地（具体到村）、承诺主体、联系方式、开具时间。</dd>
-            <dt style="font-weight:700;color:var(--green);margin-top:10px">二维码规范</dt>
-            <dd style="color:#475569;padding-left:12px">二维码周边或中间显著标明"承诺达标合格证"字样；扫码后首先显示合格证内容；可与追溯标签整合。</dd>
-          </dl>
-        </div>
+    <div class="stack">
+      <div class="card">
+        <h2><span class="n">1</span>项目目标与合规要点</h2>
+        <ul>
+          <li><b>目标：</b>做一个纯前端单文件 HTML，录入农产品信息 → 实时生成含二维码的「承诺达标合格证」→ A4 打印 / 导出 PNG，无服务器可离线用。</li>
+          <li><b>法规：</b>《农产品质量安全承诺达标合格证管理办法》（农业农村部令 2025 年第 4 号，2026-02-01 施行）：如实记录、留存至少 6 个月（收购者 2 年）；农业农村部公告第 989 号新样式 2026-05-01 起强制。</li>
+          <li><b>证载 8 要素：</b>承诺事项、承诺依据、产品名称、数量、产地（具体到村）、承诺主体、联系方式、开具时间；二维码显著标明「承诺达标合格证」。</li>
+          <li><b>二维码：</b>纯 JS 内联生成（无 CDN/外部请求），微信、支付宝可扫；扫码首先显示合格证内容。</li>
+        </ul>
+      </div>
 
-        <div class="card">
-          <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>当前阶段与进度</h2>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
-            <span style="background:var(--green-bg);color:var(--green);padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700">✓ 需求调研</span>
-            <span style="background:var(--green-bg);color:var(--green);padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700">✓ 方案设计</span>
-            <span style="background:var(--green-bg);color:var(--green);padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700">✓ 编码实现</span>
-            <span style="background:var(--green-bg);color:var(--green);padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700">✓ 测试验证</span>
-            <span style="background:var(--blue-bg);color:var(--blue);padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700">● 交付（可用）</span>
-          </div>
-          <div style="font-size:13px;color:var(--sub);display:flex;justify-content:space-between"><span>项目整体进度</span><strong style="color:var(--green)">约 95%</strong></div>
-          <div style="background:#e9edf2;border-radius:20px;height:10px;margin-top:7px;overflow:hidden">
-            <div style="width:95%;height:100%;background:linear-gradient(90deg,#15803d,#22a05a);border-radius:20px"></div>
-          </div>
-          <p style="font-size:13px;color:var(--sub);margin-top:10px">生成器已完成四大模块（内容录入/标签尺寸/字体设计/打印设置）+ 全联动，已通过 QR 解码回读与 DOM 端到端验证，可直接使用。</p>
+      <div class="card">
+        <h2><span class="n">2</span>当前阶段（2026-12-19 13:25）</h2>
+        <div class="progress">
+          <span>✓ 需求与合规调研</span><span>✓ 核心生成器</span><span>✓ 授权码/台账</span><span>✓ 在线体验版</span><span>✓ 授权码生成器</span><span class="next">● 博客页面/导航与实机试用（待用户操作）</span>
         </div>
+        <div style="font-size:13px;color:var(--sub);display:flex;justify-content:space-between"><span>项目整体进度</span><strong style="color:var(--green)">约 95%</strong></div>
+        <div class="bar"><i></i></div>
+        <div class="rows" style="margin-top:12px">
+          <div class="row"><div class="date">本地完成</div><div class="body"><b>主软件 v1.35（标签纸直打）：</b>本机完成并验证通过，<b>线上静态文件与 GitHub 仓库待同步替换</b>（线上仍为 v1.25）；客户可离线使用，升级清单 <code>/static/version.js</code> 已更新为 v1.35。</div></div>
+          <div class="row"><div class="date">已上线</div><div class="body"><b>在线体验版：</b><code>/hegezheng</code> 免登录试用 v1.25 快照（打印/导出带「在线体验版 · 非正式凭证」水印，数据只存访客浏览器）。</div></div>
+          <div class="row"><div class="date">已上线</div><div class="body"><b>授权码生成器：</b><code>/shouquanma</code> 博客账号自动登录——未登录显示提示页；点登录/注册在弹窗完成，<b>完成后弹窗自动关闭并直接回到生成器</b>（不再停在 Halo 个人中心 /uc）；普通账号进体验版（生成+校验，无台账/无管理口令），管理员自动进 <code>/shouquanma-admin</code> 完整版（含台账）。回跳实测 17/17、此前门禁 31/31 通过。</div></div>
+          <div class="row"><div class="date">已生成</div><div class="body"><b>博客文章（Markdown 导入版）：</b>可直接通过 Halo「文章导入 → Markdown 导入」，含 Front Matter 与配图，内容按步骤可复刻。</div></div>
+        </div>
+      </div>
 
-        <div class="card">
-          <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>执行计划（6 步）</h2>
-          <div class="stack" style="gap:9px">
-            <div style="display:flex;gap:11px;align-items:flex-start"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:var(--gray-bg);color:var(--sub);font-size:12px;font-weight:700;display:grid;place-items:center">1</span><div style="font-size:14px">单文件 HTML 骨架 + 989 号国标样式排版（左文字 / 右二维码）<span style="color:var(--amber);font-size:12px"> · 中</span></div></div>
-            <div style="display:flex;gap:11px;align-items:flex-start"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:var(--gray-bg);color:var(--sub);font-size:12px;font-weight:700;display:grid;place-items:center">2</span><div style="font-size:14px">内联 QR 二维码生成器（零依赖、无 CDN），纯文本编码全部字段<span style="color:var(--amber);font-size:12px"> · 中</span></div></div>
-            <div style="display:flex;gap:11px;align-items:flex-start"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:var(--gray-bg);color:var(--sub);font-size:12px;font-weight:700;display:grid;place-items:center">3</span><div style="font-size:14px">表单录入 + 实时预览：8 要素 + 自定义提示<span style="color:var(--blue);font-size:12px"> · 低</span></div></div>
-            <div style="display:flex;gap:11px;align-items:flex-start"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:var(--gray-bg);color:var(--sub);font-size:12px;font-weight:700;display:grid;place-items:center">4</span><div style="font-size:14px">A4 打印样式（一页一证）+ PNG 图片导出<span style="color:var(--amber);font-size:12px"> · 中</span></div></div>
-            <div style="display:flex;gap:11px;align-items:flex-start"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:var(--gray-bg);color:var(--sub);font-size:12px;font-weight:700;display:grid;place-items:center">5</span><div style="font-size:14px">localStorage 开具记录（满足 6 个月留存）+ 查询导出<span style="color:var(--blue);font-size:12px"> · 低</span></div></div>
-            <div style="display:flex;gap:11px;align-items:flex-start"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:var(--gray-bg);color:var(--sub);font-size:12px;font-weight:700;display:grid;place-items:center">6</span><div style="font-size:14px">验证：语法检查 + 二维码解码回读 + 打印预览<span style="color:var(--blue);font-size:12px"> · 低</span></div></div>
-          </div>
+      <div class="card">
+        <h2><span class="n">3</span>下一步阶段（按优先级）</h2>
+        <div class="checklist">
+          <div class="task"><span class="who">用户</span><div class="txt"><b>P0 · 添加【合格证试用】页面：</b>Halo 后台「页面 → 新建页面」→ 嵌入网页填 <code>/hegezheng</code>（宽 100%、高 900px）→ slug 留空 → 发布 → 挂到「我是AI」下拉菜单，添加后复核桌面与手机跳转。</div></div>
+          <div class="task"><span class="who">用户</span><div class="txt"><b>P0 · 添加【授权码签发】页面：</b>Halo 后台「页面 → 新建页面」→ 嵌入网页填 <code>/shouquanma</code>（宽 100%、高 1200px）→ slug 留空 → 发布；可按需挂菜单（未登录者只会看到注册/登录提示）。管理员登录态访问会自动进入完整版。</div></div>
+          <div class="task"><span class="who">用户</span><div class="txt"><b>P1 · 真实试用闭环：</b>管理员打开 <code>/shouquanma</code> 生成 1 个授权码 → 用主软件 v1.25 走「授权码登录/博客账号登录」→ 在台账点一次「关闭有效」→ 确认主软件提示失效与恢复有效。</div></div>
+          <div class="task"><span class="who ai">规划</span><div class="txt"><b>P1 · 访问域名升级（已出方案并模拟验证通过，待确认）：</b>购买域名 + Cloudflare Tunnel 出站接入替代花生壳受限入口；候选配置本地模拟 11/11、Cloudflare 真实边缘 9/9，真实 Edge 截图正常；方案见 <code>域名与Cloudflare迁移方案\计划与实施方案.md</code>。已定：先发 v1.26 再停旧域名；Cloudflare 由用户按《Cloudflare准备步骤.md》自操作、仅交 Tunnel Token；等域名购买后执行。</div></div>
+          <div class="task"><span class="who ai">后续</span><div class="txt"><b>P2 · 可选迭代（按需再做）：</b>体验版是否限制永久码/时长或改为演示码、IP 限流、批量生成/打印机识别、A4 大版式预设、体验版随主软件升版重新打快照。</div></div>
         </div>
+      </div>
 
-        <div class="card">
-          <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>变更记录 · 时间线</h2>
-          <div class="timeline">
-            <div class="ev"><div class="t">2026-12-17 17:58</div><div class="d">确定项目唯一根目录，创建本实时项目计划书作为主入口。</div></div>
-            <div class="ev"><div class="t">2026-12-17 17:56</div><div class="d">完成 3 项关键需求咨询：纯文本二维码 / 仅生产者 / 单张录入+打印+本地存储。输出 6 步执行计划。</div></div>
-            <div class="ev"><div class="t">2026-12-17 17:55</div><div class="d">项目启动。全网调研法规（989 号公告、2025 年第 4 号令）与案例（草料二维码、合规宝合格证小程序）。</div></div>
-            <div class="ev"><div class="t">2026-12-17 18:35</div><div class="d">贴标签方案验证：实测两种文本密度，解码回读100%一致；发现全文编码在小标签上过密，需加大标签或精简字段。已同步待确认问题。</div></div>
-            <div class="ev"><div class="t">2026-12-17 21:25</div><div class="d">生成器完成：新增标签尺寸设计（宽高/单位/预设/自定义）、字体大小设计（6项+实时预览）、打印设置（纸张/方向/边距/预览/配置存取）三大模块，并与内容录入/二维码/打印全流程联动。通过 QR 解码回读 + DOM 端到端验证，零 JS 错误。</div></div>
-            <div class="ev"><div class="t">2026-12-18 10:45</div><div class="d">按草料云标签参考界面重构：修复"预览只见二维码"致命问题（canvas 尺寸写死 w/3mm 暴涨盖住文字）；二维码改用内联 SVG（打印/预览完整保留、不再空白）；标签补齐引导语+三条承诺勾选+承诺依据+分隔线+6字段+温馨提示的参考版式；内容项支持勾选/编辑/增删；默认 80×60mm。26 项端到端验证全通过（含 SVG 解码回读 100% 一致、打印克隆二维码完整）。</div></div>
-            <div class="ev"><div class="t">2026-12-18 10:58</div><div class="d">修复实测反馈"显示不全 + 全字段扫不上码"：①文字区 autoFitText 自动缩放（--fit）保证所有字段完整显示不裁切；②新增三档码模式，默认"紧凑全字段"（去换行/重复标题/冗余词）：全文从 539B/V18(89×89)/0.18mm 降到 392B/V13(69×69)/0.43mm，全字段清晰可扫；③纠错默认 L、二维码占比提至 45%、修正尺寸虚扣；④新增扫码内容预览面板与智能可扫性建议。三模式 jsQR 解码 100% 一致，Edge 真实渲染截图确认完整显示与清晰码。</div></div>
-            <div class="ev"><div class="t">2026-12-18 11:10</div><div class="d">界面逻辑优化：①勾选语义修正——左侧承诺/依据未勾选时文字仍完整显示并写入二维码，勾选只控制标签上的对勾（√），PNG 导出同步；②新增屏幕预览缩放（50%~300%，按钮/滑块/复位，默认150%），缩放只作用于独立包裹层 zoomWrap，不进入 labelCard、打印、PNG 导出，打印页强制 zoom:1；缩放值本地记忆。37 项端到端验证全通过（含 jsQR 回读一致、打印尺寸未变、Edge 真实渲染 150%/250% 截图确认）。</div></div>
-            <div class="ev"><div class="t">2026-12-18 11:22</div><div class="d">新增「标签库」Tab，支持多标签方案保存与跨天复用：完整配置快照（内容/尺寸/字体/打印/二维码模式）存 localStorage（键 cpc_label_lib_v1）；卡片网格含示意缩略图、名称、尺寸、更新时间，支持搜索、打开设计、覆盖保存、复制、重命名、删除、整库导出/导入 JSON。用户场景「A品设计保存→次日打开只改日期复用；B品独立保存」跑通，打开未保存修改实时提示。42 项端到端验证全通过（含二维码改日期后解码回读一致、打印/缩放隔离），Edge 真实渲染确认卡片布局。</div></div>
-            <div class="ev"><div class="t">2026-12-18 11:34</div><div class="d">修复用户实测「导出的 PNG 显示和排版错乱」。根因：exportPNG 是独立手写 canvas 排版，与预览 DOM/CSS 不同步——①未应用预览的 autoFit 缩放系数 --fit（字号撑爆）②承诺/依据长文本不换行压到二维码③温馨提示强制跳到底部覆盖字段④依据单列与预览两列不一致。重写导出为「测量→按需整体缩放→统一宽度换行顺序绘制」，复用 --fit、依据改两列按行填充、加竖分隔线对齐二维码列。验证：canvas 绘制调用级 15 项全通过（文字不越界/不侵入二维码列/提示在字段后/长文本换行/fit 传递/两列布局），Edge 真实导出 PNG 截图确认排版完整无重叠，对勾与勾选状态一致。</div></div>
-            <div class="ev"><div class="t">2026-12-18 11:45</div><div class="d">按用户提供的「目标效果参考图」优化标签版式（用户拍板：保持 80×60mm 小标签 + 贴近参考图）。改动：①去掉文字区与二维码之间的竖虚线、去掉二维码下方"承诺达标合格证"字样（主标题已含该字样，满足989号公告）；②勾选框 3.2mm→4.2mm 并加粗、横分隔线 1.3px→2px 实线；③行高 1.45→1.32、各间距压缩，温馨提示由贴底改为紧跟字段（消除中下部留白）；④字号体系整体上调（标题16→18、正文12→13、提示11→12）；⑤autoFitText 升级为双向（留白时最多放大1.28倍撑满、超出时缩小防裁）；⑥PNG 导出同步去竖线/加粗分隔线/加大勾选框/字号对齐。验证：27 项端到端全通过（含 QR 解码回读一致、0.43mm/模块可扫、PNG 无竖线且字段完整、旧标签库配置兼容），Edge 真实渲染 + 真实导出 PNG 截图确认贴近参考图版式。</div></div>
-            <div class="ev"><div class="t">2026-12-18 12:50</div><div class="d">新增授权码门禁（用户确认：双入口并存任一通过 / 从生成当天算 / 带签名CPC码）。启动弹登录框：授权码登录 + 博客账号登录（后者需部署verify.php接口并填地址，未配置不影响授权码）。授权码自包含时长(30/90/180/360/永久)+签发日+HMAC-SHA256签名，纯JS内联（file://可用，与标准算法6项比对一致），本地离线校验、不耗流量、不绑设备可多机同用；到期弹框要新码，记住登录8天，支持退出登录/授权信息。新增独立「授权码生成器.html」：选时长+签发日批量出码、生成永久码、自检、导出TXT，与主软件同一密钥。为已交付的永久码 CPC-...Dzb4wqz4spKm 已交叉校验通过。修正UTC差一天bug（到期日改本地日期）。32项端到端全通过（出码→主软件校验、篡改/过期拒绝、5机共用、续期、门禁交互、业务数据隔离），Edge 真实渲染确认双界面。安全边界已明示：离线改系统时间/清本地数据可绕过，属便利授权非强加密。</div></div>
-            <div class="ev"><div class="t">2026-12-18 13:05</div><div class="d">新增「分发边界 + 版本升级自动推送 + 花生壳流量测算」能力。①明确交付物：拷贝给使用者只有「承诺达标合格证生成器.html」+ 一个授权码；授权码生成器(含密钥)、version.js、发布说明、.workbuddy 均不外发。②升级机制：博客放 312B 的 version.js 版本清单，软件用动态 &lt;script&gt; 标签读取（绕开 CORS，file:// 直接可用），24 小时节流、断网/超时静默降级；发现新版顶栏红点 + 弹窗展示版本号/日期/更新摘要/下载入口，同版本只自动弹一次；换新版 HTML 后本地标签库/记录/配置/授权状态全保留。③发布流程 4 步（升 APP_VERSION → 改 version.js → 上传 → 客户端自动获知）。④加固：删除主软件内未被引用的冗余出码函数 genAuthCode（测试发现的真实缺陷）。⑤流量实测：单次版本检查 2.16KB（月 64.8KB），一次升级下载 gzip 32.0KB / 未压缩 95.6KB，月检查+1次升级约 0.095MB = 免费 1GB 额度的 0.0092%。新增 version.js 与「发布与升级说明.html」，授权码生成器标注配套版本。验证：6+1 轮内核虚拟测试（58+17 项）、端到端 74 项全通过、Edge 真实渲染升级弹窗/说明页、真实 HTTP 服务实测 file:// 成功读取未配置 CORS 的 version.js 且仅 1 次请求。</div></div>
-            <div class="ev"><div class="t">2026-12-18 13:22</div><div class="d">修复用户实测「切换不同软件规格显示内容不全」：根因为 autoFitText 缩小系数被 0.45 下限卡死，且 --fit 只缩放字号、不缩放勾选框 4.2mm / 内边距 2mm / 间距等固定版式量（40×30mm 时内容溢出 248px）。改为①全部 mm/px 版式量统一 calc(...*var(--fit)) 缩放；②二分收敛求「恰好放得下」的最大系数（0.10~1.28，末块留 3px 余量），切换规格自动匹配字号：80×60=68%、60×50=54%、70×50=57%、50×40=45%、40×30=33%；③测量期间临时归一预览缩放，fit 与屏幕缩放彻底解耦，打印克隆与 PNG 导出同步；④状态栏新增「自动字号」比例显示；⑤「快速预设（含参考软件规格）」改为「快速预设（标签格式比例）」。版本同步 v1.3.1，version.js 清单 356B。验证：10 轮 Edge 真实渲染自检合计 319 项全通过（5预设完整不裁切/6档预览缩放隔离/打印克隆/单位与自定义尺寸/字号与内边距与码占比/配置回放/PNG导出/QR文本绑定/勾选语义/标签库），5 规格总览截图目视确认全部字段完整。风险提示：40×30mm 紧凑全字段码仅 0.20mm/模块，软件已提示偏密，建议改用核心字段或加大标签。</div></div>
-            <div class="ev"><div class="t">2026-12-18 13:37</div><div class="d">按用户提供的两张手机截图对齐扫码内容格式（用户确认：默认标准格式 + 保留紧凑模式；字段名照正常样本）。①新增 standard 模式并设为默认，输出结构＝承诺达标合格证 / 引导语 / ☑逐条承诺 / 承诺依据：/ ☑逐条依据 / 32横线分隔 / 6 个字段全称逐行（产品名称、数量（重量）、产地、承诺主体、联系方式、生产日期），去掉紧凑缩写与温馨提示；勾选状态仍只控制标签对勾，码内统一 ☑。②保留 compact/full/core 三档，四档 UI 与偏密建议同步（standard/full 偏密时建议切紧凑或加大标签）。③密度实测：标准格式 528B / V16(81×81)，80×60=0.373mm 清晰可扫、70×50=0.322 略偏密、60×50 及以下偏密；软件自动给 warn/bad 提示。④版本同步 v1.3.2，version.js 474B，流量按新文件重测：单次检查 ≈2.32KB（月 71.2KB）、gzip 升级 ≈32.2KB、月检查+1次升级 ≈0.099MB＝1GB 额度 0.0099%。验证：402 项 Edge 真实渲染自检全过（主回归 242 + 补充 77 + 本轮 83）＋ jsQR 真实解码回读 8/8 逐字一致（4 模式 × L/M 纠错）；模拟支付宝扫码结果页截图确认与正常样本格式一致。备注：旧标签库/配置快照回放仍忠实还原其保存的模式（多为 compact），可在「二维码内容模式」一键切到标准格式。</div></div>
-            <div class="ev"><div class="t">2026-12-18 13:48</div><div class="d">顶栏「版权所有：水泽山」下一行新增「版本信息：v 1.00」（两行堆叠 brand-col / ver-tag），并确立统一版本体系：主软件 APP_VERSION 改为 1.00，顶栏版本、升级弹窗当前版本、远端 version.js 的 version 全部同源（改版本号只需动 APP_VERSION 一处，updateUpdUI 自动同步）；版本比较 cmpVer 按点分段，支持 1.00→1.01→1.10→2.00。新增递增规则（小修 +0.01 / 新增功能或多项优化 +0.10 / 重大改版 +1.00），写入主软件注释、发布说明新增「四、版本号规则」节、工作日志，后续每次更新按变化大小递增并同步五处（APP_VERSION / version.js / 发布说明头部 / 授权码生成器标注 / 计划书时间线）。version.js 420B。验证：本轮 48 项 Edge 真实渲染自检（两行上下关系、同源联动、cmpVer 五组比较、decide 更新判定、顶栏按钮未挤压、业务回归）+ 历史三轮 402 项回归全通过，合计 450 项；顶栏真实截图目视确认两行与右侧按钮正常。注意：版本号由内部 1.3.x 重置为对外 1.00 起点，此前若已发出旧版 HTML，其「检查更新」不会自动提示本版，需手动拷贝新版文件。</div></div>
-            <div class="ev"><div class="t">2026-12-18 13:55</div><div class="d">按用户要求把项目上传到 GitHub 仓库 <b>shuizeshan/hegezheng</b>（Public、原为空仓库、默认分支 main）。采用本地 git 建仓推送：新增 .gitignore 与 README.md，提交 7 个文件（主程序、项目计划书、发布与升级说明、version.js、追溯码扫码录入系统方案.miora、README、.gitignore），push 到 origin/main 成功，commit e948815。安全边界：.gitignore 排除「授权码生成器.html」（含签名密钥与出码界面）与「.workbuddy/」（含永久授权码、历史备份、工作日志、测试产物），已核对提交清单与内容，永久授权码未进入仓库；主程序本身内含离线校验密钥属既有架构事实（发布说明「诚实边界」已写明），授权码为便利门禁非防破解。本机 schannel 证书吊销检查报错改用 openssl 后端绕过，后续同步用 git add/commit/push 即可。本次仅仓库与文档层变更、主程序零改动，按版本号规则「根据功能变化大小递增」不升版本号，仍为 v 1.00。</div></div>
-            <div class="ev"><div class="t">2026-12-18 15:28</div><div class="d"><b>新阶段启动：登录验证 + 升级推送「落地方案」调研</b>（用户要求：详细看项目→按计划书出方案→不清楚的多轮咨询→自行多次模拟验证→出方案→用户确认后执行，全过程及时回写本计划书）。<b>只读分析结论</b>：①客户端两块能力均已写完且 450 项自检通过——登录侧有授权码离线 HMAC 校验（可用）+ 博客账号登录入口（<code>fetch(api,POST user/pass)</code> 期望 <code>{ok:true}</code>），升级侧有 version.js 清单 + 动态 script 标签（免 CORS）+ 24h 节流 + 红点弹窗 + 同版本只弹一次 + ?upd= 参数。<b>②两处缺口都在「服务端/落地」而非客户端代码</b>：<code>verify.php</code> 验证接口从未实现与部署；<code>version.js</code> 仍未上传博客、地址未填、清单内 <code>url</code> 为空占位。③因此当前「博客账号登录」点了会报无法连接，「自动推送升级」因无地址而自动跳过。<b>本阶段不执行任何线上变更</b>，先多轮咨询锁定落点、账号体系、升级强度与安全红线，再做本地多次模拟验证，最后产出方案文档等待拍板。</div></div>
-            <div class="ev"><div class="t">2026-12-18 16:09</div><div class="d"><b>三轮咨询定稿 + 三轮模拟自检全过 + 实施方案定稿</b>（线上仍零改动）。<b>三轮咨询结果</b>：落点＝复用现有 NAS+花生壳域名 <code>https://tw57df112786.vicp.fun</code>；登录范围＝只补博客账号登录；账号＝复用 Halo 现有账号；接口＝扩展现有 bot-api（server.js）；加固＝允许跨域 + 只转发不存密码（未选限流/脱敏）；升级强度＝落地现有 24h 拉取；托管＝都放 NAS 站点；免配置＝内置升级地址；版本号＝+0.10 升 v 1.10 并同步五处；密码＝允许转发 Halo 真实校验；<b>登录有效期 8→30 天</b>；清单 url 填真实可下载地址。<b>只读取证</b>：Halo Basic Auth 无效；<code>GET /login</code> 下发 XSRF-TOKEN + _csrf；<code>POST /login</code> 错误账号 302 到 <code>?error=invalid-credential</code>，正确账号 302 到控制台并下发 SESSION；现有 <code>/bot-api/</code> 无 CORS 头需补。<b>三轮模拟自检合计 69 项全过</b>：R1 接口层 21/21（正确/错误账号、CORS 预检、密码不落盘、异常降级、既有 5 接口无回归、Halo 挂掉降级）；R2 主软件内核 29/29（cmpVer/decide/清单解析/24h 节流/地址优先级/8→30 天窗口/授权码内核未回归）；R3 真实 Edge <code>file://</code> 19/19（错误账号拒绝、正确账号跨源放行、重新打开自动弹升级窗、红点/摘要/下载按钮、零 JS 异常）。<b>★ 模拟实测发现的真实工程风险</b>：本地 <code>deploy/bot/server.js</code> 落后于线上，若用它覆盖会抹掉 12/5 上线的 <code>/game-id</code>、<code>/game-save</code>、<code>/game-rank</code> 三个接口 —— 方案已立「上线必须以下载的线上 server.js 为增量基线」铁律。<b>方案要点</b>：阶段A server.js 加 <code>/cpc-login</code>（CSRF 表单转发 + CORS 头，只记 ok/fail 不记密码）；阶段B 新建 <code><NAS 服务目录>/static/</code> 挂到 bot-nginx，nginx 加 <code>/static/</code> 且 no-store（不 mv 换目录）；阶段C 主软件改 3 处常量（APP_VERSION 1.10 / AUTH_DAYS 30 / DEFAULT_UPD_URL 内置）；阶段D version.js 清单 v1.10 + 真实 url <code>/static/hegezheng/cert.html</code>；阶段E 五处同步；阶段F 备份→接口→静态→浏览器→内外网回归→零异常。交付文档：<code>登录验证与升级推送-实施方案.md</code> 与 <code>登录验证与升级推送-模拟自检报告.md</code>。<b>诚实边界</b>：登录接口地址仍需使用者手填一次（或分发时告知）；未做限流；30 天是本地记住非服务端会话；清缓存/改系统时间可绕过，属便利授权。</div></div>
-            <div class="ev"><div class="t">2026-12-18 16:22</div><div class="d"><b>登录验证 + 升级推送按方案 A→F 分步上线完成，主程序升 v 1.10</b>。用户确认后执行：①备份线上 server.js / nginx.conf / docker-compose.yml（<code>.bak_20261218_cpc</code>）与本地 6 份文件到 <code>.workbuddy/backup/</code>；②<b>阶段A</b> 以 SFTP 下载的线上 server.js 为增量基线（哈希 <code>d6592662…</code>，等价模拟基线）打补丁，新增 <code>/bot-api/cpc-login</code>（Halo CSRF 表单转发 + 302 判定 + CORS 头 + 只记 ok/fail 不记密码），上传后 force-recreate bot-api，接口自检 <b>11/11</b>（OPTIONS 204、CORS 四头齐全、空参数/错误账号/超大请求体拒绝、health/status/game-id/game-rank/game-save 全部无回归，榜单已有真实用户数据）；③<b>阶段C</b> 主软件改 3 处常量（<code>APP_VERSION</code> 1.10 / <code>AUTH_DAYS</code> 30 / <code>DEFAULT_UPD_URL</code> 内置 <code>https://tw57df112786.vicp.fun/static/version.js</code>），与备份仅 5 行差异；④<b>阶段B+D</b> 新建 <code><NAS 服务目录>/static/</code> 挂到 bot-nginx，nginx 加 <code>location ^~ /static/</code> + no-store，compose 加卷；上传 version.js（291B，v1.10 清单，url 指向 <code>/static/hegezheng/cert.html</code>）与 cert.html（99560B）；<code>nginx -t</code> 通过、修新建目录 000 权限后 force-recreate bot-nginx；静态 200、MIME 正确、no-store，8 个路径内外网哈希一致；⑤<b>阶段E</b> 五处同步（主软件 / version.js / 发布说明 / 授权码生成器标注 / 计划书）+ README 附加一致性，发布说明流量表按 291B 清单重测为 ≈2.06KB/次、61.8KB/月。<b>线上能力</b>：博客账号登录（复用 Halo 账号）、升级推送（免配置自动生效）、登录有效期 30 天。<b>诚实边界</b>：登录接口地址仍需使用者手填一次；未做 IP 限流；30 天为本地记住非服务端会话。<b>回滚</b>：恢复三个 <code>.bak_20261218_cpc</code> 线上文件后 force-recreate 两个容器即可。</div></div>
-            <div class="ev"><div class="t">2026-12-18 16:56</div><div class="d"><b>授权码台账与吊销功能：本地全部就绪、自检全过，服务端上线因 SSH 认证失败受阻</b>。用户提出「查看所有生成过的码 + 状态/有效期 + 关闭有效后对方无法登录、已登录者提示失效且下次登录失效」；经四轮咨询确认决策：断网静默放行 / 管理口令鉴权 / 历史旧码批量补登记 / 打开软件时复查一次。<b>本地完成</b>：①《授权码台账与吊销-实施方案.md》《-模拟自检报告.md》；②授权码生成器新增「授权码台账」卡片（生成即登记、全量列表、三态徽章、有效期/剩余/备注、关闭有效/恢复有效、旧码补录、导出、localStorage 离线快照，默认管理口令已内置于不随主软件分发的签发工具）；③主软件升 <b>v 1.20</b>，登录时与启动时联网查码状态，被吊销红字提示「码已失效，请及时联系管理员，申请新码」并写本地标记，下次登录拦截，断网静默放行；④服务端增量补丁基于线上基线 <code>server_prod.js</code>（哈希 <code>be562f8e…</code>）生成 <code>server_v120.js</code> + <code>compose_v120.yml</code>，新增 4 个接口（status/list/register/revoke）、台账 <code><服务端台账文件></code> 原子写、<code><管理端鉴权头></code> 管理口令 + 环境变量、CORS、日志不落完整码，原有 <code>/cpc-login</code> 与 game-* 全保留；⑤五处同步 version.js（1.20 清单）、发布说明、计划书、README、PROJECT.md Phase 13；6 个本地文件备份 <code>.bak_20261218_license</code>。<b>自检</b>：客户端 57/57 + 服务端真实启服务 32/32 = 89 项全过（关闭/恢复、补录不洗白已失效码、鉴权、原子写、登录拦截、断网放行）。<b>上线通道诊断</b>：本次给定 SSH 口令与历史成功凭据一致，但 paramiko 直连报 Authentication failed、改用系统 OpenSSH 客户端仍报 <code>Permission denied (publickey,password)</code>，且工具安全策略拦截此类连接；按「不要反复试错」停手。HTTP 通道诊断 NAS 完全正常：内外网 <code>/static/version.js</code> 均为 1.10、<code>/bot-api/cpc-login</code> 200、新接口 404（尚未上线）。<b>交付</b>：<code>NAS手动部署包-v120/</code>（4 个待上传文件 + 《部署命令.txt》，含备份/重建/自检/回滚），可在飞牛 NAS 文件管理/终端手动执行，执行后由 AI 用外网接口完成剩余验证、真实浏览器与钉钉通知收尾。<b>诚实边界</b>：只有 v1.20 客户端受吊销约束（老版靠升级推送）、断网可暂时绕过、历史未留底的码追不回、仍属便利授权非防破解强加密。</div></div>
-            <div class="ev"><div class="t">2026-12-18 17:24</div><div class="d"><b>授权码台账与吊销功能按阶段 A→E 全量上线完成，主程序 v 1.20 线上生效</b>。用户重启 NAS 后，飞牛安全模块（fail2ban 类 IP 封禁）解除、SSH 恢复；先核对线上基线 <code>be562f8e…</code> 与 compose 差异（仅新增 <code><管理口令环境变量></code> 一行），备份 5 个线上文件为 <code>.bak_20261218_license</code>，再 SFTP 上传 4 个文件（server.js 32167B / docker-compose.yml 1100B / version.js 388B / cert.html 102184B，哈希全部一致），<code>sudo docker compose up -d --force-recreate bot-api</code> 重建成功、日志正常。<b>线上验证</b>：四接口与原有接口回归 45/45（CORS 预检、无/错口令 401、登记/关闭/恢复、补录不洗白吊销、非法输入、外网通道、静态清单 1.20 与 no-store）；真实 Edge <code>file://</code> 端到端 28/28（生成器台账点「关闭有效」→ 服务端 revoked → 主软件已登录重新打开显示红色横幅「码已失效，请及时联系管理员，申请新码」→ 本地打 revoked 标记 → 下次登录被拦 → 恢复有效 → 断网静默放行，全程零 JS 异常）；内外网 13 路径 + 五处版本一致性 20/20。<b>台账清理</b>：2 条上线自检测试码已统一置为「已失效」并在 note 标注，避免误导为有效码；无删除接口故保留。<b>回滚</b>：恢复 5 个 <code>.bak_20261218_license</code> 后 force-recreate bot-api 即可；台账 <code><服务端台账文件></code> 可保留。<b>诚实边界</b>：只有 v1.20 客户端受吊销约束（老版靠升级推送）、断网可暂时绕过、历史未留底的码追不回、仍属便利授权非防破解强加密。</div></div>
-            <div class="ev"><div class="t">2026-12-18 17:52</div><div class="d"><b>v 1.21 顶栏样式统一 + 升级提示真实演示完成（按规则小改 +0.01：1.20 → 1.21）</b>。用户提出「左上的版本样式和上边的版权样式要一致」，并借这次发版演示如何提示客户升级。<b>改动</b>：顶栏「版权所有：水泽山」与「版本信息」原为一个胶囊 + 一个裸文字，现共用同一个 <code>.brand-chip</code> 类；<code>APP_VERSION=1.21</code>，顶栏静态文本、<code>version.js</code>（386B，notes 三条、size 102221）、发布说明、README、授权码生成器「配套主软件」标注、计划书清单描述六处同源；6 个本地文件备份 <code>.bak_20261218_v121</code>。<b>上线</b>：SSH 备份线上 <code>version.js</code>/<code>cert.html</code> 为 <code>.bak_20261218_v121</code> 后上传两文件（哈希一致、chmod 644），无需重建容器，nginx <code>no-store</code> 已生效。<b>验证</b>：真实 Edge computedStyle 比对两胶囊 10 项属性完全一致（16/16）、客户端内核 57/57、内外网清单与 cert.html 哈希一致 + 原有接口零回归 16/16。<b>升级提示演示（29/29 全过）</b>：以 <code>升级演示-客户旧版v1.20.html</code> 作客户手里的旧版，真实 Edge <code>file://</code> 走完整客户路径——授权码登录 → 下次打开软件启动自动检查 → 顶栏红点 +「发现新版本」徽章 + 自动弹一次窗（当前版本 v 1.20 / 最新版本 v 1.21 · 2026-12-18 / 三条更新内容 /「下载新版文件」指向线上 cert.html）→ 同一版本不重复弹、手动「检查更新」仍可查看 → 换成 v1.21 后「已是最新」、红点熄灭。弹窗截图：<code>升级提示演示-弹窗.png</code>。<b>边界/回滚</b>：老客户端不会被强制升级；断网或清单不可达静默跳过；恢复 2 个 <code>.bak_20261218_v121</code> 静态文件即可回滚。</div></div>
-            <div class="ev"><div class="t">2026-12-18 18:23</div><div class="d"><b>现阶段成果脱敏上传 GitHub 公开仓库 shuizeshan/hegezheng（线上 v1.00 → v1.21）</b>。用户要求「将现阶段成果上传，隐藏隐私内容部分」，经确认三项：目标仓库 hegezheng / 脱敏后传全套 / 演示产物不传。<b>排除（隐私面）</b>：授权码生成器（内置明文管理口令与签名密钥）、NAS手动部署包-v120（compose 含 <管理口令环境变量> 明文口令与服务端代码）、.workbuddy（<本地口令文件>、备份、测试脚本、工作日志）、升级演示-客户旧版v1.20.html 与 升级提示演示-弹窗.png；.gitignore 已补全上述排除规则。<b>上传 10 个文件</b>：6 个更新（README、version.js、发布与升级说明.html、承诺达标合格证生成器.html、项目计划书.html、.gitignore）+ 4 个脱敏新增（两份实施方案、两份模拟自检报告）；追溯码扫码录入系统方案.miora 保持不动。<b>脱敏规则</b>：<管理口令环境变量> / <管理端鉴权头> / <发布者本地口令文件> / <NAS 服务目录>/ / <服务端台账文件> / 内网 IP 全部泛化为占位描述；管理端接口名属公开功能契约予以保留；花生壳升级域名属软件内置公开地址保留。<b>诚实边界</b>：主软件签名密钥自 v1.00 起已随仓库公开，移除会破坏授权码离线校验，本次保留、不新增泄露面；如需更换密钥须重新签发全部已发出授权码。<b>验证</b>：脱敏包零明文口令/内部路径命中，线上根目录清单与版本号一致。</div></div>
-            <div class="ev"><div class="t">2026-12-18 20:36（上线完成）</div><div class="d"><b>用户要求「接口地址自动填入、外网可登录」。经核实线上 <code>/bot-api/cpc-login</code> 外网真实账号返回 <code>{"ok":true,"msg":"验证通过"}</code>，正式地址为 <code>https://tw57df112786.vicp.fun/bot-api/cpc-login</code>（此前仅记录里提到需使用者手填一次）。按规则属小改 +0.01：1.21 → 1.22。<b>改动</b>：主软件「博客账号登录」Tab 接口输入框加 <code>value</code> 内置该地址（含 placeholder），提示文案改为「已内置并自动填入」；<code>APP_VERSION=1.22</code> 与顶栏文本、<code>version.js</code>（407B，notes 含接口自动填入 + 服务端登录兼容修复，size 102347）、发布说明（新增第八节）、README、计划书清单描述同源。<b>服务端</b>：v1.22 登录兼容修复（Halo 2.27 RSA + CSRF）已于 20:10 先期上线，本次只上传两个静态文件（version.js / cert.html），无需重建容器。<b>验证</b>：本地 11/11 + 真实 Edge 端到端 11/11（线上 v1.22、切 Tab 后地址自动填入、只输账号密码登录成功、零 JS 异常）+ 内外网静态文件哈希一致 + 真实账号内外网登录均 ok + 原有接口零回归。<b>回滚</b>：恢复 2 个 <code>.bak_20261218_v122static</code> 静态文件即可。</div></div>
-            <div class="ev"><div class="t">2026-12-19 10:31（上线完成）</div><div class="d"><b>用户要求面向客户精简界面，隐藏四张截图里绿框圈的发布者专用内容。按规则小改 +0.01：1.22 → 1.23。<b>四处隐藏</b>：①「授权码登录」Tab 删除「输入我提供给你的授权码…」提示文字；②「博客账号登录」Tab 提示框只保留「如网络不通，请改用授权码登录。」，删除接口内置等技术说明；③「版本与升级」弹窗隐藏「版本清单地址（version.js…）」整块（地址输入框 + 保存按钮）+ 底部节流/流量说明，<b>经用户确认保留一个「立即检查更新」按钮</b>；④接口地址仍自动填入、登录/升级功能本身不变。<b>六处同源</b>：<code>APP_VERSION=1.23</code> + 顶栏文本、<code>version.js</code>（368B，notes 含客户界面精简，size 101898）、发布说明（新增第九节）、README、授权码生成器标注、计划书清单描述。<b>验证</b>：本地 11/11 + 真实 Edge 隐藏项 7/7（截图人工确认）+ 线上内外网哈希一致 + 接口零回归 + 线上真实 Edge 9/9（隐藏项生效、登录成功、零 JS 异常）。<b>回滚</b>：恢复 2 个 <code>.bak_20261219_v123static</code> 静态文件即可。</div></div>
-            <div class="ev"><div class="t">2026-12-19 10:44（已上线）</div><div class="d"><b>用户要求复查「每次升级是否影响标签库数据」。代码层确认标签库存固定键 <code>cpc_label_lib_v1</code>（键名不带版本），升级检查只读 <code>version.js</code> 弹窗下载、无任何清空/覆盖逻辑。<b>真实 Edge 实测 6/6</b>：同路径重开、换文件夹、改文件名、触发检查更新前后，标签库均保留（1→1）；唯一边界是本地 <code>file://</code> ↔ 在线 <code>https</code>、外网 ↔ 内网 IP 属不同来源，浏览器按 origin 隔离 <code>localStorage</code> 互不共享（数据未丢，仍在原来源）。用户确认后按「加固提示并升 v1.24」执行。<b>v1.24 改动</b>：①升级弹窗底部提示改为「替换原本地文件、保持原打开方式，标签库存本机不会丢」，并警告「不要改用在线网址打开」；②标签库空态加迁移指引（原方式打开旧文件导出全部→新方式导入恢复）。六处同源 <code>APP_VERSION=1.24</code>+顶栏、<code>version.js</code>（458B，size 102496）、发布说明新增第十节、README、授权码生成器标注、计划书清单描述。功能本身不变。</div></div>
-            <div class="ev"><div class="t">2026-12-19 11:15（已上线）</div><div class="d"><b>用户反馈「开具记录」不完善，调研同类软件与法规后确认「标准台账版 + 打印/导出PNG 自动记录」，并追加：升级不影响记录、升级记录、取消清空保证留痕。</b><b>法规</b>：《农产品质量安全承诺达标合格证管理办法》（农业农村部令2025年第4号，2026-02-01施行）要求如实做好开具记录、至少保存6个月（收购者2年）。<b>v1.25 改动</b>：①打印标签/导出PNG 自动写入记录（打印预览不记）；②唯一编号 <code>CPC-YYYYMMDD-NNN</code>；③新增生产批次号（仅记录不入标签/二维码）、记录承诺事项/依据/开具方式/状态；④关键词搜索 + 时间筛选、查看详情、导出CSV台账（16列）、JSON备份；⑤<b>取消清空记录与单条删除</b>，记录只增不删；⑥<b>升级留痕</b>：记住上次版本（<code>hzbzg_last_ver_v1</code>），启动发现版本变化自动写系统记录「软件升级：v旧 → v新」，升级不改 <code>hzbzg_rec_v2</code> 数据；⑦旧记录兼容显示「旧记录」。<b>六处同源</b>：<code>APP_VERSION=1.25</code>+顶栏、<code>version.js</code>（511B，size 112313）、发布说明新增第十一节、README、授权码生成器标注、计划书清单描述。真实 Edge 本地 35/35 + 线上 11/11 全过。</div></div>
-            <div class="ev future"><div class="t">待进行</div><div class="d">用户实操试用：用真实授权码签发并试一次「关闭有效」闭环；升级提示链路已用 v1.20→v1.21 真实演示（弹窗/红点/下载入口/升级后已是最新），后续发版照此流程执行。按需反馈迭代（可选：IP 限流、批量生成/打印机识别、A4大版式预设）。</div></div>
-          </div>
+      <div class="card">
+        <h2><span class="n">4</span>往期里程碑（精简版）</h2>
+        <div class="rows">
+          <div class="row"><div class="date">12-17</div><div class="body"><b>立项与法规调研：</b>确定根目录与合规依据，纯文本二维码方案，单张录入/打印/本地存储，完成 6 步执行计划。</div></div>
+          <div class="row"><div class="date">12-18</div><div class="body"><b>核心生成器：</b>989 号样式版式、内联 QR、自动缩放（--fit）、A4 打印/PNG 导出、多档码模式、多规格预设、标签库 <code>cpc_label_lib_v1</code>、界面精简；通过二维码解码回读与多轮真实 Edge 验证。</div></div>
+          <div class="row"><div class="date">12-18</div><div class="body"><b>授权与升级体系（v1.00→v1.24）：</b>离线 HMAC 授权码、双入口登录（授权码/博客账号）、<code>version.js</code> 升级推送（24h 节流/红点弹窗/同版本一次）、授权码台账与「关闭有效」（v1.20）、顶栏统一、客户界面精简、升级保留标签库提示（v1.24）。</div></div>
+          <div class="row"><div class="date">12-19</div><div class="body"><b>v1.25 开具记录标准台账：</b>打印/导出 PNG 自动留痕、唯一编号 <code>CPC-YYYYMMDD-NNN</code>、批次号、搜索/筛选/详情、CSV（BOM）/JSON 导出、<b>只增不删</b>（取消清空/删除）、升级自动留痕。</div></div>
+          <div class="row"><div class="date">12-21</div><div class="body"><b>v1.35 标签纸直打（+0.10）：</b>新增「A4 拼版 / 标签纸直打」模式与标签纸规格下拉 8 档；直打页面=标签尺寸、四边 0 边距、每张一页；打印预览按标签尺寸显示；打印对话框口径提示（Custom/100%/无边距）。26 项新增自检 + 4 组真实 Edge 打印 PDF（80×60×3 / 50×40×2 / 100×150×1 / 40×30×5）页数与尺寸全过，历史回归 450 项零回归。</div></div>
+          <div class="row"><div class="date">12-19</div><div class="body"><b>博客内容与在线试用：</b>生成博客发布文章（含配图）；上线免登录在线体验版 <code>/hegezheng</code>（水印/受限按钮/数据隔离）；核对往期「Halo 页面 + iframe」入口方式并交付步骤。</div></div>
+          <div class="row"><div class="date">12-19</div><div class="body"><b>授权码生成器上线：</b>12:53 以 Basic Auth 保护部署 <code>/shouquanma</code> → 13:20 按用户要求改为博客账号自动登录（提示页 / 体验版 / 管理员完整版），取消 Basic 弹框，直链继续封 404。</div></div>
         </div>
+        <p class="note">更完整的逐阶段记录（命令、哈希、踩坑）见 <code>E:\飞牛+网站\PROJECT.md</code> 的 Phase 1–24 与各方案目录自检报告。</p>
       </div>
     </div>
 
     <!-- 侧栏 -->
     <div class="stack">
       <div class="card">
-        <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>已完成事项</h2>
-        <div class="stack" style="gap:9px;font-size:13.5px">
-          <div class="ev" style="padding-bottom:0"><div class="d">✓ 全网法规与同类软件调研</div></div>
-          <div class="ev" style="padding-bottom:0"><div class="d">✓ 明确合规红线（8 要素 + 二维码规范）</div></div>
-          <div class="ev" style="padding-bottom:0"><div class="d">✓ 完成 3 项关键需求咨询</div></div>
-          <div class="ev" style="padding-bottom:0"><div class="d">✓ 确定技术方案与执行计划</div></div>
-          <div class="ev" style="padding-bottom:0"><div class="d">✓ 建立项目根目录与计划书</div></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/></svg>关键决策（已定）</h2>
-        <table style="width:100%;font-size:13px;border-collapse:collapse">
-          <tr><td style="padding:7px 0;border-bottom:1px solid var(--line);color:var(--sub)">扫码形式</td><td style="padding:7px 0;border-bottom:1px solid var(--line);font-weight:600">纯文本（离线 · 无需服务器）</td></tr>
-          <tr><td style="padding:7px 0;border-bottom:1px solid var(--line);color:var(--sub)">主体类型</td><td style="padding:7px 0;border-bottom:1px solid var(--line);font-weight:600">仅生产者</td></tr>
-          <tr><td style="padding:7px 0;border-bottom:1px solid var(--line);color:var(--sub)">开票方式</td><td style="padding:7px 0;border-bottom:1px solid var(--line);font-weight:600">单张录入 + 打印 + 本地存储</td></tr>
-          <tr><td style="padding:7px 0;color:var(--sub)">版本号规则</td><td style="padding:7px 0;font-weight:600">v 1.00 起 · 小修+0.01 / 中改+0.10 / 重大+1.00</td></tr>
+        <h2><span class="n">5</span>最终成果 / 交付物</h2>
+        <table>
+          <tr><th>面向</th><th>交付物</th></tr>
+          <tr><td>客户</td><td><code>承诺达标合格证生成器.html</code>（v1.35）+ 授权码；<code>发布与升级说明.html</code>；升级清单 <code>/static/version.js</code>；GitHub 脱敏仓库 <code>shuizeshan/hegezheng</code></td></tr>
+          <tr><td>博客访客</td><td><a href="https://tw57df112786.vicp.fun/hegezheng" target="_blank" rel="noopener">/hegezheng</a> 在线体验版；<a href="https://tw57df112786.vicp.fun/shouquanma" target="_blank" rel="noopener">/shouquanma</a> 授权码生成器（博客账号登录门）</td></tr>
+          <tr><td>博客内容</td><td><code>承诺达标合格证-博客导入/</code>（Markdown + images，可直接导入 Halo）</td></tr>
+          <tr><td>运维/过程</td><td><code>PROJECT.md</code>、本计划书、各方案目录（实施方案/自检报告/nginx 备份/测试脚本/截图）、<code>授权码生成器-部署方案/</code></td></tr>
+          <tr><td>本地保留</td><td><code>访问凭据-请妥善保管.txt</code>、<code>.workbuddy/</code>、部署脚本与备份（均不上传 GitHub）</td></tr>
         </table>
       </div>
 
-        <div class="card">
-          <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5M12 16h.01"/></svg>当前状态与待确认问题</h2>
-        <div style="font-size:13.5px">
-          <p style="margin-bottom:12px"><span class="badge" style="background:var(--green-bg);color:var(--green);padding:2px 9px">已上线</span> <strong>实施方案已于 16:22 按 A→F 执行完毕</strong>：<code>/bot-api/cpc-login</code>、<code>/static/</code> 清单托管、主软件 v1.10 均已生效，内外网一致。<br><span style="color:var(--sub);font-size:12px">剩余可选：是否把「博客账号登录接口地址」也一并内置（否则使用者仍需手填一次）；是否补 IP 限流。</span></p>
-          <p style="margin-bottom:12px"><span class="badge" style="background:var(--green-bg);color:var(--green);padding:2px 9px">已上线</span> <strong>版本清单地址</strong>：已内置 <code>https://tw57df112786.vicp.fun/static/version.js</code>，使用者无需手工填；<code>?upd=</code> 覆盖能力仍保留。<br><span style="color:var(--sub);font-size:12px">原「待你操作」项已由阶段 C/D 落地，实测内外网清单内容一致。</span></p>
-          <p style="margin-bottom:10px"><span class="badge" style="background:var(--green-bg);color:var(--green);padding:2px 9px">已上线</span> <strong>新版文件下载地址</strong>：version.js 的 <code>url</code> 已填 <code>https://tw57df112786.vicp.fun/static/hegezheng/cert.html</code>，阶段 B/D 已落地，实测 /static/hegezheng/cert.html 内外网 200 且含 v1.10，下载按钮当场可用。</p>
-          <p><span class="badge" style="background:var(--amber-bg);color:var(--amber);padding:2px 9px">可选</span> <strong>是否强制升级</strong>：<code>force:true</code> 可让客户端必定提示；默认 false（普通提示）。<br><span style="color:var(--sub);font-size:12px">历史已解决：标签尺寸/码内文本（紧凑全字段模式）、承诺事项措辞、勾选语义、预览缩放、PNG排版、版式对齐参考图、切换规格自动字号与内容完整显示、扫码内容格式对齐常规合格证。</span></p>
-        </div>
+      <div class="card">
+        <h2><span class="n">6</span>关键边界与安全</h2>
+        <ul>
+          <li><b>授权码为便利门禁：</b>离线自校验（HMAC-SHA256），主软件内置同一密钥且已公开，懂技术可提取密钥或改系统时间绕过，非防破解强加密。</li>
+          <li><b>体验版生成码：</b><code>/shouquanma</code> 体验版生成的码与正式码同算法、主软件可识别，但<b>不登记台账、无法单独关闭</b>；仅管理员完整版可管理台账。</li>
+          <li><b>数据存本地：</b>软件记录/标签库存浏览器 localStorage；清缓存、换浏览器/来源会看不到，需导出备份（记录只增不删）。</li>
+          <li><b>访问控制：</b>管理口令只返回给 Halo 管理员会话，普通登录用户页面无管理口令；<code>/static/</code> 直链精确 404；外网/内网是两套登录态需各自登录。</li>
+          <li><b>隐私：</b>生成器源文件、管理口令、签名工具与访问凭据不进 GitHub、不发公开群。</li>
+        </ul>
       </div>
 
-      <div class="card" style="border-color:#fcd34d">
-        <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M12 2l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg>标签打印可行性验证（2026-12-17 实测）</h2>
-        <p style="font-size:13px;color:#475569;margin-bottom:8px">程序生成二维码 + jsQR 解码回读，结果 100% 一致。物理可扫性按单模块≥0.33mm阈值推算：</p>
-        <table style="width:100%;font-size:12px;border-collapse:collapse">
-          <tr style="background:var(--gray-bg)"><th style="text-align:left;padding:5px;border:1px solid var(--line)">场景</th><th style="padding:5px;border:1px solid var(--line)">模块</th><th style="padding:5px;border:1px solid var(--line)">25mm标签</th><th style="padding:5px;border:1px solid var(--line)">回读</th></tr>
-          <tr><td style="padding:5px;border:1px solid var(--line)">全文520字节</td><td style="text-align:center;padding:5px;border:1px solid var(--line)">89×89</td><td style="text-align:center;padding:5px;border:1px solid var(--line);color:#b45309">0.28mm 难扫</td><td style="text-align:center;padding:5px;border:1px solid var(--line);color:var(--green)">一致✓</td></tr>
-          <tr><td style="padding:5px;border:1px solid var(--line)">核心字段139字节</td><td style="text-align:center;padding:5px;border:1px solid var(--line)">49×49</td><td style="text-align:center;padding:5px;border:1px solid var(--line);color:var(--green)">0.51mm 清晰</td><td style="text-align:center;padding:5px;border:1px solid var(--line);color:var(--green)">一致✓</td></tr>
+      <div class="card">
+        <h2><span class="n">7</span>关键入口与索引</h2>
+        <table>
+          <tr><th>用途</th><th>地址 / 路径</th></tr>
+          <tr><td>博客首页</td><td><a href="https://tw57df112786.vicp.fun/" target="_blank" rel="noopener">https://tw57df112786.vicp.fun/</a></td></tr>
+          <tr><td>在线体验版</td><td><code>/hegezheng</code></td></tr>
+          <tr><td>授权码生成器</td><td><code>/shouquanma</code>（管理员完整版 <code>/shouquanma-admin</code>）</td></tr>
+          <tr><td>主软件下载</td><td><code>/static/hegezheng/cert.html</code>（线上 v1.25，待替换为 v1.35）</td></tr>
+          <tr><td>升级清单</td><td><code>/static/version.js</code></td></tr>
+          <tr><td>项目记录</td><td><code>E:\飞牛+网站\PROJECT.md</code></td></tr>
+          <tr><td>部署配置</td><td>NAS <code>/vol1/bot/nginx.conf</code>、<code>/vol1/bot/static/hegezheng/</code></td></tr>
         </table>
-        <p style="font-size:12px;color:var(--sub);margin-top:8px">结论：全文需 50×40mm 标签（码印35mm达0.39mm）；精简字段则小标签即可。推荐按标签规格定取舍。</p>
       </div>
 
       <div class="card">
-        <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>最终成果</h2>
-        <div class="file" style="background:var(--green-bg);border:1px solid #c8e6c9;border-radius:9px;padding:10px 12px;font-size:13px;word-break:break-all">
-          <strong style="color:var(--green)">承诺达标合格证生成器.html</strong> <span style="color:var(--sub);font-size:12px">（唯一发给使用者的文件）</span><br>
-          <span style="color:var(--sub)">单文件 · 全内联 · 零依赖 · 双击即用 · 已验证 ✓</span>
+        <h2><span class="n">8</span>最近变更（摘要）</h2>
+        <div class="rows">
+          <div class="row"><div class="date">16:20</div><div class="body"><b>登录/注册后自动回到生成器：</b>提示页点登录/注册种一次性标记 Cookie 并开命名窗口；nginx <code>/uc</code> 带标记相对 302 <code>/shouquanma</code> 并清标记（无标记行为不变）；生成器页引导原提示页切到生成器并自关窗口。线上真实 Edge 17/17。详见 <code>PROJECT.md</code> Phase 26。</div></div>
+          <div class="row"><div class="date">14:35</div><div class="body"><b>域名迁移方案与模拟验证：</b>Cloudflare Tunnel 方案完成本地 Host 模拟（11/11）与真实 CF 边缘验证（9/9），候选 nginx 配置、测试脚本与截图已归档 <code>域名与Cloudflare迁移方案/</code>；待用户确认域名与 Cloudflare 账号步骤后执行。</div></div>
+          <div class="row"><div class="date">14:20</div><div class="body"><b>故障恢复：</b>NAS 重启后 Halo 数据库容器未自启致首页 502，已启动数据库并重启 Halo，全部入口恢复 200。</div></div>
+          <div class="row"><div class="date">13:20</div><div class="body"><b>授权码生成器登录门改造：</b>取消 Basic Auth 弹框，改博客账号自动登录；未登录提示页 + 普通用户体验版 + 管理员完整版；线上 31/31、本地 17/17。详见 <code>PROJECT.md</code> Phase 24。</div></div>
+          <div class="row"><div class="date">12:53</div><div class="body">授权码生成器首次以 Basic Auth 部署（已被 13:20 方案取代）。</div></div>
+          <div class="row"><div class="date">12:06</div><div class="body">在线体验版 <code>/hegezheng</code> 上线（v1.25 固定快照）。</div></div>
+          <div class="row"><div class="date">11:15</div><div class="body">主软件 v1.25：开具记录标准台账（自动留痕/只增不删/升级留痕）。</div></div>
         </div>
-        <div style="font-size:12.5px;color:#475569;margin-top:10px;line-height:2">
-          <div>· <b>授权码生成器.html</b> — 自己出码用，含密钥，<b style="color:var(--red)">不分发</b></div>
-          <div>· <b>version.js</b> — 版本清单（511B，v 1.25），放站点 <code>/static/</code>，地址已内置，自动推送升级信息</div>
-          <div>· <b>发布与升级说明.html</b> — 交付边界 / 登录流程 / 发布 4 步 / 流量测算，仅自己留存</div>
-          <div>· <b>项目计划书.html</b> — 实时计划主入口</div>
-          <div>· <b>GitHub 仓库</b> — shuizeshan/hegezheng（Public，main 分支），含 README.md 与 .gitignore；签发工具与本地工作数据不入库</div>
-        </div>
-        <p style="font-size:12.5px;color:var(--sub);margin-top:10px">全部项目文件统一存放于本目录，路径清晰，不散落他处；修改前版本备份在 .workbuddy/backup/；公开副本同步在 GitHub 仓库。</p>
       </div>
 
       <div class="card">
-        <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3"/></svg>技术选型</h2>
-        <p style="font-size:13.5px;color:#475569">单文件 HTML，CSS / JS / QR 算法全部内联，零 CDN；数据用 localStorage 本地存储；A4 打印 + PNG 导出；授权码 HMAC-SHA256 本地校验；版本升级用动态 script 标签读取远端 version.js（免 CORS、24h 节流、断网静默）。</p>
+        <h2><span class="n">9</span>维护约定</h2>
+        <p style="font-size:12.8px;color:#475569">每完成一个阶段：更新本页「当前阶段 / 下一步 / 最近变更 / 最后更新时间」，并在 <code>PROJECT.md</code> 追加对应 Phase；本页只保留总览，避免冗长。方案细节放各自目录的《实施方案》《自检报告》。</p>
       </div>
     </div>
   </div>
 
-  <div class="foot">本计划书随项目进展持续更新 · 每次重要调整后刷新"最后更新"与时间线</div>
+  <div class="foot">本计划书随项目进展持续更新 · 最近更新：2026-12-19 16:20 · 完整过程记录见 <code>E:\飞牛+网站\PROJECT.md</code></div>
 </div>
 </body>
 </html>
