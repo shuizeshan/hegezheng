@@ -6,6 +6,7 @@
 import os
 import sys
 import json
+import time
 import struct
 import ctypes
 from ctypes import wintypes
@@ -16,8 +17,9 @@ import win32gui
 import win32api
 from PIL import Image, ImageOps, ImageWin
 
-APP_VER = "1.30"
+APP_VER = "1.40"
 TITLE = "合格证 PNG 打印工具 v" + APP_VER
+PROTO_SCHEME = "hegezheng"   # 网页「打印」按钮通过 hegezheng://print 调起本工具
 
 # ZD888 等 ZPL 标签机分辨率（点/英寸）
 ZPL_DPI = 203
@@ -99,6 +101,81 @@ class _OPENFILENAMEW(ctypes.Structure):
         ("dwReserved", wintypes.DWORD),
         ("FlagsEx", wintypes.DWORD),
     ]
+
+
+def register_protocol(exe_path=None):
+    """把 hegezheng:// 协议注册到当前用户（HKCU，无需管理员），指向本工具 exe。
+    网页点『打印』时浏览器调起该协议，Windows 再把命令行交给本程序。
+    每次启动都刷新一遍，exe 被移动/换路径后也能自动纠正。"""
+    try:
+        import winreg
+        exe = exe_path or sys.executable
+        # 源码方式运行（python xxx.py）时 sys.executable 是 python.exe，注册它没有意义
+        if exe_path is None and not getattr(sys, "frozen", False):
+            return False, "源码运行，跳过协议注册"
+        cmd = '"%s" "%%1"' % exe
+        base = r"Software\Classes\%s" % PROTO_SCHEME
+        with winreg.CreateKey(winreg.HKEY_CURRENT_USER, base) as k:
+            winreg.SetValueEx(k, "", 0, winreg.REG_SZ, "URL:" + PROTO_SCHEME + " Protocol")
+            winreg.SetValueEx(k, "URL Protocol", 0, winreg.REG_SZ, "")
+        with winreg.CreateKey(winreg.HKEY_CURRENT_USER, base + r"\shell\open\command") as k:
+            winreg.SetValueEx(k, "", 0, winreg.REG_SZ, cmd)
+        return True, exe
+    except Exception as e:
+        return False, "%s: %s" % (type(e).__name__, e)
+
+
+def downloads_dir():
+    """返回当前用户『下载』文件夹真实路径（兼容 OneDrive 重定向与中文系统名）。"""
+    try:
+        class GUID(ctypes.Structure):
+            _fields_ = [("Data1", ctypes.c_ulong), ("Data2", ctypes.c_ushort),
+                        ("Data3", ctypes.c_ushort), ("Data4", ctypes.c_ubyte * 8)]
+        g = GUID()  # FOLDERID_Downloads {374DE290-123F-4565-9164-39C4925E467B}
+        g.Data1, g.Data2, g.Data3 = 0x374DE290, 0x123F, 0x4565
+        g.Data4 = (ctypes.c_ubyte * 8)(0x91, 0x64, 0x39, 0xC4, 0x92, 0x5E, 0x46, 0x7B)
+        p = ctypes.c_wchar_p()
+        hr = ctypes.windll.shell32.SHGetKnownFolderPath(ctypes.byref(g), 0, None,
+                                                        ctypes.byref(p))
+        if hr == 0 and p.value:
+            val = p.value
+            try:
+                ctypes.windll.ole32.CoTaskMemFree(p)
+            except Exception:
+                pass
+            return val
+    except Exception:
+        pass
+    return os.path.join(os.environ.get("USERPROFILE") or os.path.expanduser("~"),
+                        "Downloads")
+
+
+def latest_label_png(folder=None):
+    """在『下载』文件夹里找最近保存的合格证标签 PNG。
+    先按网页导出文件名前缀匹配；没有再退回最近 5 分钟修改过的 PNG（应对被改名的情况）。"""
+    folder = folder or downloads_dir()
+    try:
+        hits = []
+        for fn in os.listdir(folder):
+            if not fn.lower().endswith(".png"):
+                continue
+            p = os.path.join(folder, fn)
+            if not os.path.isfile(p):
+                continue
+            try:
+                mt = os.path.getmtime(p)
+            except OSError:
+                continue
+            hits.append((mt, fn.lower().startswith("承诺达标合格证_"), p))
+        if not hits:
+            return None
+        named = [x for x in hits if x[1]]
+        pool = named if named else [x for x in hits
+                                    if (time.time() - x[0]) <= 300]
+        pool.sort(reverse=True)
+        return pool[0][2] if pool else None
+    except Exception:
+        return None
 
 
 def choose_png(owner_hwnd=0):
@@ -304,6 +381,33 @@ class App:
         self._apply_saved(80.0, 60.0, use_legacy=False)
         win32gui.ShowWindow(self.hwnd, win32con.SW_SHOW)
         win32gui.UpdateWindow(self.hwnd)
+        # v1.40：网页点「打印」经协议调起时，自动载入下载文件夹里刚保存的标签 PNG
+        self.auto_load_from_downloads()
+
+    def auto_load_from_downloads(self):
+        p = latest_label_png()
+        if p:
+            self.load_png(p, auto=True)
+        else:
+            set_text(self.controls[ID_INFO], "未找到下载文件夹里的标签 PNG，请点『选择』手动选图")
+
+    def load_png(self, path, auto=False):
+        """把指定 PNG 载入界面：填路径、读尺寸、套用该尺寸已存偏移。"""
+        if not path or not os.path.isfile(path):
+            return False
+        set_text(self.controls[ID_PATH], path)
+        w, h, dx, dy = size_mm_of_png(path)
+        if w and h:
+            set_text(self.controls[ID_W], "%.1f" % w)
+            set_text(self.controls[ID_H], "%.1f" % h)
+            tag = "已自动载入最新标签：" if auto else "已读取尺寸："
+            set_text(self.controls[ID_INFO],
+                     "%s%.1f × %.1f mm（DPI %.0f）" % (tag, w, h, dx))
+            self._apply_saved(w, h, use_legacy=True)
+        else:
+            set_text(self.controls[ID_INFO],
+                     "已载入 PNG，但未读到尺寸信息，请手动填宽高")
+        return True
 
     def _ctl(self, cls, text, x, y, w, h, cid, style=0):
         hwnd = win32gui.CreateWindowEx(
@@ -316,7 +420,7 @@ class App:
         f = win32gui.GetStockObject(17)  # DEFAULT_GUI_FONT = 17
         self._ctl("Static", "合格证 PNG 打印工具", 20, 16, 400, 26, ID_LBL1)
         win32gui.SendMessage(self.controls[ID_LBL1], win32con.WM_SETFONT, f, 1)
-        self._ctl("Static", "选图 → 核对尺寸 → 确认打印（按设计尺寸出纸）", 20, 46, 500, 20, ID_INFO)
+        self._ctl("Static", "网页点打印会自动载入最新标签；也可手动选图 → 核对尺寸 → 打印", 20, 46, 520, 20, ID_INFO)
         self._ctl("Static", "PNG 图片：", 20, 84, 80, 20, 1020)
         self._ctl("Edit", "", 105, 82, 330, 22, ID_PATH, win32con.WS_BORDER)
         self._ctl("Button", "选择...", 445, 81, 80, 24, ID_PICK)
@@ -350,7 +454,7 @@ class App:
         self._ctl("Button", "打印", 20, 328, 120, 34, ID_PRINT)
         self._ctl("Button", "退出", 160, 328, 120, 34, ID_EXIT)
         self._ctl("Static", "每个尺寸的左右/上下偏移分别记住，下次同尺寸自动套用", 20, 370, 520, 18, ID_MEMO)
-        self._ctl("Static", "v" + APP_VER + " · 各尺寸偏移保存在本机，不联网", 20, 406, 520, 20, 1026)
+        self._ctl("Static", "v" + APP_VER + " · 各尺寸偏移保存在本机，不联网 · 已注册网页一键打印", 20, 406, 520, 20, 1026)
         for cid in [ID_LBL1, ID_INFO, 1020, 1021, 1022, 1023, 1024, 1025, 1026,
                     1027, 1028, 1029, ID_MEMO]:
             win32gui.SendMessage(self.controls[cid], win32con.WM_SETFONT, f, 1)
@@ -403,16 +507,7 @@ class App:
             return
         if not path:
             return
-        set_text(self.controls[ID_PATH], path)
-        w, h, dx, dy = size_mm_of_png(path)
-        if w and h:
-            set_text(self.controls[ID_W], "%.1f" % w)
-            set_text(self.controls[ID_H], "%.1f" % h)
-            set_text(self.controls[ID_INFO], "已读取尺寸：%.1f × %.1f mm（DPI %.0f）" % (w, h, dx))
-            # 选完图立即按这个尺寸套用本机保存的左右/上下偏移；旧版全局偏移首次沿用它
-            self._apply_saved(w, h, use_legacy=True)
-        else:
-            set_text(self.controls[ID_INFO], "该 PNG 未含尺寸信息，请手动填宽高")
+        self.load_png(path)
 
     def _read_wh(self):
         try:
@@ -578,6 +673,8 @@ class App:
 
 
 def main():
+    # 每次运行都刷新一次协议注册（exe 路径变了也能自动纠正），失败不影响手动选图
+    register_protocol()
     App()
     win32gui.PumpMessages()
 

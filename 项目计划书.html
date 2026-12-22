@@ -58,15 +58,15 @@ td a:hover{text-decoration:underline}
     <h1>承诺达标合格证 · 项目计划书</h1>
     <div class="badges">
       <span class="badge live">● 当前阶段：已上线（可用）</span>
-      <span class="badge">主软件 v 1.60</span>
+      <span class="badge">主软件 v 1.61</span>
       <span class="badge">在线体验版 /hegezheng</span>
       <span class="badge">授权码生成器 /shouquanma（博客账号登录门）</span>
     </div>
-    <div class="meta">项目根目录：承诺达标合格证项目目录　|　最后更新：2026-12-21 16:55　|　维护人：WorkBuddy（吴八哥）</div>
+    <div class="meta">项目根目录：承诺达标合格证项目目录　|　最后更新：2026-12-22 11:55　|　维护人：WorkBuddy（吴八哥）</div>
   </header>
 
   <div class="lead">
-    <b>一句话总览：</b>已交付「单文件合格证生成器 v1.60（离线授权码 + 升级推送 + 开具记录台账 + 标签纸直打 + 就地升级 + PNG 打印工具）」、博客在线体验版 <code>/hegezheng</code>、授权码生成器 <code>/shouquanma</code>（博客账号自动登录：普通用户可体验生成、管理员进完整台账）与博客发布文章；全部已上线并实测通过。<b>剩余：</b>用户在 Halo 后台把体验版/授权码签发页加入页面与导航，并做一次真实签发/关闭有效试用。
+    <b>一句话总览：</b>已交付「单文件合格证生成器 v1.61（离线授权码 + 升级推送 + 开具记录台账 + 标签纸直打 + 就地升级 + PNG 打印工具 + 网页一键打印）」、博客在线体验版 <code>/hegezheng</code>、授权码生成器 <code>/shouquanma</code>（博客账号自动登录：普通用户可体验生成、管理员进完整台账）与博客发布文章；全部已上线并实测通过。<b>剩余：</b>用户在 Halo 后台把体验版/授权码签发页加入页面与导航，并做一次真实签发/关闭有效试用。
   </div>
 
   <div class="grid">
@@ -90,7 +90,7 @@ td a:hover{text-decoration:underline}
         <div style="font-size:13px;color:var(--sub);display:flex;justify-content:space-between"><span>项目整体进度</span><strong style="color:var(--green)">约 95%</strong></div>
         <div class="bar"><i></i></div>
         <div class="rows" style="margin-top:12px">
-          <div class="row"><div class="date">已上线</div><div class="body"><b>主软件 v1.60 / 打印工具 v1.30（偏移按尺寸分别记忆）：</b>本机完成并验证通过，<b>线上静态文件已同步</b>（cert.html / version.js / payload.js 均为 v1.60，打印工具 exe 升级为 <code>/static/hegezheng/合格证打印工具.exe</code> v1.30：每个标签尺寸的左右/上下偏移分别保存在本机，选回同尺寸自动套用）；GitHub 脱敏仓库已同步 v1.60（工具源码入库，exe 与打包产物不入库）；NAS 与本地旧数据已清理（见 16:55 条）。升级时务必三件套 + 打印工具 exe 一并上传，payload.js 每次发版须重生成。</div></div>
+          <div class="row"><div class="date">已上线</div><div class="body"><b>主软件 v1.61 / 打印工具 v1.40（网页一键打印）：</b>本机完成并验证通过，线上静态文件已同步（cert.html / version.js / payload.js 均为 v1.61，打印工具 exe 升级为 <code>/static/hegezheng/合格证打印工具.exe</code> v1.40：网页点打印经 hegezheng:// 协议调起本机工具、自动载入下载文件夹最新标签）；GitHub 脱敏仓库已同步 v1.61。升级时务必三件套 + 打印工具 exe 一并上传，payload.js 每次发版须重生成；每台电脑首次需重新运行一次 v1.40 工具完成协议注册。</div></div>
           <div class="row"><div class="date">已上线</div><div class="body"><b>在线体验版：</b><code>/hegezheng</code> 免登录试用 v1.25 快照（打印/导出带「在线体验版 · 非正式凭证」水印，数据只存访客浏览器）。</div></div>
           <div class="row"><div class="date">已上线</div><div class="body"><b>授权码生成器：</b><code>/shouquanma</code> 博客账号自动登录——未登录显示提示页；点登录/注册在弹窗完成，<b>完成后弹窗自动关闭并直接回到生成器</b>（不再停在 Halo 个人中心 /uc）；普通账号进体验版（生成+校验，无台账/无管理口令），管理员自动进 <code>/shouquanma-admin</code> 完整版（含台账）。回跳实测 17/17、此前门禁 31/31 通过。</div></div>
           <div class="row"><div class="date">已生成</div><div class="body"><b>博客文章（Markdown 导入版）：</b>可直接通过 Halo「文章导入 → Markdown 导入」，含 Front Matter 与配图，内容按步骤可复刻。</div></div>
@@ -131,7 +131,7 @@ td a:hover{text-decoration:underline}
         <h2><span class="n">5</span>最终成果 / 交付物</h2>
         <table>
           <tr><th>面向</th><th>交付物</th></tr>
-          <tr><td>客户</td><td><code>承诺达标合格证生成器.html</code>（v1.60）+ 授权码；可选 <code>合格证打印工具.exe</code>（v1.30，ZPL 指令直发 + 全宽画布位置微调 + 按标签尺寸分别记忆偏移）；<code>发布与升级说明.html</code>；升级清单 <code>/static/version.js</code>（含 packUrl）+ 升级包 <code>/static/hegezheng/payload.js</code>；GitHub 脱敏仓库 <code>shuizeshan/hegezheng</code></td></tr>
+          <tr><td>客户</td><td><code>承诺达标合格证生成器.html</code>（v1.61）+ 授权码；可选 <code>合格证打印工具.exe</code>（v1.40，ZPL 直发 + 全宽画布位置微调 + 按尺寸记忆偏移 + 网页一键打印调起）；<code>发布与升级说明.html</code>；升级清单 <code>/static/version.js</code>（含 packUrl）+ 升级包 <code>/static/hegezheng/payload.js</code>；GitHub 脱敏仓库 <code>shuizeshan/hegezheng</code></td></tr>
           <tr><td>博客访客</td><td><a href="https://tw57df112786.vicp.fun/hegezheng" target="_blank" rel="noopener">/hegezheng</a> 在线体验版；<a href="https://tw57df112786.vicp.fun/shouquanma" target="_blank" rel="noopener">/shouquanma</a> 授权码生成器（博客账号登录门）</td></tr>
           <tr><td>博客内容</td><td><code>承诺达标合格证-博客导入/</code>（Markdown + images，可直接导入 Halo）</td></tr>
           <tr><td>运维/过程</td><td><code>PROJECT.md</code>、本计划书、各方案目录（实施方案/自检报告/nginx 备份/测试脚本/截图）、<code>授权码生成器-部署方案/</code></td></tr>
@@ -157,9 +157,9 @@ td a:hover{text-decoration:underline}
           <tr><td>博客首页</td><td><a href="https://tw57df112786.vicp.fun/" target="_blank" rel="noopener">https://tw57df112786.vicp.fun/</a></td></tr>
           <tr><td>在线体验版</td><td><code>/hegezheng</code></td></tr>
           <tr><td>授权码生成器</td><td><code>/shouquanma</code>（管理员完整版 <code>/shouquanma-admin</code>）</td></tr>
-          <tr><td>主软件下载</td><td><code>/static/hegezheng/cert.html</code>（线上 v1.60，已同步）</td></tr>
-          <tr><td>打印工具下载</td><td><code>/static/hegezheng/合格证打印工具.exe</code>（v1.30，约 16MB，网页按钮直达；内网分发可直接拷本地 exe）</td></tr>
-          <tr><td>升级清单</td><td><code>/static/version.js</code>（v1.60，含 packUrl）</td></tr>
+          <tr><td>主软件下载</td><td><code>/static/hegezheng/cert.html</code>（线上 v1.61，已同步）</td></tr>
+          <tr><td>打印工具下载</td><td><code>/static/hegezheng/合格证打印工具.exe</code>（v1.40，约 16MB，网页按钮直达；内网分发可直接拷本地 exe）</td></tr>
+          <tr><td>升级清单</td><td><code>/static/version.js</code>（v1.61，含 packUrl）</td></tr>
           <tr><td>就地升级包</td><td><code>/static/hegezheng/payload.js</code>（<code>window.CPC_PAYLOAD</code> 回调，每次发版须与主程序同步更新）</td></tr>
           <tr><td>项目记录</td><td><code>PROJECT.md</code></td></tr>
           <tr><td>部署配置</td><td>NAS <code>/srv/bot/nginx.conf</code>、<code>/srv/bot/static/hegezheng/</code></td></tr>
@@ -169,6 +169,7 @@ td a:hover{text-decoration:underline}
       <div class="card">
         <h2><span class="n">8</span>最近变更（摘要）</h2>
         <div class="rows">
+          <div class="row"><div class="date">11:55</div><div class="body"><b>v1.61 打印流程简化 + 工具 v1.40 网页一键打印：</b>按用户要求把顶部「打印预览」「打印标签」合并为一个「打印标签」，点击后预览 → 「保存标签到文件夹」把 300dpi PNG 存入浏览器下载文件夹 → 弹出询问框：点「不打印」回到软件，点「打印」经 <code>hegezheng://print</code> 自定义协议调起本机已安装的打印工具。打印工具升 v1.40：首次双击运行即在 HKCU 注册协议（无需管理员），启动自动载入下载文件夹最新合格证 PNG、读尺寸、套用该尺寸已存偏移；抽出 <code>load_png()</code> 复用选图与自动载入；新增 <code>downloads_dir()</code>（SHGetKnownFolderPath 兼容 OneDrive/中文名）与 <code>latest_label_png()</code>（按前缀+5 分钟内兜底）。浏览器调起用用户手势内隐藏 <a>.click()（iframe 兜底），只弹一次「是否打开此应用」。验证：源码 6 组 + 打包 exe 端到端 2 项全过（自动载入测试图 60×40、协议注册命令行正确），网页元素/JS 语法校验通过；payload==HTML、version=1.61。用户每台电脑首次需重新下载运行 v1.40 工具一次。</div></div>
           <div class="row"><div class="date">16:55</div><div class="body"><b>v1.60 同步 GitHub + NAS 并清理旧数据：</b>① <b>GitHub 脱敏仓库</b>（<code>shuizeshan/hegezheng</code>）推送 v1.60：主程序、<code>version.js</code>、<code>payload.js</code>、README、项目计划书、发布与升级说明（新增「十四、PNG 打印工具 v1.55–v1.60」）、打印工具源码与打包配置；打印工具 exe（约 16MB）与 dist 不进仓库，由线上按钮下载；同步前把沿用文档中的内网部署路径、内网 IP、本机绝对路径做泛化（<code>/vol1/...</code>→<code>/srv/...</code> 等），扫描确认无管理口令/NAS 密码入库。② <b>NAS</b>：线上静态文件复核为最新（<code>version.js</code>=1.60、<code>cert.html</code> 124686B、<code>payload.js</code> 128138B、<code>合格证打印工具.exe</code> v1.30 16039776B，均 200）；清理部署目录下历史 <code>*.bak_*</code> 配置备份（保留当前配置与 <code>halo2-backup-before-reroute.tar.gz</code> 备份包）。③ <b>本地清理约 380MB</b>：删除映射/打印模拟等旧测试产物（355MB）、下载测试 exe、旧测试 dump/截图、旧备份与部署包、旧版 GDI 打印工具脚本与诊断 spec、旧演示文件；保留最新主程序与工具、<code>.workbuddy/memory</code> 日志、最新工具测试脚本与截图，以及上一版回滚备份（主程序 v1.59 + 工具 v1.20）。</div></div>
           <div class="row"><div class="date">16:40</div><div class="body"><b>v1.60 打印工具偏移按尺寸分别记忆：</b>用户反馈每次打印都要重填左右/上下参数，要求不同标签尺寸各存各的、存到所用电脑。改动：本机 <code>%APPDATA%\HegezhengPrintTool\settings.json</code> 升级为按尺寸分组（<code>sizes:{"60.0x40.0":{"dx":-20,"dy":5},...}</code>），选图/手改宽高自动切到该尺寸已存的偏移，微调、改完输入框失焦、打印成功即保存；切回同尺寸自动带出，界面底部显示「已记住 60.0 × 40.0 mm 的偏移：左右 -20.0 / 上下 +5.0 mm」；旧版全局 dx/dy 首次选图自动沿用到该尺寸并迁移；旋转按钮改为显示「旋转90°：开」。工具升 v1.30、主程序 v1.60（网页打印设置页补说明、工具提示 v1.30）。验证：源码 7 组 + 打包 exe 端到端 6 步（含重启后 60×40 与 80×60 各带出各自参数）全过；本地与 NAS exe 哈希一致 <code>5cd8cdb1…</code>；线上三件套 + exe 全 200、version=1.60、cert 124686B、payload 128138B。</div></div>
           <div class="row"><div class="date">16:20</div><div class="body"><b>v1.59 修复位置微调后数据不全：</b>用户反馈微调后内容残缺（只剩「格证」「农药残留」等残句+二维码）。排查：settings 里 dx=-20、dy=+3，导出图 60×40mm；用旧逻辑模拟渲染 dx=-20 与用户照片逐字吻合——旧实现把图像在 60mm 画布内左移 20mm，左侧 1/3 直接被裁掉。修复：打印画布按 ZD888 打印头全宽 832 点（104mm）居中排版（图像居中留左右各 22mm 缓冲），偏移改为在缓冲内平移图像，图像位图完整不裁切；^PW 改 832、^LL 仍为标签高；左右偏移超 max_dx(mm)（60mm 标签 ±22mm）弹窗拒绝，上下 >标签高 45% 拒绝；提示文案更新。工具升 v1.20、主程序 v1.59。验证：dx=-20/-22/+22 黑点数 100% 保留（27211 与基准一致），ZPL 结构 ^PW832 ^LL320 ^GFA 33280/104，界面与宽度校验通过，打包 exe 启动 v1.20；本地与 NAS exe 哈希一致 <code>a641ef76…</code>；线上三件套+exe 全 200、version=1.59。</div></div>
@@ -194,7 +195,7 @@ td a:hover{text-decoration:underline}
     </div>
   </div>
 
-  <div class="foot">本计划书随项目进展持续更新 · 最近更新：2026-12-21 16:55 · 完整过程记录见 <code>PROJECT.md</code></div>
+  <div class="foot">本计划书随项目进展持续更新 · 最近更新：2026-12-22 11:55 · 完整过程记录见 <code>PROJECT.md</code></div>
 </div>
 </body>
 </html>

@@ -234,14 +234,13 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
     <h1><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 2l7 3v6c0 5-3 9-7 11-4-2-7-6-7-11V5l7-3z"/></svg>承诺达标合格证生成器</h1>
     <div class="brand-col">
       <span class="brand-chip">版权所有：水泽山</span>
-      <span class="brand-chip ver-tag" id="verTag">版本信息：v 1.60</span>
+      <span class="brand-chip ver-tag" id="verTag">版本信息：v 1.61</span>
     </div>
     <span class="auth-status" id="authStatus" style="display:none">授权有效</span>
     <div class="sp"></div>
     <button class="btn ghost sm" id="btnAuthInfo" style="display:none">授权信息</button>
     <button class="btn ghost sm" id="btnLogout" style="display:none">退出登录</button>
     <button class="btn ghost sm" id="btnUpd">检查更新<span class="upd-dot" id="updDot"></span></button>
-    <button class="btn ghost sm" id="btnPrintPrev">打印预览</button>
     <button class="btn ghost sm" id="btnPrint">打印标签</button>
     <button class="btn ghost sm" id="btnPng">导出 PNG</button>
     <button class="btn sm" id="btnSaveRec">保存开具记录</button>
@@ -368,10 +367,10 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
         <div class="sec" id="sec-print">
           <div class="subhead">打印模式</div>
           <div class="preview-tip" style="margin:6px 0 10px;background:#eef6ff;border:1px solid #cfe0f5">
-            <b>标签打印机按设计尺寸打印：</b>先用「导出 PNG」保存标签（图片已含尺寸信息），再打开「合格证 PNG 打印工具」选这张图，工具会自动读出尺寸并按它出纸。<br>
+            <b>标签打印机按设计尺寸打印（一键流程）：</b>点顶部「打印标签」→ 预览 → 「保存标签到文件夹」，PNG 存到本机「下载」文件夹；保存成功后点「打印」会自动打开本机已安装的「合格证 PNG 打印工具」，并载入这张图按设计尺寸出纸。<br>
             <button type="button" class="btn sm" id="btnGetPrintTool" style="margin-top:6px">下载打印工具（exe）</button>
             <span class="hint" id="printToolHint" style="margin-left:6px"></span><br>
-            <span class="hint">首次使用：下载后双击运行（Windows 电脑），无需安装、不联网；每台电脑各下载一次。</span><br>
+            <span class="hint">首次使用：下载后双击运行一次（Windows 电脑），会自动注册「网页一键打印」，无需安装、不联网；每台电脑各下载一次，之后网页点打印即可自动调起。</span><br>
             <span class="hint">位置微调（左右/上下 mm）：每个标签尺寸分别记住在该电脑上（如 60×40 与 80×60 各自保存、互不影响），下次选同尺寸自动套用，不用重新输入。</span>
           </div>
           <div class="fgroup"><label>输出方式</label>
@@ -502,8 +501,16 @@ textarea{resize:vertical;min-height:44px;line-height:1.5}
 
 <div class="modal" id="modal">
   <div class="modal-box">
-    <div class="modal-h"><h3>打印预览</h3><span id="prevMeta" style="color:var(--sub);font-size:12px"></span><div class="sp"></div><button class="btn pri sm" id="btnModalPrint">确认打印</button><button class="btn sm" id="btnModalClose">关闭</button></div>
-    <div class="modal-c"><div id="prevPaperWrap"></div></div>
+    <div class="modal-h"><h3>打印标签 · 保存并打印</h3><span id="prevMeta" style="color:var(--sub);font-size:12px"></span><div class="sp"></div><button class="btn pri sm" id="btnModalSave">保存标签到文件夹</button><button class="btn sm" id="btnModalClose">关闭</button></div>
+    <div class="modal-c"><div id="prevPaperWrap"></div>
+      <div id="saveAskBox" style="display:none;margin-top:14px;padding:14px 16px;background:#fff;border:1px solid #cfe0f5;border-radius:10px">
+        <div style="font-weight:800;color:#1e40af;font-size:14px">标签 PNG 已保存到本机「下载」文件夹 ✓</div>
+        <div id="savedFileName" style="color:var(--sub);font-size:12px;margin:6px 0 12px;word-break:break-all"></div>
+        <div style="font-size:13px;margin-bottom:10px">是否现在打印？打印将打开本机已安装的「合格证 PNG 打印工具」，自动载入这张标签。</div>
+        <button class="btn pri sm" id="btnAskPrint">打印</button>
+        <button class="btn sm" id="btnAskNo" style="margin-left:8px">不打印，返回</button>
+      </div>
+    </div>
   </div>
 </div>
 <!-- 版本与升级弹窗 -->
@@ -849,7 +856,7 @@ function openPrintPreview(){
 function buildPreviewLabels(L){var html=labelHTML(),out='';for(var i=0;i<L.count;i++)out+=html;return out;}
 
 /* ============ 导出 PNG（canvas 直接绘制，零依赖） ============ */
-function exportPNG(){
+function exportPNG(mode){
   var v=formValues(),unit=$('unit').value,Wmm=toMM(val('labW')||80,unit),Hmm=toMM(val('labH')||60,unit);
   var dpi=300,k=dpi/96,cw=Math.round(Wmm*dpi/25.4),ch=Math.round(Hmm*dpi/25.4);
   var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;var ctx=cv.getContext('2d');
@@ -924,9 +931,39 @@ function exportPNG(){
     for(var r=0;r<qn;r++)for(var col=0;col<qn;col++)if(qrMatrix.modules[r][col])ctx.fillRect(qx+col*mod,qy+r*mod,mod+0.6,mod+0.6);
   }
   var dimTag=Math.round(Wmm)+'x'+Math.round(Hmm)+'mm';
-  var a=document.createElement('a');a.download='承诺达标合格证_'+(v.name||'未命名')+'_'+dimTag+'_'+Date.now()+'.png';a.href=pngWithDPI(cv,dpi);a.click();
-  var recId=addRec('导出PNG');
-  toast('已导出 300dpi PNG（含 '+dimTag+' 尺寸，可直接用打印工具打印）'+(recId?'，并留存记录 '+recId:''));
+  var fname='承诺达标合格证_'+(v.name||'未命名')+'_'+dimTag+'_'+Date.now()+'.png';
+  var a=document.createElement('a');a.download=fname;a.href=pngWithDPI(cv,dpi);a.click();
+  var recId=addRec(mode||'导出PNG');
+  var msg=(mode==='标签打印'?'已保存标签 PNG（含 '+dimTag+' 尺寸）':'已导出 300dpi PNG（含 '+dimTag+' 尺寸，可直接用打印工具打印）')+(recId?'，并留存记录 '+recId:'');
+  toast(msg);
+  return fname;
+}
+/* v1.61 打印标签：保存 PNG 后询问是否调起本机打印工具 */
+var PRINT_SCHEME='hegezheng://print';
+function openPrintFlow(){
+  openPrintPreview();
+  var box=$('saveAskBox');if(box)box.style.display='none';
+  var b=$('btnModalSave');if(b)b.style.display='';
+}
+function onSaveTag(){
+  var fname='';
+  try{fname=exportPNG('标签打印');}catch(e){toast('保存失败：'+e.message);return;}
+  var box=$('saveAskBox');box.style.display='block';
+  $('savedFileName').textContent=fname?('文件：'+fname+'（保存在浏览器默认下载文件夹）'):'图片已保存到浏览器下载文件夹';
+  $('btnModalSave').style.display='none';
+}
+function launchPrintTool(){
+  /* 在用户点击的调用栈内触发自定义协议，浏览器弹一次「是否打开此应用」，确认后调起本机工具。
+     优先用隐藏 <a>.click()（手势内最可靠），iframe 作为兜底。 */
+  $('saveAskBox').style.display='none';
+  $('modal').classList.remove('show');
+  var done=false;
+  try{
+    var a=document.createElement('a');a.href=PRINT_SCHEME;a.style.display='none';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);done=true;
+  }catch(e){}
+  if(!done){try{window.location.href=PRINT_SCHEME;}catch(e2){}}
+  toast('已请求打开本机打印工具，请在浏览器提示中点击「打开」（首次会询问一次）');
 }
 /* 给 PNG 注入 pHYs 块写入 DPI，让看图/打印工具能读出物理尺寸（80×60mm 等） */
 function pngWithDPI(canvas,dpi){
@@ -1478,7 +1515,7 @@ function bindAuth(){
 /* 版本号规则（后续每次更新按变化大小递增，并同步 version.js / 发布说明 / 授权码生成器 / 计划书）：
    小修(文案、局部修复、参数微调) +0.01；新增功能或多项优化 +0.10；重大改版/重构 +1.00。
    1.00 为对外版本体系起点，当前 1.10，顶栏「版本信息」与升级弹窗均由此常量驱动。 */
-var APP_VERSION='1.60';
+var APP_VERSION='1.61';
 var PRINT_TOOL_URL='https://tw57df112786.vicp.fun/static/hegezheng/合格证打印工具.exe';
 var UPD_KEY='hzbzg_update_v1',UPD_URL_KEY='hzbzg_update_url_v1',CHECK_H=24;
 var DEFAULT_UPD_URL='https://tw57df112786.vicp.fun/static/version.js';   /* 发布时可直接内置默认版本清单地址 */
@@ -1682,14 +1719,17 @@ function init(){
   $('libExport').onclick=exportLib;$('libImport').onclick=importLib;
   $('btnSaveRec').onclick=saveRec;$('btnExportRecCsv').onclick=exportRecCsv;$('btnExportRec').onclick=function(){var b=new Blob([JSON.stringify(getRecs(),null,2)],{type:'application/json'});dl(b,'合格证开具记录_'+Date.now()+'.json');toast('记录已导出');};
   $('recSearch').addEventListener('input',renderRecs);$('recRange').addEventListener('change',renderRecs);
-  $('btnPrintPrev').onclick=openPrintPreview;$('btnPrint').onclick=doPrint;$('btnPng').onclick=exportPNG;
+  $('btnPrint').onclick=openPrintFlow;$('btnPng').onclick=exportPNG;
   $('btnGetPrintTool').onclick=function(){window.open(PRINT_TOOL_URL,'_blank');};
-  if($('printToolHint'))$('printToolHint').textContent='v1.30 · 16MB';
+  if($('printToolHint'))$('printToolHint').textContent='v1.40 · 16MB';
   $('btnZoomOut').onclick=function(){setZoom(parseInt($('zoomRange').value)-10);};
   $('btnZoomIn').onclick=function(){setZoom(parseInt($('zoomRange').value)+10);};
   $('zoomRange').addEventListener('input',function(){setZoom(this.value);});
   $('btnZoomReset').onclick=function(){setZoom(100);};
-  $('btnModalPrint').onclick=function(){$('modal').classList.remove('show');doPrint();};$('btnModalClose').onclick=function(){$('modal').classList.remove('show');};
+  $('btnModalSave').onclick=onSaveTag;
+  $('btnAskPrint').onclick=launchPrintTool;
+  $('btnAskNo').onclick=function(){$('modal').classList.remove('show');};
+  $('btnModalClose').onclick=function(){$('modal').classList.remove('show');};
   $('modal').onclick=function(e){if(e.target===$('modal'))$('modal').classList.remove('show');};
   var sz=150;try{sz=parseInt(localStorage.getItem(ZOOM_KEY))||150;}catch(e){}
   prevUnit=$('unit').value;syncPrintModeUI();syncLabels();render();renderRecs();updateCurLibInfo();renderLib();noteUpgrade();

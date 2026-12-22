@@ -1,3 +1,3 @@
-CPC_UPDATE_INFO({"version":"1.60","date":"2026-12-21",
- "notes":["升级「PNG 打印工具 v1.30」：每个标签尺寸的左右/上下偏移分别记住在本机（如 60×40 与 80×60 各自保存、互不影响），选回同尺寸自动套用，不用每次重新输入", "微调或手改偏移离开输入框即按当前尺寸保存；手改宽高、选图会自动切到该尺寸已存的参数，界面底部显示已记住的偏移；旧版全局偏移首次选图会自动沿用到该尺寸", "请重新下载 v1.30 工具覆盖旧 exe；也可直接拷贝本地 exe 分发，省流量"],
- "url":"https://tw57df112786.vicp.fun/static/hegezheng/cert.html","packUrl":"https://tw57df112786.vicp.fun/static/hegezheng/payload.js","size":124686,"force":false});
+CPC_UPDATE_INFO({"version":"1.61","date":"2026-12-22",
+ "notes":["打印流程简化：顶部「打印预览」「打印标签」合并为一个「打印标签」，点开后预览 → 保存标签到文件夹 → 询问是否打印", "点「打印」自动打开本机已安装的「合格证 PNG 打印工具」（v1.40），自动载入刚保存的标签 PNG，按设计尺寸出纸；点「不打印」返回软件", "打印工具 v1.40：首次双击运行会注册「网页一键打印」，之后网页点打印即可调起；PNG 固定保存到浏览器下载文件夹", "请重新下载 v1.40 打印工具覆盖旧 exe（每台电脑一次）；偏移仍按标签尺寸分别记忆"],
+ "url":"https://tw57df112786.vicp.fun/static/hegezheng/cert.html","packUrl":"https://tw57df112786.vicp.fun/static/hegezheng/payload.js","size":127128,"force":false});
